@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Lead27">
+  <!--
+    Lead27 tab mark. Symbol only, no wordmark.
+
+    Deliberately two shapes and one flat colour: a rounded tile plus an ascending
+    arrow. The tile carries its own background, so the mark keeps its contrast on a
+    white tab strip and on a dark one alike, and nothing depends on the browser's
+    theme. No gradients, no blur, no hairlines — every edge is still a clean edge at
+    16x16, which the previous mark (a bolt built from blurred ellipses) was not.
+
+    Geometry is the same shape as src/components/BrandMark.jsx, scaled 32/24.
+  -->
+  <rect width="32" height="32" rx="7.5" fill="#6366F1"/>
+  <path d="M10 22.53 21.2 11.33" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+  <path d="M23.87 7.53v8.27l-8.27-8.27z" fill="#fff"/>
+</svg>

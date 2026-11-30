@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+/* LEAD27 design tokens — matched to lead27.com's theme (light variant; brass-light = site's dark-mode primary for dark bands) */
+@theme {
+  --color-ink: #1b2333;        /* text / dark bands */
+  --color-ink-2: #0b0f10;      /* site dark surface */
+  --color-paper: #f5f7f9;      /* page bg */
+  --color-paper-2: #f1f4f6;    /* surface-2 */
+  --color-line: #e1e6ea;       /* border */
+  --color-muted: #586378;      /* text-muted */
+  --color-brass: #2563eb;      /* primary */
+  --color-brass-light: #8ab8fc;/* primary on dark */
+  --color-signal: #dc2626;     /* danger */
+  --font-display: var(--font-jakarta), "Inter", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Inner pages follow the same theme switch as the home page (html[data-theme]). Dark is the
+   default; the header toggle is the only thing that changes it. */
+:root[data-theme="dark"] {
+  --color-ink: #f1f5f9;
+  --color-ink-2: #0b0f10;
+  --color-paper: #050708;
+  --color-paper-2: #0d1215;
+  --color-line: #242e36;
+  --color-muted: #a4afbc;
+  --color-brass: #80b1ff;
+  --color-brass-light: #a0c5ff;
+  --color-signal: #f87171;
+  color-scheme: dark;
+}
+:root[data-theme="light"] { color-scheme: light; }
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+.prose-lead p + p { margin-top: 1rem; }
+
+/* Tension motif: two counter-rotating rings */
+.tension-orb {
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-brass-light) 45%, transparent);
+  animation: orbit 28s linear infinite;
+}
+.tension-orb.rev { animation-direction: reverse; animation-duration: 36s; }
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(8px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(8px) rotate(-360deg); }
+}
+
+.card-lift { transition: transform .35s cubic-bezier(.2,.7,.2,1), box-shadow .35s, border-color .35s; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 40px -16px #141c2e47, 0 0 0 1px color-mix(in srgb, var(--color-brass) 22%, transparent); border-color: var(--color-brass); }
+
+.fade-up { animation: fadeUp .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+/* Inner-page hero grid texture + soft card shadow */
+.hero-grid {
+  background-image: linear-gradient(rgba(148,163,184,.12) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,.12) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 20%, transparent 75%);
+}
+.glass-panel { box-shadow: 0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12); }
+
+/* Typing headings (see components/TypingHeadings.tsx) */
+.is-typing-wait { visibility: hidden; }
+.is-typing::after {
+  content: "";
+  display: inline-block;
+  width: max(2px, .07em);
+  height: .9em;
+  margin-left: .06em;
+  vertical-align: -.08em;
+  background: var(--primary, var(--color-brass));
+  animation: caretBlink .8s steps(1) infinite;
+}
+@keyframes caretBlink { 50% { opacity: 0; } }
+
+details > summary { list-style: none; cursor: pointer; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+/* ---------- Mobile side drawer (Header + LandingHeader) ---------- */
+.mobile-drawer-root { position: fixed; inset: 0; z-index: 90; }
+.mobile-drawer-backdrop { position: absolute; inset: 0; background: rgb(2 6 23 / 0.55); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); animation: drawer-fade 0.2s ease both; }
+.mobile-drawer-panel { height: auto !important;
+  position: absolute; top: 0; right: 0; bottom: 0; width: 85%; max-width: 360px;
+  overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  box-shadow: -18px 0 40px -12px rgb(0 0 0 / 0.45); outline: none;
+  padding-bottom: env(safe-area-inset-bottom);
+  animation: drawer-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes drawer-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Global scroll up/down toggle ---------- */
+.scroll-toggle {
+  position: fixed; z-index: 70;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 44px; height: 44px; border-radius: 9999px;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  background: rgb(255 255 255 / 0.9); color: #2563eb; border: 1px solid #dbe2ea;
+  box-shadow: 0 12px 30px -12px rgb(15 23 42 / 0.45);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  opacity: 0; pointer-events: none; transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
+}
+.scroll-toggle[data-visible="true"] { opacity: 1; pointer-events: auto; transform: none; }
+.scroll-toggle svg { transition: transform 0.25s ease; }
+.scroll-toggle[data-up="true"] svg { transform: rotate(180deg); }
+.scroll-toggle:hover { background: #fff; }
+.scroll-toggle:focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; }
+:root[data-theme="dark"] .scroll-toggle { background: rgb(15 24 40 / 0.9); color: #8ab8fc; border-color: #283449; box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.6); }
+:root[data-theme="dark"] .scroll-toggle:hover { background: #172235; }
+@media (min-width: 768px) { .scroll-toggle { right: 24px !important; bottom: 24px !important; width: 48px !important; height: 48px !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* Header font outside the landing page (InnerHeader). */
+:root { --font-ui: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
+/* Dark theme for inner pages: remap hard-coded light utilities (landing pages use .ls-page tokens). */
+:root[data-theme="dark"] :is(.bg-white) { background-color: #0d1215; }
+:root[data-theme="dark"] :is(.bg-white\/50) { background-color: rgb(13 18 21 / .5); }
+:root[data-theme="dark"] :is(.bg-slate-50, .bg-blue-50) { background-color: #151d24; }
+:root[data-theme="dark"] :is(.border-slate-200) { border-color: #242e36; }
+:root[data-theme="dark"] :is(.text-slate-900) { color: #f1f5f9; }
+:root[data-theme="dark"] :is(.text-slate-700, .text-slate-600) { color: #b7c1cc; }
+:root[data-theme="dark"] :is(.text-slate-500) { color: #94a1b1; }
+:root[data-theme="dark"] :is(.to-white) { --tw-gradient-to: #050708; }
+:root[data-theme="dark"] :is(.from-blue-50) { --tw-gradient-from: #0d1215; }
+:root[data-theme="dark"] :is(.text-blue-700) { color: #80b1ff; }
+:root[data-theme="dark"] :is(.bg-white\/70) { background-color: rgb(13 18 21 / .7); }
+:root[data-theme="dark"] :is(.bg-slate-100) { background-color: #1c2833; }
+:root[data-theme="dark"] :is(.border-slate-100, .border-slate-200\/80) { border-color: #242e36; }
+:root[data-theme="dark"] :is(.hover\:bg-blue-50:hover) { background-color: #172738; }
+:root[data-theme="dark"] .glass-panel { box-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 8px 24px -12px rgb(0 0 0 / .6); }
+/* Bands that were dark ink on light paper stay dark in both themes. */
+:root[data-theme="dark"] :is(.bg-ink) { background-color: #0b1012; }
+:root[data-theme="dark"] :is(.bg-ink) :is(.text-paper, .text-paper\/80, .text-paper\/70) { color: #f1f5f9; }
+:root[data-theme="dark"] :is(.bg-ink.text-paper) { color: #f1f5f9; }
+
+/* Clip decorative overflow (orbs, glows) so no page scrolls sideways on phones. */
+html, body { overflow-x: clip; max-width: 100%; }
+img, video, svg, canvas { max-width: 100%; }
+
+/* ---------- Mobile only (under 640px): tighten vertical empty space. Tablet and desktop untouched. ---------- */
+@media (max-width: 639px) {
+  html main .py-20 { padding-top: 3rem; padding-bottom: 3rem; }
+  html main .py-16 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+  html main .py-14 { padding-top: 2.25rem; padding-bottom: 2.25rem; }
+  html main .py-12 { padding-top: 2rem; padding-bottom: 2rem; }
+  html main .mt-24 { margin-top: 3.5rem; }
+  html main .mt-14 { margin-top: 2.25rem; }
+  html main .mb-14 { margin-bottom: 2.25rem; }
+  html main .mt-12 { margin-top: 2rem; }
+
+  html .ls-page .ls-section, html .ls-page .lpx-section { padding-top: 32px; padding-bottom: 32px; }
+  html .ls-page .ls-hero { padding-top: 96px; padding-bottom: 28px; }
+  html .ls-page .ls-hero-visual { padding-top: 16px; padding-bottom: 24px; }
+
+  html .pp-hero { padding-top: 96px; padding-bottom: 36px; }
+
+  html .sd-hero { padding-top: 92px; padding-bottom: 36px; }
+  html .sd-crumbs { margin-bottom: 20px; }
+  html .sd-title { margin-top: 18px; }
+  html .sd-body { padding-top: 28px; padding-bottom: 56px; }
+  html .sd-group { margin-top: 32px; }
+  html .sd-links { padding-top: 20px; }
+
+  html .ls-page footer.fx > .lpx-container.fx-inner, html footer.fx > .lpx-container.fx-inner { padding-top: 88px; padding-bottom: 32px; }
+  html .fx-top { gap: 32px; }
+  html .fx-col, html .fx-mid { gap: 28px; }
+  html .fx-cards { margin-top: 20px; }
+  html .fx-mail { margin-top: 18px; padding-top: 18px; }
+  html .fx-left-extra { margin-top: 20px; padding-top: 24px; }
+  html .fx-cta { margin-bottom: 28px; }
+  html .fx-bottom-grid { margin-top: 32px; padding-top: 32px; gap: 28px; }
+  html .fx-head { margin-bottom: 14px; }
+}

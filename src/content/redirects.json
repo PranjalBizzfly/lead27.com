@@ -1,0 +1,1377 @@
+[
+ {
+  "source": "/support",
+  "destination": "/support-and-contact",
+  "permanent": true
+ },
+ {
+  "source": "/feedback",
+  "destination": "/support-and-contact/feedback",
+  "permanent": true
+ },
+ {
+  "source": "/feedback/complaints",
+  "destination": "/support-and-contact/complaints",
+  "permanent": true
+ },
+ {
+  "source": "/conference",
+  "destination": "/the-conference",
+  "permanent": true
+ },
+ {
+  "source": "/editions",
+  "destination": "/conference-editions",
+  "permanent": true
+ },
+ {
+  "source": "/newsletter",
+  "destination": "/stay-informed",
+  "permanent": true
+ },
+ {
+  "source": "/press",
+  "destination": "/press-and-media",
+  "permanent": true
+ },
+ {
+  "source": "/themes",
+  "destination": "/conference-themes-and-leadership-topics",
+  "permanent": true
+ },
+ {
+  "source": "/sessions",
+  "destination": "/sessions-and-presentations",
+  "permanent": true
+ },
+ {
+  "source": "/workshops",
+  "destination": "/workshops-and-program",
+  "permanent": true
+ },
+ {
+  "source": "/community",
+  "destination": "/networking-and-community",
+  "permanent": true
+ },
+ {
+  "source": "/partners",
+  "destination": "/partners-and-sponsors",
+  "permanent": true
+ },
+ {
+  "source": "/board",
+  "destination": "/board-members",
+  "permanent": true
+ },
+ {
+  "source": "/gallery",
+  "destination": "/gallery-and-archives",
+  "permanent": true
+ },
+ {
+  "source": "/insights",
+  "destination": "/blog-and-leadership-insights",
+  "permanent": true
+ },
+ {
+  "source": "/resources",
+  "destination": "/resources-and-conference-guides",
+  "permanent": true
+ },
+ {
+  "source": "/faq",
+  "destination": "/frequently-asked-questions",
+  "permanent": true
+ },
+ {
+  "source": "/privacy",
+  "destination": "/privacy-policy",
+  "permanent": true
+ },
+ {
+  "source": "/terms",
+  "destination": "/terms-of-use",
+  "permanent": true
+ },
+ {
+  "source": "/media",
+  "destination": "/media-and-press-kit",
+  "permanent": true
+ },
+ {
+  "source": "/csr",
+  "destination": "/corporate-social-responsibility",
+  "permanent": true
+ },
+ {
+  "source": "/governance",
+  "destination": "/corporate-governance",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates",
+  "destination": "/affiliate-program",
+  "permanent": true
+ },
+ {
+  "source": "/trust",
+  "destination": "/trust-centre",
+  "permanent": true
+ },
+ {
+  "source": "/legal",
+  "destination": "/legal-centre",
+  "permanent": true
+ },
+ {
+  "source": "/platform",
+  "destination": "/platform-ecosystem",
+  "permanent": true
+ },
+ {
+  "source": "/deals",
+  "destination": "/deals-and-campaigns",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leading-through-ambiguity",
+  "destination": "/conference-themes-and-leadership-topics/leading-through-ambiguity",
+  "permanent": true
+ },
+ {
+  "source": "/themes/holding-two-truths-at-once",
+  "destination": "/conference-themes-and-leadership-topics/holding-two-truths-at-once",
+  "permanent": true
+ },
+ {
+  "source": "/themes/strategic-patience",
+  "destination": "/conference-themes-and-leadership-topics/strategic-patience",
+  "permanent": true
+ },
+ {
+  "source": "/themes/decision-rights-in-complex-organisations",
+  "destination": "/conference-themes-and-leadership-topics/decision-rights-in-complex-organisations",
+  "permanent": true
+ },
+ {
+  "source": "/themes/the-courage-to-stop",
+  "destination": "/conference-themes-and-leadership-topics/the-courage-to-stop",
+  "permanent": true
+ },
+ {
+  "source": "/themes/trust-as-infrastructure",
+  "destination": "/conference-themes-and-leadership-topics/trust-as-infrastructure",
+  "permanent": true
+ },
+ {
+  "source": "/themes/purpose-under-pressure",
+  "destination": "/conference-themes-and-leadership-topics/purpose-under-pressure",
+  "permanent": true
+ },
+ {
+  "source": "/themes/executive-presence-without-performance",
+  "destination": "/conference-themes-and-leadership-topics/executive-presence-without-performance",
+  "permanent": true
+ },
+ {
+  "source": "/themes/listening-at-scale",
+  "destination": "/conference-themes-and-leadership-topics/listening-at-scale",
+  "permanent": true
+ },
+ {
+  "source": "/themes/accountability-without-blame",
+  "destination": "/conference-themes-and-leadership-topics/accountability-without-blame",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leadership-energy-management",
+  "destination": "/conference-themes-and-leadership-topics/leadership-energy-management",
+  "permanent": true
+ },
+ {
+  "source": "/themes/boards-and-executives-in-tension",
+  "destination": "/conference-themes-and-leadership-topics/boards-and-executives-in-tension",
+  "permanent": true
+ },
+ {
+  "source": "/themes/inclusive-leadership-in-practice",
+  "destination": "/conference-themes-and-leadership-topics/inclusive-leadership-in-practice",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leading-across-generations",
+  "destination": "/conference-themes-and-leadership-topics/leading-across-generations",
+  "permanent": true
+ },
+ {
+  "source": "/themes/geopolitics-and-leadership-judgement",
+  "destination": "/conference-themes-and-leadership-topics/geopolitics-and-leadership-judgement",
+  "permanent": true
+ },
+ {
+  "source": "/themes/sustainability-as-leadership-tension",
+  "destination": "/conference-themes-and-leadership-topics/sustainability-as-leadership-tension",
+  "permanent": true
+ },
+ {
+  "source": "/themes/the-leader-as-sense-maker",
+  "destination": "/conference-themes-and-leadership-topics/the-leader-as-sense-maker",
+  "permanent": true
+ },
+ {
+  "source": "/themes/psychological-safety-and-high-standards",
+  "destination": "/conference-themes-and-leadership-topics/psychological-safety-and-high-standards",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leading-experts",
+  "destination": "/conference-themes-and-leadership-topics/leading-experts",
+  "permanent": true
+ },
+ {
+  "source": "/themes/influence-without-authority",
+  "destination": "/conference-themes-and-leadership-topics/influence-without-authority",
+  "permanent": true
+ },
+ {
+  "source": "/themes/crisis-leadership-and-recovery",
+  "destination": "/conference-themes-and-leadership-topics/crisis-leadership-and-recovery",
+  "permanent": true
+ },
+ {
+  "source": "/themes/ethical-leadership-in-grey-zones",
+  "destination": "/conference-themes-and-leadership-topics/ethical-leadership-in-grey-zones",
+  "permanent": true
+ },
+ {
+  "source": "/themes/long-term-value-creation",
+  "destination": "/conference-themes-and-leadership-topics/long-term-value-creation",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leading-in-swiss-and-international-contexts",
+  "destination": "/conference-themes-and-leadership-topics/leading-in-swiss-and-international-contexts",
+  "permanent": true
+ },
+ {
+  "source": "/themes/developing-the-next-generation-of-leaders",
+  "destination": "/conference-themes-and-leadership-topics/developing-the-next-generation-of-leaders",
+  "permanent": true
+ },
+ {
+  "source": "/themes/self-leadership-and-reflection",
+  "destination": "/conference-themes-and-leadership-topics/self-leadership-and-reflection",
+  "permanent": true
+ },
+ {
+  "source": "/themes/communication-in-turbulent-times",
+  "destination": "/conference-themes-and-leadership-topics/communication-in-turbulent-times",
+  "permanent": true
+ },
+ {
+  "source": "/themes/networks-as-leadership-assets",
+  "destination": "/conference-themes-and-leadership-topics/networks-as-leadership-assets",
+  "permanent": true
+ },
+ {
+  "source": "/themes/leadership-legacy",
+  "destination": "/conference-themes-and-leadership-topics/leadership-legacy",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-ceo-s-view-of-performance-vs-possibility",
+  "destination": "/speakers/the-ceos-view-of-performance-vs-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-cfo-s-view-of-long-term-value",
+  "destination": "/speakers/the-cfos-view-of-long-term-value",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-chro-s-view-of-transformation-vs-capacity",
+  "destination": "/speakers/the-chros-view-of-transformation-vs-capacity",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-cto-s-view-of-human-vs-machine",
+  "destination": "/speakers/the-ctos-view-of-human-vs-machine",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-board-chair-s-view-of-leadership-tensions",
+  "destination": "/speakers/the-board-chairs-view-of-leadership-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-founder-s-view-of-growth-and-structure",
+  "destination": "/speakers/the-founders-view-of-growth-and-structure",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-transformation-officer-s-view-of-change-capacity",
+  "destination": "/speakers/the-transformation-officers-view-of-change-capacity",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-chief-data-officer-s-view-of-trust",
+  "destination": "/speakers/the-chief-data-officers-view-of-trust",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-operations-leader-s-view-of-resilience",
+  "destination": "/speakers/the-operations-leaders-view-of-resilience",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-strategy-leader-s-view-of-possibility",
+  "destination": "/speakers/the-strategy-leaders-view-of-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-middle-manager-s-view-of-transformation",
+  "destination": "/speakers/the-middle-managers-view-of-transformation",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-emerging-leader-s-view-of-leadership-tensions",
+  "destination": "/speakers/the-emerging-leaders-view-of-leadership-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-investor-s-view-of-performance-and-possibility",
+  "destination": "/speakers/the-investors-view-of-performance-and-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-public-leader-s-view-of-transformation",
+  "destination": "/speakers/the-public-leaders-view-of-transformation",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-academic-s-view-of-leadership-tensions",
+  "destination": "/speakers/the-academics-view-of-leadership-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-ethicist-s-view-of-human-vs-machine",
+  "destination": "/speakers/the-ethicists-view-of-human-vs-machine",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-entrepreneur-s-view-of-possibility",
+  "destination": "/speakers/the-entrepreneurs-view-of-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-family-business-leader-s-view-of-continuity-and-change",
+  "destination": "/speakers/the-family-business-leaders-view-of-continuity-and-change",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-innovation-leader-s-view-of-constraints",
+  "destination": "/speakers/the-innovation-leaders-view-of-constraints",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-risk-officer-s-view-of-possibility",
+  "destination": "/speakers/the-risk-officers-view-of-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-sustainability-leader-s-view-of-long-term-value",
+  "destination": "/speakers/the-sustainability-leaders-view-of-long-term-value",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-customer-leader-s-view-of-human-vs-machine",
+  "destination": "/speakers/the-customer-leaders-view-of-human-vs-machine",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-coach-s-view-of-self-leadership",
+  "destination": "/speakers/the-coachs-view-of-self-leadership",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-security-leader-s-view-of-digital-trust",
+  "destination": "/speakers/the-security-leaders-view-of-digital-trust",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-communications-leader-s-view-of-change",
+  "destination": "/speakers/the-communications-leaders-view-of-change",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-learning-leader-s-view-of-capacity",
+  "destination": "/speakers/the-learning-leaders-view-of-capacity",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-product-leader-s-view-of-human-centred-technology",
+  "destination": "/speakers/the-product-leaders-view-of-human-centred-technology",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-general-counsel-s-view-of-ai-governance",
+  "destination": "/speakers/the-general-counsels-view-of-ai-governance",
+  "permanent": true
+ },
+ {
+  "source": "/speakers/the-international-leader-s-view-of-global-and-local",
+  "destination": "/speakers/the-international-leaders-view-of-global-and-local",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-performance-under-pressure",
+  "destination": "/sessions-and-presentations/discussion-guide-performance-under-pressure",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-making-room-for-possibility",
+  "destination": "/sessions-and-presentations/discussion-guide-making-room-for-possibility",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-resilient-strategy",
+  "destination": "/sessions-and-presentations/discussion-guide-resilient-strategy",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-long-term-value",
+  "destination": "/sessions-and-presentations/discussion-guide-long-term-value",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-change-without-exhaustion",
+  "destination": "/sessions-and-presentations/discussion-guide-change-without-exhaustion",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-culture-in-transformation",
+  "destination": "/sessions-and-presentations/discussion-guide-culture-in-transformation",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-adaptability",
+  "destination": "/sessions-and-presentations/discussion-guide-adaptability",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-people-first-in-change",
+  "destination": "/sessions-and-presentations/discussion-guide-people-first-in-change",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-ai-and-accountability",
+  "destination": "/sessions-and-presentations/discussion-guide-ai-and-accountability",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-trust-in-technology",
+  "destination": "/sessions-and-presentations/discussion-guide-trust-in-technology",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-governing-innovation",
+  "destination": "/sessions-and-presentations/discussion-guide-governing-innovation",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-the-future-of-work",
+  "destination": "/sessions-and-presentations/discussion-guide-the-future-of-work",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-navigating-tensions-as-a-team",
+  "destination": "/sessions-and-presentations/discussion-guide-navigating-tensions-as-a-team",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-decision-quality",
+  "destination": "/sessions-and-presentations/discussion-guide-decision-quality",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-leading-through-uncertainty",
+  "destination": "/sessions-and-presentations/discussion-guide-leading-through-uncertainty",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-trust-inside-the-organisation",
+  "destination": "/sessions-and-presentations/discussion-guide-trust-inside-the-organisation",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-ethics-in-grey-zones",
+  "destination": "/sessions-and-presentations/discussion-guide-ethics-in-grey-zones",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-capacity-planning",
+  "destination": "/sessions-and-presentations/discussion-guide-capacity-planning",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-human-skills-in-a-digital-age",
+  "destination": "/sessions-and-presentations/discussion-guide-human-skills-in-a-digital-age",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-stakeholder-tensions",
+  "destination": "/sessions-and-presentations/discussion-guide-stakeholder-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-growth-and-structure",
+  "destination": "/sessions-and-presentations/discussion-guide-growth-and-structure",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-learning-from-failure",
+  "destination": "/sessions-and-presentations/discussion-guide-learning-from-failure",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-purpose-and-performance",
+  "destination": "/sessions-and-presentations/discussion-guide-purpose-and-performance",
+  "permanent": true
+ },
+ {
+  "source": "/sessions/discussion-guide-after-the-conference",
+  "destination": "/sessions-and-presentations/discussion-guide-after-the-conference",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/how-to-get-the-most-from-a-leadership-workshop",
+  "destination": "/workshops-and-program/how-to-get-the-most-from-a-leadership-workshop",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/tension-mapping-method",
+  "destination": "/workshops-and-program/tension-mapping-method",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/peer-coaching-circles",
+  "destination": "/workshops-and-program/peer-coaching-circles",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/scenario-workshops",
+  "destination": "/workshops-and-program/scenario-workshops",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/design-thinking-for-leaders",
+  "destination": "/workshops-and-program/design-thinking-for-leaders",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/facilitating-difficult-conversations",
+  "destination": "/workshops-and-program/facilitating-difficult-conversations",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/ai-literacy-lab-format",
+  "destination": "/workshops-and-program/ai-literacy-lab-format",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/culture-diagnostics",
+  "destination": "/workshops-and-program/culture-diagnostics",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/decision-journals",
+  "destination": "/workshops-and-program/decision-journals",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/stakeholder-mapping-under-tension",
+  "destination": "/workshops-and-program/stakeholder-mapping-under-tension",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/pre-mortem-exercise",
+  "destination": "/workshops-and-program/pre-mortem-exercise",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/leadership-team-retreat-design",
+  "destination": "/workshops-and-program/leadership-team-retreat-design",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/storytelling-for-strategy",
+  "destination": "/workshops-and-program/storytelling-for-strategy",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/capacity-audits",
+  "destination": "/workshops-and-program/capacity-audits",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/experiment-design-for-leaders",
+  "destination": "/workshops-and-program/experiment-design-for-leaders",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/reflective-practice-formats",
+  "destination": "/workshops-and-program/reflective-practice-formats",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/navigating-the-conference-program",
+  "destination": "/workshops-and-program/navigating-the-conference-program",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/from-insight-to-action-plans",
+  "destination": "/workshops-and-program/from-insight-to-action-plans",
+  "permanent": true
+ },
+ {
+  "source": "/workshops/workshop-etiquette-and-confidentiality",
+  "destination": "/workshops-and-program/workshop-etiquette-and-confidentiality",
+  "permanent": true
+ },
+ {
+  "source": "/community/why-executive-networking-matters",
+  "destination": "/networking-and-community/why-executive-networking-matters",
+  "permanent": true
+ },
+ {
+  "source": "/community/networking-with-purpose",
+  "destination": "/networking-and-community/networking-with-purpose",
+  "permanent": true
+ },
+ {
+  "source": "/community/building-peer-learning-groups",
+  "destination": "/networking-and-community/building-peer-learning-groups",
+  "permanent": true
+ },
+ {
+  "source": "/community/cross-industry-learning",
+  "destination": "/networking-and-community/cross-industry-learning",
+  "permanent": true
+ },
+ {
+  "source": "/community/mentoring-relationships",
+  "destination": "/networking-and-community/mentoring-relationships",
+  "permanent": true
+ },
+ {
+  "source": "/community/the-lead27-community-idea",
+  "destination": "/networking-and-community/the-lead27-community-idea",
+  "permanent": true
+ },
+ {
+  "source": "/community/networking-for-introverts",
+  "destination": "/networking-and-community/networking-for-introverts",
+  "permanent": true
+ },
+ {
+  "source": "/community/following-up-after-the-conference",
+  "destination": "/networking-and-community/following-up-after-the-conference",
+  "permanent": true
+ },
+ {
+  "source": "/community/women-in-leadership-networks",
+  "destination": "/networking-and-community/women-in-leadership-networks",
+  "permanent": true
+ },
+ {
+  "source": "/community/young-leaders-and-senior-executives",
+  "destination": "/networking-and-community/young-leaders-and-senior-executives",
+  "permanent": true
+ },
+ {
+  "source": "/community/community-guidelines",
+  "destination": "/networking-and-community/community-guidelines",
+  "permanent": true
+ },
+ {
+  "source": "/community/online-and-in-person-community",
+  "destination": "/networking-and-community/online-and-in-person-community",
+  "permanent": true
+ },
+ {
+  "source": "/community/alumni-engagement",
+  "destination": "/networking-and-community/alumni-engagement",
+  "permanent": true
+ },
+ {
+  "source": "/community/sharing-leadership-stories",
+  "destination": "/networking-and-community/sharing-leadership-stories",
+  "permanent": true
+ },
+ {
+  "source": "/partners/become-a-partner",
+  "destination": "/partners-and-sponsors/become-a-partner",
+  "permanent": true
+ },
+ {
+  "source": "/partners/why-organisations-partner-with-leadership-conferences",
+  "destination": "/partners-and-sponsors/why-organisations-partner-with-leadership-conferences",
+  "permanent": true
+ },
+ {
+  "source": "/partners/financial-services-and-leadership-tensions",
+  "destination": "/partners-and-sponsors/financial-services-and-leadership-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/partners/technology-companies-and-human-vs-machine",
+  "destination": "/partners-and-sponsors/technology-companies-and-human-vs-machine",
+  "permanent": true
+ },
+ {
+  "source": "/partners/consulting-and-transformation-capacity",
+  "destination": "/partners-and-sponsors/consulting-and-transformation-capacity",
+  "permanent": true
+ },
+ {
+  "source": "/partners/healthcare-and-life-sciences-leadership",
+  "destination": "/partners-and-sponsors/healthcare-and-life-sciences-leadership",
+  "permanent": true
+ },
+ {
+  "source": "/partners/industry-and-manufacturing-leadership",
+  "destination": "/partners-and-sponsors/industry-and-manufacturing-leadership",
+  "permanent": true
+ },
+ {
+  "source": "/partners/education-and-leadership-development",
+  "destination": "/partners-and-sponsors/education-and-leadership-development",
+  "permanent": true
+ },
+ {
+  "source": "/partners/public-institutions-and-leadership-dialogue",
+  "destination": "/partners-and-sponsors/public-institutions-and-leadership-dialogue",
+  "permanent": true
+ },
+ {
+  "source": "/partners/media-partnerships-and-leadership-conversations",
+  "destination": "/partners-and-sponsors/media-partnerships-and-leadership-conversations",
+  "permanent": true
+ },
+ {
+  "source": "/partners/start-ups-and-scale-ups-at-leadership-events",
+  "destination": "/partners-and-sponsors/start-ups-and-scale-ups-at-leadership-events",
+  "permanent": true
+ },
+ {
+  "source": "/partners/community-and-non-profit-participation",
+  "destination": "/partners-and-sponsors/community-and-non-profit-participation",
+  "permanent": true
+ },
+ {
+  "source": "/partners/principles-for-responsible-partnerships",
+  "destination": "/partners-and-sponsors/principles-for-responsible-partnerships",
+  "permanent": true
+ },
+ {
+  "source": "/partners/measuring-partnership-impact",
+  "destination": "/partners-and-sponsors/measuring-partnership-impact",
+  "permanent": true
+ },
+ {
+  "source": "/board/the-role-of-a-conference-board",
+  "destination": "/board-and-hall-of-fame/the-role-of-a-conference-board",
+  "permanent": true
+ },
+ {
+  "source": "/board/board-diversity-and-perspective",
+  "destination": "/board-and-hall-of-fame/board-diversity-and-perspective",
+  "permanent": true
+ },
+ {
+  "source": "/board/board-oversight-of-strategy-and-risk",
+  "destination": "/board-and-hall-of-fame/board-oversight-of-strategy-and-risk",
+  "permanent": true
+ },
+ {
+  "source": "/board/board-effectiveness-reviews",
+  "destination": "/board-and-hall-of-fame/board-effectiveness-reviews",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/about-the-lead27-archive",
+  "destination": "/gallery-and-archives/about-the-lead27-archive",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/edition-2026-archive-overview",
+  "destination": "/gallery-and-archives/edition-2026-archive-overview",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/photography-and-image-rights",
+  "destination": "/gallery-and-archives/photography-and-image-rights",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/requesting-removal-of-an-image",
+  "destination": "/gallery-and-archives/requesting-removal-of-an-image",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/using-conference-images-in-the-media",
+  "destination": "/gallery-and-archives/using-conference-images-in-the-media",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/visual-storytelling-of-leadership-events",
+  "destination": "/gallery-and-archives/visual-storytelling-of-leadership-events",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/presentation-archive-principles",
+  "destination": "/gallery-and-archives/presentation-archive-principles",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/accessing-past-materials",
+  "destination": "/gallery-and-archives/accessing-past-materials",
+  "permanent": true
+ },
+ {
+  "source": "/gallery/preserving-conference-knowledge",
+  "destination": "/gallery-and-archives/preserving-conference-knowledge",
+  "permanent": true
+ },
+ {
+  "source": "/insights/why-tensions-not-problems",
+  "destination": "/blog-and-leadership-insights/why-tensions-not-problems",
+  "permanent": true
+ },
+ {
+  "source": "/insights/three-tensions-every-leader-recognises",
+  "destination": "/blog-and-leadership-insights/three-tensions-every-leader-recognises",
+  "permanent": true
+ },
+ {
+  "source": "/insights/the-myth-of-the-balanced-leader",
+  "destination": "/blog-and-leadership-insights/the-myth-of-the-balanced-leader",
+  "permanent": true
+ },
+ {
+  "source": "/insights/what-zurich-teaches-about-leadership",
+  "destination": "/blog-and-leadership-insights/what-zurich-teaches-about-leadership",
+  "permanent": true
+ },
+ {
+  "source": "/insights/leadership-lessons-from-complexity-science",
+  "destination": "/blog-and-leadership-insights/leadership-lessons-from-complexity-science",
+  "permanent": true
+ },
+ {
+  "source": "/insights/the-quiet-revolution-of-ai-in-management",
+  "destination": "/blog-and-leadership-insights/the-quiet-revolution-of-ai-in-management",
+  "permanent": true
+ },
+ {
+  "source": "/insights/capacity-is-the-new-strategy",
+  "destination": "/blog-and-leadership-insights/capacity-is-the-new-strategy",
+  "permanent": true
+ },
+ {
+  "source": "/insights/the-case-for-slower-decisions",
+  "destination": "/blog-and-leadership-insights/the-case-for-slower-decisions",
+  "permanent": true
+ },
+ {
+  "source": "/insights/leadership-beyond-heroics",
+  "destination": "/blog-and-leadership-insights/leadership-beyond-heroics",
+  "permanent": true
+ },
+ {
+  "source": "/insights/possibility-begins-with-questions",
+  "destination": "/blog-and-leadership-insights/possibility-begins-with-questions",
+  "permanent": true
+ },
+ {
+  "source": "/insights/human-skills-in-a-machine-age",
+  "destination": "/blog-and-leadership-insights/human-skills-in-a-machine-age",
+  "permanent": true
+ },
+ {
+  "source": "/insights/designing-organisations-for-tension",
+  "destination": "/blog-and-leadership-insights/designing-organisations-for-tension",
+  "permanent": true
+ },
+ {
+  "source": "/insights/reading-the-signals-of-change",
+  "destination": "/blog-and-leadership-insights/reading-the-signals-of-change",
+  "permanent": true
+ },
+ {
+  "source": "/insights/leadership-as-a-practice",
+  "destination": "/blog-and-leadership-insights/leadership-as-a-practice",
+  "permanent": true
+ },
+ {
+  "source": "/resources/conference-preparation-checklist",
+  "destination": "/resources-and-conference-guides/conference-preparation-checklist",
+  "permanent": true
+ },
+ {
+  "source": "/resources/visiting-zurich-practical-orientation",
+  "destination": "/resources-and-conference-guides/visiting-zurich-practical-orientation",
+  "permanent": true
+ },
+ {
+  "source": "/resources/leadership-tension-self-assessment",
+  "destination": "/resources-and-conference-guides/leadership-tension-self-assessment",
+  "permanent": true
+ },
+ {
+  "source": "/resources/team-debrief-guide",
+  "destination": "/resources-and-conference-guides/team-debrief-guide",
+  "permanent": true
+ },
+ {
+  "source": "/resources/reading-list-approach",
+  "destination": "/resources-and-conference-guides/reading-list-approach",
+  "permanent": true
+ },
+ {
+  "source": "/resources/glossary-of-leadership-tensions",
+  "destination": "/resources-and-conference-guides/glossary-of-leadership-tensions",
+  "permanent": true
+ },
+ {
+  "source": "/resources/guide-for-first-time-participants",
+  "destination": "/resources-and-conference-guides/guide-for-first-time-participants",
+  "permanent": true
+ },
+ {
+  "source": "/resources/guide-for-organisations-sending-teams",
+  "destination": "/resources-and-conference-guides/guide-for-organisations-sending-teams",
+  "permanent": true
+ },
+ {
+  "source": "/resources/media-and-press-orientation",
+  "destination": "/resources-and-conference-guides/media-and-press-orientation",
+  "permanent": true
+ },
+ {
+  "source": "/about/mission-vision",
+  "destination": "/about/mission-and-vision",
+  "permanent": true
+ },
+ {
+  "source": "/about/values",
+  "destination": "/about/our-values",
+  "permanent": true
+ },
+ {
+  "source": "/about/team",
+  "destination": "/about/our-team",
+  "permanent": true
+ },
+ {
+  "source": "/about/awards",
+  "destination": "/about/awards-and-recognition",
+  "permanent": true
+ },
+ {
+  "source": "/partners/find-a-partner",
+  "destination": "/partners-and-sponsors/find-a-partner",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/requirements",
+  "destination": "/vendors/vendor-requirements",
+  "permanent": true
+ },
+ {
+  "source": "/vendors/policies",
+  "destination": "/vendors/vendor-policies",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/join",
+  "destination": "/affiliate-program/join-the-affiliate-program",
+  "permanent": true
+ },
+ {
+  "source": "/affiliates/terms",
+  "destination": "/affiliate-program/affiliate-terms",
+  "permanent": true
+ },
+ {
+  "source": "/trust/security",
+  "destination": "/trust-centre/security",
+  "permanent": true
+ },
+ {
+  "source": "/trust/privacy",
+  "destination": "/trust-centre/privacy-at-lead27",
+  "permanent": true
+ },
+ {
+  "source": "/trust/compliance",
+  "destination": "/trust-centre/compliance",
+  "permanent": true
+ },
+ {
+  "source": "/trust/certifications",
+  "destination": "/trust-centre/certifications",
+  "permanent": true
+ },
+ {
+  "source": "/trust/responsible-disclosure",
+  "destination": "/trust-centre/responsible-disclosure",
+  "permanent": true
+ },
+ {
+  "source": "/support/faq",
+  "destination": "/support-and-contact/support-faq",
+  "permanent": true
+ },
+ {
+  "source": "/support/contact",
+  "destination": "/support-and-contact/contact-support",
+  "permanent": true
+ },
+ {
+  "source": "/contact/sales",
+  "destination": "/support-and-contact/contact-sales",
+  "permanent": true
+ },
+ {
+  "source": "/contact/media",
+  "destination": "/support-and-contact/media-contact",
+  "permanent": true
+ },
+ {
+  "source": "/contact/partners",
+  "destination": "/support-and-contact/partner-enquiries",
+  "permanent": true
+ },
+ {
+  "source": "/contact/locations",
+  "destination": "/support-and-contact/office-locations",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/anonymous-report",
+  "destination": "/speak-up/anonymous-reporting",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/ethics",
+  "destination": "/speak-up/ethics-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/workplace",
+  "destination": "/speak-up/workplace-concerns",
+  "permanent": true
+ },
+ {
+  "source": "/speak-up/whistleblower",
+  "destination": "/speak-up/whistleblower-policy",
+  "permanent": true
+ },
+ {
+  "source": "/legal/terms",
+  "destination": "/legal-centre/terms-and-conditions",
+  "permanent": true
+ },
+ {
+  "source": "/legal/privacy",
+  "destination": "/legal-centre/privacy-policy",
+  "permanent": true
+ },
+ {
+  "source": "/legal/cookies",
+  "destination": "/legal-centre/cookie-policy",
+  "permanent": true
+ },
+ {
+  "source": "/legal/accessibility",
+  "destination": "/legal-centre/accessibility-statement",
+  "permanent": true
+ },
+ {
+  "source": "/legal/notices",
+  "destination": "/legal-centre/legal-notices",
+  "permanent": true
+ },
+ {
+  "source": "/legal/disclaimer",
+  "destination": "/legal-centre/disclaimer",
+  "permanent": true
+ },
+ {
+  "source": "/legal/licenses",
+  "destination": "/legal-centre/licenses",
+  "permanent": true
+ },
+ {
+  "source": "/legal/dpa",
+  "destination": "/legal-centre/data-processing-agreement",
+  "permanent": true
+ },
+ {
+  "source": "/platform/account",
+  "destination": "/platform-ecosystem/account",
+  "permanent": true
+ },
+ {
+  "source": "/platform/portal",
+  "destination": "/platform-ecosystem/customer-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/support",
+  "destination": "/platform-ecosystem/support-desk",
+  "permanent": true
+ },
+ {
+  "source": "/platform/community",
+  "destination": "/platform-ecosystem/community",
+  "permanent": true
+ },
+ {
+  "source": "/platform/academy",
+  "destination": "/platform-ecosystem/academy",
+  "permanent": true
+ },
+ {
+  "source": "/platform/billing",
+  "destination": "/platform-ecosystem/billing",
+  "permanent": true
+ },
+ {
+  "source": "/platform/onboarding",
+  "destination": "/platform-ecosystem/onboarding",
+  "permanent": true
+ },
+ {
+  "source": "/platform/feedback",
+  "destination": "/platform-ecosystem/feedback-hub",
+  "permanent": true
+ },
+ {
+  "source": "/platform/partners",
+  "destination": "/platform-ecosystem/partner-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/vendors",
+  "destination": "/platform-ecosystem/vendor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/affiliates",
+  "destination": "/platform-ecosystem/affiliate-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/resellers",
+  "destination": "/platform-ecosystem/reseller-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/marketplace",
+  "destination": "/platform-ecosystem/marketplace",
+  "permanent": true
+ },
+ {
+  "source": "/platform/procurement",
+  "destination": "/platform-ecosystem/procurement",
+  "permanent": true
+ },
+ {
+  "source": "/platform/developers",
+  "destination": "/platform-ecosystem/developers",
+  "permanent": true
+ },
+ {
+  "source": "/platform/docs",
+  "destination": "/platform-ecosystem/documentation",
+  "permanent": true
+ },
+ {
+  "source": "/platform/api",
+  "destination": "/platform-ecosystem/api",
+  "permanent": true
+ },
+ {
+  "source": "/platform/status",
+  "destination": "/platform-ecosystem/system-status",
+  "permanent": true
+ },
+ {
+  "source": "/platform/integrations",
+  "destination": "/platform-ecosystem/integrations",
+  "permanent": true
+ },
+ {
+  "source": "/platform/sandbox",
+  "destination": "/platform-ecosystem/sandbox",
+  "permanent": true
+ },
+ {
+  "source": "/platform/labs",
+  "destination": "/platform-ecosystem/labs",
+  "permanent": true
+ },
+ {
+  "source": "/platform/changelog",
+  "destination": "/platform-ecosystem/changelog",
+  "permanent": true
+ },
+ {
+  "source": "/platform/careers",
+  "destination": "/platform-ecosystem/careers-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/trust",
+  "destination": "/platform-ecosystem/trust-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/media",
+  "destination": "/platform-ecosystem/media-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/investors",
+  "destination": "/platform-ecosystem/investor-portal",
+  "permanent": true
+ },
+ {
+  "source": "/platform/sustainability",
+  "destination": "/platform-ecosystem/sustainability-portal",
+  "permanent": true
+ },
+ {
+  "source": "/deals/black-friday",
+  "destination": "/deals-and-campaigns/black-friday",
+  "permanent": true
+ },
+ {
+  "source": "/deals/cyber-monday",
+  "destination": "/deals-and-campaigns/cyber-monday",
+  "permanent": true
+ },
+ {
+  "source": "/deals/11-11-singles-day",
+  "destination": "/deals-and-campaigns/11-11-singles-day",
+  "permanent": true
+ },
+ {
+  "source": "/deals/christmas",
+  "destination": "/deals-and-campaigns/christmas",
+  "permanent": true
+ },
+ {
+  "source": "/deals/new-year",
+  "destination": "/deals-and-campaigns/new-year",
+  "permanent": true
+ },
+ {
+  "source": "/deals/boxing-day",
+  "destination": "/deals-and-campaigns/boxing-day",
+  "permanent": true
+ },
+ {
+  "source": "/deals/year-end-clearance",
+  "destination": "/deals-and-campaigns/year-end-clearance",
+  "permanent": true
+ },
+ {
+  "source": "/deals/easter",
+  "destination": "/deals-and-campaigns/easter",
+  "permanent": true
+ },
+ {
+  "source": "/deals/valentines-day",
+  "destination": "/deals-and-campaigns/valentines-day",
+  "permanent": true
+ },
+ {
+  "source": "/deals/summer-sale",
+  "destination": "/deals-and-campaigns/summer-sale",
+  "permanent": true
+ },
+ {
+  "source": "/deals/back-to-business",
+  "destination": "/deals-and-campaigns/back-to-business",
+  "permanent": true
+ },
+ {
+  "source": "/deals/spring-sale",
+  "destination": "/deals-and-campaigns/spring-sale",
+  "permanent": true
+ },
+ {
+  "source": "/deals/anniversary",
+  "destination": "/deals-and-campaigns/anniversary",
+  "permanent": true
+ },
+ {
+  "source": "/deals/founders-day",
+  "destination": "/deals-and-campaigns/founders-day",
+  "permanent": true
+ },
+ {
+  "source": "/deals/flash-sale",
+  "destination": "/deals-and-campaigns/flash-sale",
+  "permanent": true
+ },
+ {
+  "source": "/deals/lifetime-deal",
+  "destination": "/deals-and-campaigns/lifetime-deal",
+  "permanent": true
+ },
+ {
+  "source": "/deals/startup-small-business",
+  "destination": "/deals-and-campaigns/startup-and-small-business",
+  "permanent": true
+ },
+ {
+  "source": "/deals/world-productivity-day",
+  "destination": "/deals-and-campaigns/world-productivity-day",
+  "permanent": true
+ },
+ {
+  "source": "/deals/halloween",
+  "destination": "/deals-and-campaigns/halloween",
+  "permanent": true
+ },
+ {
+  "source": "/deals/secret-deal",
+  "destination": "/deals-and-campaigns/secret-deal",
+  "permanent": true
+ },
+ {
+  "source": "/support/:slug",
+  "destination": "/support-and-contact/:slug",
+  "permanent": true
+ },
+ {
+  "source": "/contact/:slug",
+  "destination": "/support-and-contact/:slug",
+  "permanent": true
+ },
+ {
+  "source": "/board-members/:slug",
+  "destination": "/board-and-hall-of-fame/:slug",
+  "permanent": true
+ },
+ {
+  "source": "/hall-of-fame/:slug",
+  "destination": "/board-and-hall-of-fame/:slug",
+  "permanent": true
+ }
+]

@@ -1,0 +1,18 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { pages } from "@/content/pages";
+import { PRODUCT_PAGES } from "@/content/product-pages";
+
+// Only the 300 approved routes exist. Unknown paths get a real HTTP 404 (Cache Components
+// streams the page shell, so calling notFound() inside the page alone would answer 200).
+const valid = new Set([...pages.map((p) => p.path), ...Object.keys(PRODUCT_PAGES).map((s) => `/product/${s}`)]);
+
+export function proxy(req: NextRequest) {
+  const path = req.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  if (valid.has(path)) return NextResponse.next();
+  return NextResponse.rewrite(new URL("/_not-found", req.url), { status: 404 });
+}
+
+export const config = {
+  // Skip Next internals, API routes, metadata routes and static files.
+  matcher: ["/((?!_next/|api/|sitemap\\.xml|robots\\.txt|favicon\\.ico|.*\\.[a-z0-9]+$).*)"],
+};
