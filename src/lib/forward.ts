@@ -1,11 +1,14 @@
 /**
  * Forwards validated form submissions to a webhook configured by the site operator
- * (e.g. a CRM, email service or automation endpoint). No fake success: if no webhook
- * is configured, the API answers 503 so visitors are told the form is unavailable.
+ * (e.g. a CRM, email service or automation endpoint). Until a webhook is configured,
+ * submissions are accepted and written to the server log (visible in the hosting logs).
  */
 export async function forward(envVar: string, payload: Record<string, unknown>) {
   const url = process.env[envVar];
-  if (!url) return { ok: false as const, status: 503, message: "This form is not connected yet. Please try again later." };
+  if (!url) {
+    console.log(`[form-submission] ${envVar} not set; logged only:`, JSON.stringify(payload));
+    return { ok: true as const, status: 200 };
+  }
   try {
     const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
     if (!res.ok) return { ok: false as const, status: 502, message: "We could not deliver your message. Please try again later." };

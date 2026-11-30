@@ -40,7 +40,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
         <label htmlFor={dark ? "nl-email-f" : "nl-email"} className="sr-only">Email address</label>
         <input id={dark ? "nl-email-f" : "nl-email"} name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={input} />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <button disabled={state.kind === "sending"} className={`shrink-0 rounded-lg px-5 py-3 font-display font-semibold transition disabled:opacity-60 ${dark ? "bg-brass text-white hover:bg-brass-light hover:text-ink" : "bg-ink text-paper hover:bg-brass"}`}>
+        <button disabled={state.kind === "sending"} className={`shrink-0 rounded-lg px-5 py-3 font-display font-semibold transition disabled:opacity-60 ${dark ? "bg-brass text-white hover:bg-brass-light hover:text-ink" : "bg-brass text-white hover:bg-blue-700"}`}>
           {state.kind === "sending" ? "Sending..." : "Subscribe"}
         </button>
       </div>
@@ -118,7 +118,7 @@ export function ContactForm() {
         <FieldError id="c-consent" error={errors.consent} />
       </div>
       <div className="sm:col-span-2">
-        <button disabled={state.kind === "sending"} className="rounded-full bg-ink px-8 py-3 font-medium text-paper transition hover:bg-brass disabled:opacity-60">
+        <button disabled={state.kind === "sending"} className="rounded-full bg-brass px-8 py-3 font-semibold text-white shadow-lg shadow-brass/25 transition hover:bg-blue-700 disabled:opacity-60">
           {state.kind === "sending" ? "Sending..." : "Send Message"}
         </button>
         <p role="status" aria-live="polite" className={`mt-3 text-sm ${state.kind === "error" ? "text-signal" : "text-muted"}`}>{state.message}</p>
