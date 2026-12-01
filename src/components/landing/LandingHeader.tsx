@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import type { MenuGroup, SiteMenu } from "@/content/menu";
 import { MobileDrawer } from "@/components/MobileDrawer";
@@ -27,7 +28,7 @@ export const PRODUCT: Group = {
 function buildSearchIndex(menu: SiteMenu) {
   const seen = new Set<string>();
   const out: (Link & { group: string })[] = [];
-  for (const d of menu.directory)
+  for (const d of menu.sectionPages ?? menu.directory)
     for (const p of d.pages)
       if (!seen.has(p.href)) { seen.add(p.href); out.push({ label: p.label, href: p.href, group: d.label }); }
   return out;
@@ -35,12 +36,12 @@ function buildSearchIndex(menu: SiteMenu) {
 
 // Shown when the search box is empty.
 const START_HERE: (Link & { group: string })[] = [
-  { label: "Lead27 Features", href: "/product/features", group: "Product" },
-  { label: "How The Workflow Works", href: "/product/workflow", group: "Product" },
-  { label: "Plans And Pricing", href: "/product/pricing", group: "Product" },
-  { label: "Frequently Asked Questions", href: "/product/faq", group: "Product" },
-  { label: "Talk To The Team", href: "/product/contact", group: "Product" },
-  { label: "Site Map", href: "/site-map", group: "Directory" },
+  { label: "Features", href: "/product/features", group: "Product" },
+  { label: "Workflow", href: "/product/workflow", group: "Product" },
+  { label: "Pricing", href: "/product/pricing", group: "Product" },
+  { label: "FAQ", href: "/product/faq", group: "Product" },
+  { label: "Contact", href: "/product/contact", group: "Product" },
+  { label: "Site Map", href: "/site-map", group: "Company" },
 ];
 
 const Chevron = ({ open }: { open?: boolean }) => (
@@ -71,8 +72,6 @@ const Arrow = () => (
   </svg>
 );
 
-
-const CORPORATE = new Set(["Company", "Solutions", "Business", "Support", "Platform", "Deals"]);
 
 type MegaCol ={ title: string; href?: string; links: Link[]; more?: number };
 function megaColumns(g: Group): MegaCol[] {
@@ -207,7 +206,7 @@ export function LandingHeader({
   onLogin,
   onCta,
   menu: siteMenu,
-  pathname,
+  pathname: pathnameProp,
 }: {
   menu: SiteMenu;
   pathname?: string;
@@ -221,6 +220,8 @@ export function LandingHeader({
   onLogin: () => void;
   onCta: () => void;
 }) {
+  const routePath = usePathname();
+  const pathname = pathnameProp ?? (routePath && routePath !== "/" ? routePath : undefined);
   const [dropdown, setDropdown] = useState<string | null>(null);
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
@@ -234,20 +235,8 @@ export function LandingHeader({
     if (closeTimer.current) clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(() => setDropdown(null), 180);
   };
-  const GROUPS = useMemo(() => [PRODUCT, ...siteMenu.groups], [siteMenu]);
-  // Desktop bar: the corporate groups share one "Company" mega-menu so the bar fits on one line.
-  const DESKTOP_GROUPS = useMemo(() => {
-    const corp = siteMenu.groups.filter((g) => CORPORATE.has(g.label));
-    if (!corp.length) return GROUPS;
-    const company: Group = {
-      label: "Company",
-      href: corp[0].href,
-      children: corp.map((g) => ({ label: g.label, href: g.href, pages: g.children.slice(0, 7), count: g.children.length })),
-      featured: [],
-      total: corp.reduce((s, g) => s + g.total, 0),
-    };
-    return [...GROUPS.filter((g) => !CORPORATE.has(g.label)), company];
-  }, [GROUPS, siteMenu]);
+  // Header bar groups come from the server-built menu (same groups as the footer and search).
+  const DESKTOP_GROUPS = useMemo(() => [PRODUCT, ...(siteMenu.sections ?? siteMenu.groups)], [siteMenu]);
   const searchIndex = useMemo(() => buildSearchIndex(siteMenu), [siteMenu]);
 
   // "/" opens search, like the reference header.
@@ -268,9 +257,8 @@ export function LandingHeader({
     setMenu(false);
     go(href);
   };
-  // Inner pages: exactly one group is highlighted, the first that contains the current page.
-  const inGroup = (g: Group) => !!pathname && g.children.some((c) => pathname === c.href || pathname.startsWith(c.href + "/") || c.pages?.some((p) => p.href === pathname));
-  const activeGroup = pathname ? DESKTOP_GROUPS.find(inGroup)?.label ?? (siteMenu.groups.some((g) => CORPORATE.has(g.label) && inGroup(g)) ? "Company" : undefined) : undefined;
+  // Every page belongs to exactly one directory section, which is also exactly one header group.
+  const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname))?.label : undefined;
   const groupActive = (g: Group) => (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
 
   return (
@@ -283,7 +271,7 @@ export function LandingHeader({
         </button>
 
         <nav className="hx-menu" aria-label="Main">
-          <button type="button" className="hx-link" data-active={active === "home"} onClick={onHome}>
+          <button type="button" className="hx-link" data-active={!pathname && active === "home"} onClick={onHome}>
             Home
           </button>
           {DESKTOP_GROUPS.map((g) => {
@@ -310,7 +298,7 @@ export function LandingHeader({
                               ))}
                             </div>
                             {col.more ? (
-                              <button type="button" className="hx-mega-all" onClick={() => nav(col.href!)}>View All {col.more} pages →</button>
+                              <button type="button" className="hx-mega-all" onClick={() => nav(col.href!)}>View All {col.more} Pages →</button>
                             ) : null}
                           </div>
                         ))}
@@ -364,14 +352,14 @@ export function LandingHeader({
               </button>
             </div>
             <div className="hx-mobile-inner">
-              <button type="button" className="hx-acc-row" data-active={active === "home"} onClick={() => { setMenu(false); onHome(); }}>
+              <button type="button" className="hx-acc-row" data-active={!pathname && active === "home"} onClick={() => { setMenu(false); onHome(); }}>
                 Home
               </button>
-              {[...DESKTOP_GROUPS, { label: "More", href: "", children: [...siteMenu.more, ...siteMenu.legal.filter((l) => !siteMenu.more.some((m) => m.href === l.href))], featured: [], total: 0 }].map((g) => {
+              {DESKTOP_GROUPS.map((g) => {
                 const isOpen = accOpen === g.label;
                 return (
                   <div key={g.label} className="hx-acc">
-                    <button type="button" className="hx-acc-row" aria-expanded={isOpen} onClick={() => setAccOpen(isOpen ? null : g.label)}>
+                    <button type="button" className="hx-acc-row" data-active={groupActive(g)} aria-expanded={isOpen} onClick={() => setAccOpen(isOpen ? null : g.label)}>
                       {g.label}
                       <Chevron open={isOpen} />
                     </button>

@@ -8,7 +8,8 @@ import { verified } from "@/content/verified";
 import { faqs } from "@/content/faq";
 import { site } from "@/content/site";
 import type { CategoryKey, PageDef } from "@/content/types";
-import { Hero, Container, CardGrid, RelatedLinks, CTA, FaqList, SectionHeader, Check, Arrow } from "@/components/ui";
+import { Hero, Container, CardGrid, RelatedLinks, CTA, FaqList, SectionHeader, Check, Arrow, btnPrimary, btnGhost } from "@/components/ui";
+import { toTitleCase } from "@/lib/text";
 import { ContactForm, NewsletterForm } from "@/components/Forms";
 
 
@@ -52,9 +53,9 @@ function Body({ p }: { p: PageDef }) {
   if (v) {
     return (
       <article className="grid gap-10 lg:grid-cols-[18rem_1fr]">
-        {v.image && <Image src={v.image} alt={`Portrait of ${v.name}`} width={576} height={720} className="h-auto w-full rounded-2xl object-cover" />}
-        <div className="prose-lead max-w-3xl text-lg">
-          {(v.role || v.organisation) && <p className="font-medium">{[v.role, v.organisation].filter(Boolean).join(", ")}</p>}
+        {v.image && <Image src={v.image} alt={`Portrait of ${v.name}`} width={576} height={720} className="h-auto w-full rounded-2xl border border-line object-cover shadow-[var(--shadow-card)]" />}
+        <div className="glass prose-lead max-w-3xl rounded-2xl p-6 text-lg text-muted sm:p-8">
+          {(v.role || v.organisation) && <p className="font-medium text-ink">{[v.role, v.organisation].filter(Boolean).join(", ")}</p>}
           {v.body.map((b, i) => <p key={i}>{b}</p>)}
           <p className="text-sm text-muted">Source: <a href={v.source} className="underline" rel="noopener">{v.source}</a></p>
         </div>
@@ -62,24 +63,25 @@ function Body({ p }: { p: PageDef }) {
     );
   }
   const showToc = p.sections.length >= 4;
-  const panel = "glass-panel rounded-2xl border border-slate-200 bg-white p-5 sm:p-8";
+  const panel = "glass rounded-2xl p-5 sm:p-8";
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-3 lg:gap-12">
       <article className="min-w-0 space-y-6 sm:space-y-8 lg:col-span-2">
         {p.sections.map((s, idx) => {
           const highlight = /experiment|takeaway/i.test(s.heading);
           return (
-            <section key={s.heading} id={anchor(s.heading)} className={`scroll-mt-24 ${idx === 0 ? panel : highlight ? "glass-panel rounded-2xl border border-brass/30 bg-gradient-to-br from-blue-50 to-white p-5 sm:p-8" : ""}`}>
-              <h2 className="mb-3 flex items-center gap-3 font-display text-xl font-bold text-slate-900 sm:mb-4 sm:text-2xl md:text-3xl">
-                {s.heading}
+            <section key={s.heading} id={anchor(s.heading)} className={`reveal scroll-mt-28 ${idx === 0 ? panel : highlight ? "glass-accent rounded-2xl p-5 sm:p-8" : "px-1 sm:px-2"}`}>
+              <h2 className="mb-3 flex items-center gap-3 font-display text-xl font-bold tracking-tight text-ink sm:mb-4 sm:text-2xl md:text-3xl">
+                <span aria-hidden className="sec-bar h-6 w-1 shrink-0 rounded-full bg-gradient-to-b from-brass to-brass/10" />
+                {toTitleCase(s.heading)}
               </h2>
-              <div className="prose-lead text-base leading-relaxed text-slate-600 sm:text-lg">
+              <div className="prose-lead text-base leading-relaxed text-muted sm:text-lg">
                 {s.body.map((b, i) => <p key={i}>{b}</p>)}
               </div>
               {s.bullets && (
                 <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   {s.bullets.map((b, i) => (
-                    <li key={b} className={`flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm font-medium text-slate-700 ${i === s.bullets!.length - 1 && s.bullets!.length % 2 ? "sm:col-span-2" : ""}`}>
+                    <li key={b} className={`chip-item dz-border flex items-start gap-3 rounded-xl border border-line bg-surface-2/70 p-4 text-sm font-medium text-ink/85 ${i === s.bullets!.length - 1 && s.bullets!.length % 2 ? "sm:col-span-2" : ""}`}>
                       <Check className="mt-0.5 h-5 w-5" />
                       <span>{b}</span>
                     </li>
@@ -91,31 +93,31 @@ function Body({ p }: { p: PageDef }) {
         })}
       </article>
       <aside>
-        <div className="glass-panel sticky top-24 space-y-6 rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="border-b border-slate-200 pb-6">
+        <div className="glass sticky top-24 space-y-6 rounded-2xl p-6">
+          <div className="border-b border-line pb-6">
             <span className="text-xs font-bold uppercase tracking-wider text-brass">{categories[p.category].label}</span>
-            <p className="mt-1 font-display text-lg font-bold text-slate-900">{p.title}</p>
-            {p.kind === "article" && <p className="mt-1 text-sm text-slate-500">{readMinutes(p)} min read • {p.sections.length} sections</p>}
+            <p className="mt-1 font-display text-lg font-bold text-ink">{toTitleCase(p.title)}</p>
+            {p.kind === "article" && <p className="mt-1 text-sm text-muted">{readMinutes(p)} Min Read • {p.sections.length} Sections</p>}
           </div>
           {showToc && (
             <nav aria-label="On this page">
-              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">On This Page</p>
-              <ol className="mt-3 space-y-2 text-sm">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted">On This Page</p>
+              <ol className="mt-3 space-y-0.5 border-l border-line text-sm">
                 {p.sections.map((s) => (
-                  <li key={s.heading}><a href={`#${anchor(s.heading)}`} className="text-slate-600 transition-colors hover:text-brass">{s.heading}</a></li>
+                  <li key={s.heading}><a href={`#${anchor(s.heading)}`} className="toc-link text-muted">{toTitleCase(s.heading)}</a></li>
                 ))}
               </ol>
             </nav>
           )}
           <div className="space-y-3 text-sm">
-            <div className="flex items-center justify-between text-slate-600"><span>Edition:</span><span className="font-semibold text-brass">19 Nov 2026</span></div>
-            <div className="flex items-center justify-between text-slate-600"><span>Venue:</span><span className="font-semibold text-brass">The Circle, Zurich</span></div>
+            <div className="flex items-center justify-between text-muted"><span>Edition</span><span className="font-semibold text-brass">19 Nov 2026</span></div>
+            <div className="flex items-center justify-between text-muted"><span>Venue</span><span className="font-semibold text-brass">The Circle, Zurich</span></div>
           </div>
-          <Link href="/stay-informed" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brass px-6 py-3 font-semibold text-white shadow-lg shadow-brass/25 transition duration-300 hover:bg-blue-700">
+          <Link href="/stay-informed" className={`${btnPrimary} w-full justify-center`}>
             Stay Informed <Arrow />
           </Link>
           {categories[p.category].hub !== p.path && (
-            <Link href={categories[p.category].hub} className="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 px-6 py-3 text-sm font-semibold text-slate-700 transition hover:border-brass hover:text-brass">
+            <Link href={categories[p.category].hub} className={`${btnGhost} w-full justify-center`}>
               All {categories[p.category].label}
             </Link>
           )}
@@ -141,13 +143,13 @@ function HubListing({ p, category }: { p: PageDef; category: CategoryKey }) {
     <>
       {live.length > 0 && <CardGrid items={live} numbered />}
       {pending.length > 0 && (
-        <div className="mt-10 rounded-2xl border border-dashed border-line bg-white/50 p-8">
-          <h2 className="font-display text-2xl">Awaiting Verification</h2>
+        <div className="glass reveal mt-10 rounded-2xl border-dashed p-6 sm:p-8">
+          <h2 className="font-display text-2xl text-ink">Awaiting Verification</h2>
           <p className="mt-2 max-w-2xl text-muted">
             {pending.length} {categories[p.category].label.toLowerCase()} entries are reserved for verified content. LEAD27 does not publish unconfirmed names, photos, logos or details.
           </p>
           <ul className="mt-6 flex flex-wrap gap-2">
-            {pending.map((x) => <li key={x.path}><Link href={x.path} className="inline-block rounded-full border border-line px-3 py-1 text-sm text-muted hover:border-brass hover:text-ink">{x.title}</Link></li>)}
+            {pending.map((x) => <li key={x.path}><Link href={x.path} className="chip-item inline-block rounded-full border border-line bg-surface-2/60 px-3 py-1 text-sm text-muted hover:text-brass">{toTitleCase(x.title)}</Link></li>)}
           </ul>
         </div>
       )}
@@ -161,9 +163,9 @@ function SiteMapListing() {
     <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
       {groups.map(([k, c]) => (
         <section key={k}>
-          <h2 className="font-display text-xl">{c.label}</h2>
+          <h2 className="font-display text-xl text-ink">{c.label}</h2>
           <ul className="mt-3 space-y-1 text-sm">
-            {pagesInCategory(k).map((x) => <li key={x.path}><Link href={x.path} className="text-muted hover:text-ink">{x.title}</Link></li>)}
+            {pagesInCategory(k).map((x) => <li key={x.path}><Link href={x.path} className="text-muted transition-colors hover:text-brass">{x.title}</Link></li>)}
           </ul>
         </section>
       ))}
@@ -201,10 +203,10 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
         primary={p.path === "/contact" ? { label: "Send A Message", href: "#contact-form" } : p.path === "/stay-informed" ? { label: "Subscribe", href: "#subscribe" } : { label: "Stay Informed", href: "/stay-informed" }}
         secondary={categories[p.category].hub !== p.path && p.category !== "main" ? { label: `All ${categories[p.category].label}`, href: categories[p.category].hub } : { label: "Contact LEAD27", href: "/contact" }}
       />
-      <section className="bg-paper py-8 sm:py-10 md:py-14">
+      <section className="relative py-10 sm:py-14 md:py-20">
         <Container>
-          {p.path === "/contact" && <div id="contact-form" className="glass-panel mb-10 max-w-3xl scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"><ContactForm /></div>}
-          {p.path === "/stay-informed" && <div id="subscribe" className="glass-panel mb-10 max-w-xl scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-5 sm:p-8"><NewsletterForm /></div>}
+          {p.path === "/contact" && <div id="contact-form" className="glass mb-10 max-w-3xl scroll-mt-28 rounded-2xl p-5 sm:p-8"><ContactForm /></div>}
+          {p.path === "/stay-informed" && <div id="subscribe" className="glass mb-10 max-w-xl scroll-mt-28 rounded-2xl p-5 sm:p-8"><NewsletterForm /></div>}
           {p.path === "/frequently-asked-questions" && (
             <div className="mx-auto mb-10 w-full max-w-3xl sm:mb-14">
               <SectionHeader badge="Page FAQs" title="Frequently Asked Questions" subtitle="Answers based only on confirmed LEAD27 information." />
@@ -216,7 +218,8 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
           {(() => {
             const sec = p.path === "/site-map" ? undefined : sectionOf(p);
             return sec ? (
-              <div className={p.sections.length ? "mt-14" : ""}>
+              <div className={p.sections.length ? "mt-16 sm:mt-24" : ""}>
+                {p.sections.length > 0 && <div aria-hidden className="section-divider mb-16 sm:mb-24" />}
                 <div className="mb-8 sm:mb-10"><SectionHeader badge={categories[sec].label} title={`Explore ${categories[sec].label}`} subtitle="Every page in this section, in one place." /></div>
                 <HubListing p={p} category={sec} />
               </div>

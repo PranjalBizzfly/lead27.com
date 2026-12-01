@@ -1,0 +1,53 @@
+/* Homepage depth layer (d3-*). Used by Depth3D.tsx. */
+@property --d3-spin { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+.h27-home { position: relative; isolation: isolate; }
+
+/* parallax backdrop: pinned to the viewport while inside the homepage, clipped to it */
+.d3-backdrop { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.d3-backdrop-pin { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.d3-orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .5; will-change: transform; }
+.d3-orb-a { width: 46vw; height: 46vw; max-width: 620px; max-height: 620px; left: -14vw; top: 34vh; background: radial-gradient(circle, color-mix(in srgb, var(--h27-accent-2) 30%, transparent), transparent 70%); }
+.d3-orb-b { width: 38vw; height: 38vw; max-width: 520px; max-height: 520px; right: -12vw; top: 78vh; background: radial-gradient(circle, color-mix(in srgb, var(--h27-accent) 22%, transparent), transparent 70%); }
+.d3-orb-c { width: 28vw; height: 28vw; max-width: 380px; max-height: 380px; left: 38vw; top: 120vh; background: radial-gradient(circle, color-mix(in srgb, #6366f1 16%, transparent), transparent 70%); }
+.d3-plane { position: absolute; left: -20%; right: -20%; bottom: -40%; height: 120%; background-image: linear-gradient(color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--border) 70%, transparent) 1px, transparent 1px); background-size: 64px 64px; transform: perspective(900px) rotateX(64deg); transform-origin: 50% 100%; opacity: .22; -webkit-mask-image: linear-gradient(to top, #000, transparent 70%); mask-image: linear-gradient(to top, #000, transparent 70%); }
+:root[data-theme=light] .d3-orb { opacity: .35; }
+
+/* scroll rise wrapper */
+.d3-rise { will-change: transform; }
+
+/* pointer tilt: individual `rotate` composes with any motion transform already on the card */
+.d3-tilt { rotate: var(--d3-axis, 1 0 0) var(--d3-ang, 0deg); transition: rotate .5s cubic-bezier(.22, 1, .36, 1), box-shadow .4s ease; }
+.d3-tilt.d3-on { transition: rotate .12s linear, box-shadow .4s ease; box-shadow: 0 40px 80px -40px #000c, 0 18px 40px -24px color-mix(in srgb, var(--h27-accent-2) 45%, transparent); }
+:root[data-theme=light] .d3-tilt.d3-on { box-shadow: 0 34px 60px -34px #1a2b5a55, 0 14px 30px -22px color-mix(in srgb, var(--h27-accent-2) 35%, transparent); }
+
+/* animated gradient edge + soft spotlight, appended on first hover */
+.d3-edge { position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s ease; }
+.d3-edge::before { content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; background: conic-gradient(from var(--d3-spin), transparent 0 55%, color-mix(in srgb, var(--h27-accent) 85%, transparent) 72%, #a5b4fc 80%, transparent 92%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: d3-spin 4s linear infinite; animation-play-state: paused; }
+.d3-edge::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--d3-mx, 50%) var(--d3-my, 50%), color-mix(in srgb, var(--h27-accent) 9%, transparent), transparent 60%); }
+.d3-on > .d3-edge { opacity: 1; }
+.d3-on > .d3-edge::before { animation-play-state: running; }
+@keyframes d3-spin { to { --d3-spin: 360deg; } }
+
+/* magnetic CTA */
+.d3-magnet { transition: translate .25s cubic-bezier(.22, 1, .36, 1); }
+
+/* hero: light sweep + rotating 3D ring behind the cards */
+.h27-ring3d { position: absolute; left: 50%; top: 50%; width: 78%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--h27-accent) 26%, transparent); box-shadow: 0 0 40px -10px color-mix(in srgb, var(--h27-accent) 30%, transparent) inset; transform: translateZ(-60px) rotateX(72deg); animation: d3-ring 26s linear infinite; pointer-events: none; }
+.h27-ring3d::before { content: ""; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: var(--h27-accent); box-shadow: 0 0 14px var(--h27-accent); }
+.h27-ring3d.is-b { width: 60%; animation-duration: 34s; animation-direction: reverse; transform: translateZ(-30px) rotateX(72deg) rotateY(24deg); border-style: dashed; opacity: .7; }
+.h27-sweep { position: absolute; inset: 0; overflow: hidden; border-radius: 24px; pointer-events: none; transform: translateZ(80px); }
+.h27-sweep::before { content: ""; position: absolute; top: -20%; bottom: -20%; width: 28%; left: -40%; background: linear-gradient(100deg, transparent, color-mix(in srgb, #fff 10%, transparent), transparent); transform: skewX(-14deg); animation: d3-sweep 7s cubic-bezier(.6, 0, .3, 1) infinite; }
+:root[data-theme=light] .h27-sweep::before { background: linear-gradient(100deg, transparent, #ffffff80, transparent); }
+@keyframes d3-ring { from { transform: translateZ(-60px) rotateX(72deg) rotateZ(0deg); } to { transform: translateZ(-60px) rotateX(72deg) rotateZ(360deg); } }
+.h27-ring3d.is-b { animation-name: d3-ring-b; }
+@keyframes d3-ring-b { from { transform: translateZ(-30px) rotateX(72deg) rotateY(24deg) rotateZ(0deg); } to { transform: translateZ(-30px) rotateX(72deg) rotateY(24deg) rotateZ(360deg); } }
+@keyframes d3-sweep { 0%, 55% { left: -40%; } 100% { left: 120%; } }
+
+@media (max-width: 640px) { .d3-orb { filter: blur(50px); } .d3-plane { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .d3-tilt, .d3-edge, .d3-magnet { transition: none !important; rotate: none !important; translate: none !important; }
+  .d3-edge::before, .h27-ring3d, .h27-sweep::before { animation: none !important; }
+  .h27-sweep { display: none; }
+}
+.h27-scene:not([data-active=true]) .h27-sweep::before { animation-play-state: paused; }

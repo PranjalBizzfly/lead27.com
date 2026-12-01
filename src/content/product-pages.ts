@@ -1,4 +1,4 @@
-// Product sub-pages (/product/[slug]) — shared by the server route (params + metadata) and the client pages.
+// Product sub-pages (/product/[slug]), shared by the server route (params + metadata) and the client pages.
 export type ProductSlug = "features" | "workflow" | "pricing" | "faq" | "contact";
 
 export const PRODUCT_PAGES: Record<ProductSlug, { title: string; description: string }> = {

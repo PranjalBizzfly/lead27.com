@@ -22,7 +22,7 @@ async function submit(url: string, data: Record<string, unknown>): Promise<State
   }
 }
 
-const input = "w-full font-[inherit] text-sm rounded-lg border border-line bg-white px-4 py-3 text-ink placeholder:text-muted focus:border-brass focus:outline-none";
+const input = "w-full font-[inherit] text-sm rounded-lg border border-line bg-surface-2 px-4 py-3 text-ink placeholder:text-muted transition focus:border-brass focus:outline-none focus:ring-2 focus:ring-brass/25";
 
 export function NewsletterForm({ dark = false }: { dark?: boolean }) {
   const [state, setState] = useState<State>({ kind: "idle" });
@@ -40,7 +40,7 @@ export function NewsletterForm({ dark = false }: { dark?: boolean }) {
         <label htmlFor={dark ? "nl-email-f" : "nl-email"} className="sr-only">Email address</label>
         <input id={dark ? "nl-email-f" : "nl-email"} name="email" type="email" required autoComplete="email" placeholder="you@company.com" className={input} />
         <input type="text" name="company_website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-        <button disabled={state.kind === "sending"} className={`shrink-0 rounded-lg px-5 py-3 font-display font-semibold transition disabled:opacity-60 ${dark ? "bg-brass text-white hover:bg-brass-light hover:text-ink" : "bg-brass text-white hover:bg-blue-700"}`}>
+        <button disabled={state.kind === "sending"} className={`shrink-0 rounded-lg px-5 py-3 font-display font-semibold transition disabled:opacity-60 ${dark ? "bg-accent text-white hover:bg-accent-hover" : "bg-accent text-white hover:bg-accent-hover"}`}>
           {state.kind === "sending" ? "Sending..." : "Subscribe"}
         </button>
       </div>
@@ -81,7 +81,7 @@ export function ContactForm() {
         <FieldError id="c-email" error={errors.email} />
       </div>
       <div className="sm:col-span-2">
-        <PhoneField form={form} idPrefix="c" inputClass={input} panelClass="border-line bg-white text-ink" />
+        <PhoneField form={form} idPrefix="c" inputClass={input} panelClass="border-line bg-surface text-ink" />
       </div>
       <div>
         <label htmlFor="c-organisation" className="mb-1 block text-sm font-medium">Organisation</label>
@@ -118,7 +118,7 @@ export function ContactForm() {
         <FieldError id="c-consent" error={errors.consent} />
       </div>
       <div className="sm:col-span-2">
-        <button disabled={state.kind === "sending"} className="rounded-full bg-brass px-8 py-3 font-semibold text-white shadow-lg shadow-brass/25 transition hover:bg-blue-700 disabled:opacity-60">
+        <button disabled={state.kind === "sending"} className="rounded-full bg-accent px-8 py-3 font-semibold text-white shadow-lg shadow-accent/25 transition hover:-translate-y-0.5 hover:bg-accent-hover disabled:opacity-60">
           {state.kind === "sending" ? "Sending..." : "Send Message"}
         </button>
         <p role="status" aria-live="polite" className={`mt-3 text-sm ${state.kind === "error" ? "text-signal" : "text-muted"}`}>{state.message}</p>

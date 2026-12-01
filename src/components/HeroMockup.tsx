@@ -22,16 +22,17 @@ const accentFor = (p: PageDef): [string, string] => ACCENTS[p.category] ?? ["#25
 function Frame({ p, url, children, badge }: { p: PageDef; url: string; children: React.ReactNode; badge?: string }) {
   const [a, b] = accentFor(p);
   return (
-    <div className="relative mx-auto w-full max-w-[560px] [perspective:1400px]">
+    <div className="mk-layer relative mx-auto w-full max-w-[560px] [perspective:1400px]">
       <div aria-hidden className="absolute -inset-6 rounded-[2rem] opacity-60 blur-3xl" style={{ background: `radial-gradient(60% 60% at 60% 40%, ${a}55, transparent 70%)` }} />
-      <div className="relative rounded-3xl border border-white/10 bg-slate-900/70 p-4 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl transition duration-500 hover:[transform:rotateY(-2deg)_rotateX(2deg)] sm:p-5">
+      <div className="mockup-float"><div className="mockup-frame mockup-tilt relative rounded-3xl p-4 shadow-[0_40px_90px_-30px_rgba(2,6,23,0.75)] backdrop-blur-xl sm:p-5">
+        <div aria-hidden className="pointer-events-none absolute inset-x-8 top-0 h-px" style={{ background: `linear-gradient(90deg, transparent, ${a}aa, transparent)` }} />
         <div className="mb-4 flex items-center gap-3">
           <span className="flex gap-1.5" aria-hidden>
             <i className="h-3 w-3 rounded-full bg-red-400/90" />
             <i className="h-3 w-3 rounded-full bg-amber-400/90" />
             <i className="h-3 w-3 rounded-full bg-emerald-400/90" />
           </span>
-          <span className="truncate rounded-md bg-slate-950/60 px-2.5 py-1 font-mono text-[11px] text-slate-400">{url}</span>
+          <span className="truncate rounded-md mk-inset mk-muted px-2.5 py-1 font-mono text-[11px]">{url}</span>
           {badge && (
             <span className="ml-auto shrink-0 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold" style={{ borderColor: `${a}66`, color: b, background: `${a}1f` }}>
               {badge}
@@ -39,7 +40,7 @@ function Frame({ p, url, children, badge }: { p: PageDef; url: string; children:
           )}
         </div>
         {children}
-      </div>
+      </div></div>
     </div>
   );
 }
@@ -47,7 +48,7 @@ function Frame({ p, url, children, badge }: { p: PageDef; url: string; children:
 function Chip({ p, children, className = "" }: { p: PageDef; children: React.ReactNode; className?: string }) {
   const [a, b] = accentFor(p);
   return (
-    <span className={`absolute z-10 hidden items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold shadow-lg backdrop-blur-md sm:inline-flex ${className}`} style={{ borderColor: `${a}66`, color: b, background: "rgba(2,6,23,0.85)" }}>
+    <span className={`mk-chip absolute z-10 hidden items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-bold shadow-lg backdrop-blur-md sm:inline-flex ${className}`} style={{ borderColor: `${a}66`, color: b, background: "color-mix(in srgb, var(--color-surface) 90%, transparent)" }}>
       <i aria-hidden className="h-2 w-2 rounded-full" style={{ background: a }} />
       {children}
     </span>
@@ -61,24 +62,24 @@ function Outline({ p, minutes }: { p: PageDef; minutes: number }) {
   const vs = p.title.match(/^(.+?)\s+(?:Vs\.?|vs\.?|Versus|And)\s+(.+)$/);
   return (
     <>
-      <div className="rounded-2xl border border-white/10 p-4" style={{ background: `linear-gradient(135deg, ${a}33, rgba(15,23,42,0.6))` }}>
+      <div className="rounded-2xl border border-[var(--mk-line)] p-4" style={{ background: `linear-gradient(135deg, ${a}2e, transparent 75%)` }}>
         <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: b }}>{toTitleCase(p.eyebrow)}</p>
-        <p className="mt-1.5 font-display text-lg font-extrabold leading-snug text-white">{toTitleCase(p.title)}</p>
+        <p className="mt-1.5 font-display text-lg font-extrabold leading-snug mk-text">{toTitleCase(p.title)}</p>
         {vs ? (
           <div className="mt-4">
-            <div className="flex justify-between text-[11px] font-semibold text-slate-300">
+            <div className="flex justify-between text-[11px] font-semibold mk-muted">
               <span>{toTitleCase(vs[1])}</span>
               <span>{toTitleCase(vs[2])}</span>
             </div>
-            <div className="relative mt-2 h-2 rounded-full bg-slate-800">
+            <div className="relative mt-2 h-2 rounded-full bg-[var(--mk-line)]">
               <div className="absolute inset-y-0 left-0 w-1/2 rounded-full" style={{ background: `linear-gradient(90deg, ${a}, ${b})` }} />
-              <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white bg-slate-950 shadow" />
+              <span className="absolute left-1/2 top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-[var(--mk-text)] bg-[var(--color-surface)] shadow" />
             </div>
           </div>
         ) : (
-          <div className="mt-4 flex items-center gap-3 text-[11px] text-slate-300">
+          <div className="mt-4 flex items-center gap-3 text-[11px] mk-muted">
             <span>{minutes} Min Read</span>
-            <div className="h-1.5 flex-1 rounded-full bg-slate-800">
+            <div className="h-1.5 flex-1 rounded-full bg-[var(--mk-line)]">
               <div className="h-full w-2/5 rounded-full" style={{ background: `linear-gradient(90deg, ${a}, ${b})` }} />
             </div>
           </div>
@@ -86,9 +87,9 @@ function Outline({ p, minutes }: { p: PageDef; minutes: number }) {
       </div>
       <ul className="mt-3 space-y-2">
         {heads.map((h, i) => (
-          <li key={h + i} className="flex items-center gap-3 rounded-xl border border-white/5 bg-slate-950/50 px-3.5 py-2.5">
+          <li key={h + i} className="flex items-center gap-3 rounded-xl mk-inset px-3.5 py-2.5">
             <span className="grid h-7 w-7 shrink-0 place-items-center rounded-lg text-[11px] font-bold" style={{ background: `${a}26`, color: b }}>{String(i + 1).padStart(2, "0")}</span>
-            <span className="truncate text-[13px] font-semibold text-slate-200">{toTitleCase(h)}</span>
+            <span className="truncate text-[13px] font-semibold mk-text">{toTitleCase(h)}</span>
             {i === 0 && <span className="ml-auto h-2 w-2 shrink-0 rounded-full" style={{ background: a, boxShadow: `0 0 10px ${a}` }} />}
           </li>
         ))}
@@ -104,13 +105,13 @@ function Tiles({ p, kids }: { p: PageDef; kids: Child[] }) {
     <>
       <div className="grid grid-cols-2 gap-2.5">
         {kids.slice(0, 6).map((k, i) => (
-          <div key={k.path} className="rounded-xl border border-white/5 bg-slate-950/50 p-3">
+          <div key={k.path} className="rounded-xl mk-inset p-3">
             <span className="block h-1.5 w-8 rounded-full" style={{ background: i % 2 ? b : a, opacity: 0.9 }} />
-            <p className="mt-2.5 line-clamp-2 text-[12.5px] font-semibold leading-snug text-slate-200">{toTitleCase(k.title)}</p>
+            <p className="mt-2.5 line-clamp-2 text-[12.5px] font-semibold leading-snug mk-text">{toTitleCase(k.title)}</p>
           </div>
         ))}
       </div>
-      <div className="mt-3 flex items-center justify-between rounded-xl border border-white/5 bg-slate-950/50 px-3.5 py-2.5 text-[12px] text-slate-300">
+      <div className="mt-3 flex items-center justify-between rounded-xl mk-inset px-3.5 py-2.5 text-[12px] mk-muted">
         <span>{kids.length} Pages In This Section</span>
         <span className="font-semibold" style={{ color: b }}>Explore →</span>
       </div>
@@ -124,17 +125,17 @@ function Ticket({ p }: { p: PageDef }) {
   const [a, b] = accentFor(p);
   const rows = [["Date", ev.date], ["Venue", ev.venue], ["City", `${ev.city}, ${ev.country}`]];
   return (
-    <div className="overflow-hidden rounded-2xl border border-white/10" style={{ background: `linear-gradient(135deg, ${a}40, rgba(15,23,42,0.8))` }}>
+    <div className="overflow-hidden rounded-2xl border border-[var(--mk-line)]" style={{ background: `linear-gradient(135deg, ${a}38, transparent 80%)` }}>
       <div className="p-5">
         <p className="text-[11px] font-bold uppercase tracking-widest" style={{ color: b }}>LEAD27 2026</p>
-        <p className="mt-1 font-display text-2xl font-extrabold text-white">Navigate Through Tensions</p>
+        <p className="mt-1 font-display text-2xl font-extrabold mk-text">Navigate Through Tensions</p>
       </div>
-      <div className="border-t border-dashed border-white/20 p-5">
+      <div className="border-t border-dashed border-[var(--mk-line)] p-5">
         <dl className="grid gap-3">
           {rows.map(([k, v]) => (
             <div key={k} className="flex items-center justify-between gap-4 text-sm">
-              <dt className="text-slate-400">{k}</dt>
-              <dd className="font-semibold text-white">{v}</dd>
+              <dt className="mk-muted">{k}</dt>
+              <dd className="font-semibold mk-text">{v}</dd>
             </div>
           ))}
         </dl>
@@ -150,8 +151,8 @@ function FormPreview({ p }: { p: PageDef }) {
     <div className="space-y-3">
       {["Full Name", "Email Address", "Phone Number", "Your Message"].map((l, i) => (
         <div key={l}>
-          <p className="mb-1.5 text-[11px] font-semibold text-slate-400">{l}</p>
-          <div className={`rounded-xl border border-white/10 bg-slate-950/60 ${i === 3 ? "h-16" : "h-10"}`} />
+          <p className="mb-1.5 text-[11px] font-semibold mk-muted">{l}</p>
+          <div className={`rounded-xl mk-inset ${i === 3 ? "h-16" : "h-10"}`} />
         </div>
       ))}
       <div className="flex h-11 items-center justify-center rounded-xl text-sm font-bold text-white" style={{ background: a }}>Send Message →</div>
@@ -184,12 +185,12 @@ function Doc({ p }: { p: PageDef }) {
 function Pending({ p }: { p: PageDef }) {
   const [a, b] = accentFor(p);
   return (
-    <div className="grid place-items-center rounded-2xl border border-dashed border-white/15 bg-slate-950/50 px-6 py-10 text-center">
+    <div className="grid place-items-center rounded-2xl mk-inset border-dashed px-6 py-10 text-center">
       <span className="grid h-14 w-14 place-items-center rounded-2xl" style={{ background: `${a}26`, color: b }}>
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
       </span>
-      <p className="mt-4 font-display text-lg font-extrabold text-white">{toTitleCase(p.title)}</p>
-      <p className="mt-1.5 max-w-xs text-[13px] text-slate-400">Details will be published here once they are confirmed.</p>
+      <p className="mt-4 font-display text-lg font-extrabold mk-text">{toTitleCase(p.title)}</p>
+      <p className="mt-1.5 max-w-xs text-[13px] mk-muted">Details will be published here once they are confirmed.</p>
     </div>
   );
 }
@@ -208,10 +209,10 @@ export function HeroMockup({ p, kids, minutes }: { p: PageDef; kids: Child[]; mi
   else if (p.kind === "hub" && kids.length) body = <Tiles p={p} kids={kids} />;
   else body = <Outline p={p} minutes={minutes} />;
   return (
-    <div className="relative">
+    <div className="dz-tilt relative" data-tilt="9">
       <Frame p={p} url={url} badge={badge}>{body}</Frame>
       <Chip p={p} className="-left-4 bottom-8">{p.sections.length} Sections</Chip>
-      <Chip p={p} className="-top-3 right-6">{minutes} Min Read</Chip>
+      <Chip p={p} className="alt -top-3 right-6">{minutes} Min Read</Chip>
     </div>
   );
 }

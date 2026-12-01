@@ -19,6 +19,12 @@ import {
 import type { SiteMenu } from "@/content/menu";
 import { useRouter } from "next/navigation";
 import { LandingHeader } from "./LandingHeader";
+import { HomeHero } from "./home/HomeHero";
+import { EnrichmentDemo } from "./home/EnrichmentDemo";
+import { SourcesShowcase } from "./home/SourcesShowcase";
+import { PipelineFlow } from "./home/PipelineFlow";
+import { HomeDepth, Rise } from "./home/Depth3D";
+import "./home/home.css";
 
 /* ---------- config ---------- */
 export const SIGNUP_URL = "https://lead27.com/signup";
@@ -154,17 +160,23 @@ const PLANS: Plan[] = [
 ];
 
 function PriceTicker({ value, currency, suffix, featured }: { value: number; currency: string; suffix?: string; featured: boolean }) {
-  const mv = useMotionValue(0);
+  // Server and first paint show the real price; the count-up only runs client-side once in view.
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.5 });
+  const reduced = useReducedMotion();
+  const mv = useMotionValue(value);
   const spring = useSpring(mv, { stiffness: 60, damping: 15 });
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(value);
   useEffect(() => {
-    mv.set(0);
+    if (!inView || reduced || value === 0) return;
+    spring.jump(0);
+    mv.jump(0);
     const t = setTimeout(() => mv.set(value), 80);
     return () => clearTimeout(t);
-  }, [value, mv]);
+  }, [inView, reduced, value, mv, spring]);
   useEffect(() => spring.on("change", (v) => setN(Math.round(v))), [spring]);
   return (
-    <span className="tabular-nums inline-flex items-baseline gap-1">
+    <span ref={ref} className="tabular-nums inline-flex items-baseline gap-1">
       <span className="font-black tracking-[-0.04em] leading-none" style={{ fontSize: "clamp(38px, 4.5vw, 54px)", color: featured ? "var(--primary)" : "var(--text)" }}>
         {formatMoney(n, currency)}
       </span>
@@ -788,208 +800,6 @@ export function ProductStage({ src, poster }: { src: string; poster: string }) {
   );
 }
 
-/* ---------- hero ---------- */
-const SOURCES = ["Google Maps", "LinkedIn", "IndiaMART"] as const;
-type Source = (typeof SOURCES)[number];
-const SAMPLE: Record<Source, [string, string]> = {
-  "Google Maps": ["Dr. Kunal Pawar Dental Clinic", "Cosmodental Clinic & Implant Centre"],
-  LinkedIn: ["Northstar Software", "Orbit Technologies"],
-  IndiaMART: ["Pune Industrial Supplies", "Western Precision Tools"],
-};
-
-type HKind = "arrow" | "search" | "check" | "bolt" | "play" | "mail" | "phone" | "globe";
-function HIcon({ kind, size = 16 }: { kind: HKind; size?: number }) {
-  const paths: Record<HKind, ReactNode> = {
-    arrow: <path d="M5 12h14m-6-6 6 6-6 6" />,
-    search: (
-      <>
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="m16 16 4 4" />
-      </>
-    ),
-    check: <path d="m5 12 4 4L19 6" />,
-    bolt: <path d="m13 2-9 12h7l-1 8 10-13h-7z" />,
-    play: <path d="m9 5 11 7-11 7z" />,
-    mail: (
-      <>
-        <rect x="3" y="5" width="18" height="14" rx="3" />
-        <path d="m4 7 8 6 8-6" />
-      </>
-    ),
-    phone: <path d="M6 3h4l1 5-3 2a15 15 0 0 0 6 6l2-3 5 1v4a3 3 0 0 1-3 3A18 18 0 0 1 3 6a3 3 0 0 1 3-3Z" />,
-    globe: (
-      <>
-        <circle cx="12" cy="12" r="9" />
-        <ellipse cx="12" cy="12" rx="4" ry="9" />
-        <path d="M3 12h18" />
-      </>
-    ),
-  };
-  return (
-    <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      {paths[kind]}
-    </svg>
-  );
-}
-
-function Hero({ onEnter, onWatchDemo }: { onEnter: Go; onWatchDemo: () => void }) {
-  const reduced = useReducedMotion();
-  const [source, setSource] = useState<Source>("Google Maps");
-  const [query, setQuery] = useState("Dentists in Pune, Maharashtra");
-  const [state, setState] = useState<"idle" | "running" | "complete">("idle");
-  const [saved, setSaved] = useState(false);
-  useEffect(() => {
-    if (state !== "running") return;
-    const t = setTimeout(() => setState("complete"), reduced ? 250 : 1800);
-    return () => clearTimeout(t);
-  }, [state, reduced]);
-  const done = state === "complete";
-  const names = SAMPLE[source];
-  const pick = (s: Source) => {
-    setSource(s);
-    setSaved(false);
-    setState("idle");
-    setQuery(s === "Google Maps" ? "Dentists in Pune, Maharashtra" : s === "LinkedIn" ? "Software companies in Bengaluru" : "Industrial suppliers in Pune");
-  };
-  const gm = source === "Google Maps";
-  return (
-    <section className="l27-hero" data-section="home" id="home">
-      <div className="lpx-container l27-hero-grid">
-        <div className="l27-hero-copy">
-          <div className="l27-announcement">
-            <span /> Prospecting For Ambitious Sales Teams
-          </div>
-          <h1>
-            Find Better Leads. <span>Start Better Conversations.</span>
-          </h1>
-          <p>Find businesses, enrich contacts, and manage outreach in one workspace.</p>
-          <div className="l27-hero-actions">
-            <button type="button" className="l27-primary" onClick={() => onEnter("apply")}>
-              Get Started For Free <HIcon kind="arrow" />
-            </button>
-            <button type="button" className="l27-secondary" onClick={onWatchDemo}>
-              <span className="l27-play"><HIcon kind="play" size={12} /></span> Watch The Demo
-            </button>
-          </div>
-        </div>
-        <motion.div className="l27-scene" initial={reduced ? false : { opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, ease: EASE }}>
-          <div className="l27-scene-halo" aria-hidden="true" />
-          <div className="l27-float l27-float-top">
-            <span className="l27-float-icon"><HIcon kind="bolt" /></span>
-            <div>
-              <small>LESS RESEARCH. MORE CONTEXT.</small>
-              <b>Enrichment, In One Workspace</b>
-            </div>
-          </div>
-          <div className="l27-console">
-            <header className="l27-console-header">
-              <div>
-                <span className="l27-console-mark"><HIcon kind="bolt" size={14} /></span>
-                <b>Live Lead Enrichment</b>
-              </div>
-              <span className="l27-demo-tag">Interactive Demo</span>
-            </header>
-            <div className="l27-console-search">
-              <div className="l27-source-tabs" role="group" aria-label="Choose a demo source">
-                {SOURCES.map((s) => (
-                  <button key={s} type="button" aria-pressed={source === s} onClick={() => pick(s)}>{s}</button>
-                ))}
-              </div>
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  setSaved(false);
-                  setState("running");
-                }}
-              >
-                <label className="l27-query">
-                  <HIcon kind="search" />
-                  <input aria-label="Demo business search" value={query} maxLength={120} required onChange={(e) => setQuery(e.target.value)} />
-                </label>
-                <button className="l27-extract" type="submit" disabled={state === "running"}>
-                  <HIcon kind="bolt" size={13} />
-                  {state === "running" ? "Enriching..." : "Extract & enrich"}
-                </button>
-              </form>
-            </div>
-            <div className="l27-results-bar">
-              <span>COMPANY / CONTACT DETAILS</span>
-              <span>2 sample records</span>
-            </div>
-            <div className="l27-lead-list">
-              <article className="l27-lead l27-lead-complete">
-                <div className="l27-lead-heading">
-                  <span className="l27-company-avatar">{gm ? "KP" : "NS"}</span>
-                  <div>
-                    <h3>{names[0]}</h3>
-                    <small>
-                      {gm ? "Dental care" : "Business services"} <span aria-hidden="true">·</span> Pune, India
-                    </small>
-                  </div>
-                  <span className="l27-verified"><HIcon kind="check" size={12} />Enriched</span>
-                </div>
-                <div className="l27-chips">
-                  <span><HIcon kind="phone" size={12} />+91 98XX XXX XXX</span>
-                  <span className="l27-chip-success"><HIcon kind="mail" size={12} />contact@example.com</span>
-                  <span><span aria-hidden="true">★</span> 4.9 (140+ reviews)</span>
-                  <span><HIcon kind="globe" size={12} />Active SSL</span>
-                </div>
-                <div className="l27-lead-bottom">
-                  <span>Contact details organised</span>
-                  <button type="button" onClick={() => setSaved(true)} disabled={saved}>
-                    {saved ? (
-                      <>
-                        <HIcon kind="check" size={12} />
-                        Saved in demo My Leads
-                      </>
-                    ) : (
-                      <>
-                        Save To My Leads <HIcon kind="arrow" size={12} />
-                      </>
-                    )}
-                  </button>
-                </div>
-              </article>
-              <article className={`l27-lead l27-lead-pending ${state === "running" ? "is-enriching" : ""}`}>
-                <div className="l27-lead-heading">
-                  <span className="l27-company-avatar l27-avatar-secondary">{gm ? "CC" : "OT"}</span>
-                  <div>
-                    <h3>{names[1]}</h3>
-                    <small>
-                      {source} <span aria-hidden="true">·</span> Sample company
-                    </small>
-                  </div>
-                </div>
-                <div className={`l27-enrichment-state ${done ? "is-complete" : ""}`}>
-                  <span className="l27-state-dot" />
-                  <span>{done ? "Contact enrichment complete" : state === "running" ? "Collecting contact details..." : "Ready for contact enrichment"}</span>
-                  {done && <HIcon kind="check" size={14} />}
-                </div>
-                <div className="l27-record-progress" aria-hidden="true">
-                  <span style={{ width: done ? "100%" : state === "running" ? "65%" : "24%" }} />
-                </div>
-              </article>
-            </div>
-            <div className="l27-console-footer">
-              <span className="l27-console-status" role="status">
-                {done ? "2 sample records ready" : state === "running" ? "Enriching sample records" : saved ? "Sample lead saved in demo My Leads" : "Try a search. See the workflow."}
-              </span>
-              <span>Sample data · No real search</span>
-            </div>
-          </div>
-          <div className="l27-float l27-float-bottom">
-            <span className="l27-float-icon l27-float-success"><HIcon kind="check" /></span>
-            <div>
-              <small>READY FOR YOUR NEXT STEP</small>
-              <b>Business And Contact Details, Organised</b>
-            </div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- sources marquee ---------- */
 type Src = { name: string; logo: string; color: string; wordmark?: boolean };
 const SRC_LOGOS: Src[] = [
@@ -1118,17 +928,18 @@ export function FeatureList({ onEnter, onDemo }: { onEnter: Go; onDemo: () => vo
 }
 
 function Showcase({ onEnter, onContact }: { onEnter: Go; onContact: () => void }) {
-  const toDemo = () =>
-    document.getElementById("product-demo")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+  const scrollToId = (id: string) =>
+    document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start" });
+  const toDemo = () => scrollToId("product-demo");
   return (
     <>
-      <Hero onEnter={onEnter} onWatchDemo={toDemo} />
-      <div className="ls-sources">
-        <Sources />
-      </div>
-      <ProductStage src={MEDIA.video} poster={MEDIA.poster} />
-      <FeatureList onEnter={onEnter} onDemo={toDemo} />
-      <Workflow onContact={onContact} />
+      <HomeHero onEnter={onEnter} onWatchDemo={toDemo} />
+      <Rise><SourcesShowcase /></Rise>
+      <Rise><EnrichmentDemo /></Rise>
+      <Rise tilt={5}><ProductStage src={MEDIA.video} poster={MEDIA.poster} /></Rise>
+      <Rise><PipelineFlow /></Rise>
+      <Rise tilt={4}><FeatureList onEnter={onEnter} onDemo={() => scrollToId("enrichment-demo")} /></Rise>
+      <Rise><Workflow onContact={onContact} /></Rise>
     </>
   );
 }
@@ -1343,16 +1154,21 @@ export default function Landing({ menu }: { menu: SiteMenu }) {
   return (
     <LandingShell menu={menu}>
       {({ onEnter, contact }) => (
-        <>
+        <div className="h27-home">
+          <HomeDepth />
           <Showcase onEnter={onEnter} onContact={contact} />
-          <div data-section="pricing" id="pricing">
-            <Pricing onEnter={onEnter} onContact={contact} />
-          </div>
-          <div data-section="faq" id="faq">
-            <Faq />
-          </div>
-          <ContactSection />
-        </>
+          <Rise>
+            <div data-section="pricing" id="pricing">
+              <Pricing onEnter={onEnter} onContact={contact} />
+            </div>
+          </Rise>
+          <Rise tilt={5}>
+            <div data-section="faq" id="faq">
+              <Faq />
+            </div>
+          </Rise>
+          <Rise><ContactSection /></Rise>
+        </div>
       )}
     </LandingShell>
   );

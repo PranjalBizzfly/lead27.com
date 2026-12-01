@@ -277,3 +277,14 @@
   .fx-bottom-grid>.fx-sec:nth-child(n):nth-child(n):nth-child(n):nth-child(n){grid-column:auto!important}
   .fx-bottom-grid>.fx-sec:nth-child(n):nth-child(n):nth-child(n):nth-child(n)>.fx-list{display:flex!important}
 }
+
+/* ---------- Blue accent palette (matches the dark AI SaaS redesign) ---------- */
+.hx,.hx-drawer{--hx-teal:#7cb4ff;--hx-teal-strong:#3b82f6;--hx-cta:#3b82f6;--hx-cta-hover:#5b9bff;--hx-cta-ink:#ffffff;--hx-cta-arrow:#1d4ed8;--hx-pill:#15203a}
+:root[data-theme=light] .hx,:root[data-theme=light] .hx-drawer{--hx-teal:#1d4ed8;--hx-teal-strong:#1e40af;--hx-cta:#2563eb;--hx-cta-hover:#3b82f6;--hx-cta-ink:#ffffff;--hx-cta-arrow:#1d4ed8;--hx-pill:#eaf1ff}
+.hx-progress{background:linear-gradient(90deg,#3b82f6,#7cb4ff)}
+.hx-logo{background:linear-gradient(135deg,#60a5fa 0%,#2563eb 100%);box-shadow:0 4px 12px -4px rgba(37,99,235,.6),inset 0 1px 0 rgba(255,255,255,.3)}
+.hx-acc-cta{background:var(--hx-cta);color:var(--hx-cta-ink)}
+.hx-acc-row[data-active=true]{background:var(--hx-pill);border-radius:10px}
+
+/* Mobile menu card: floating, never covers the whole screen (page stays visible around it). */
+.hx-drawer{top:10px!important;right:10px!important;width:calc(100% - 56px)!important;max-width:340px!important;max-height:min(78dvh,640px)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.7)!important}

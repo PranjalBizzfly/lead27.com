@@ -3,6 +3,7 @@ import "./landing.css";
 import "./landing-header.css";
 import Landing from "@/components/landing/Landing";
 import { buildSiteMenu } from "@/content/menu";
+import { BrandIntro } from "@/components/intro/BrandIntro";
 
 export const metadata: Metadata = {
   title: { absolute: "Lead27 | Find better leads" },
@@ -11,5 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <Landing menu={buildSiteMenu()} />;
+  return (
+    <>
+      <Landing menu={buildSiteMenu()} />
+      <BrandIntro />
+    </>
+  );
 }

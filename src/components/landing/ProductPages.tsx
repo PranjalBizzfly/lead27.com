@@ -5,7 +5,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { motion } from "motion/react";
+import { MotionConfig, motion } from "motion/react";
 import type { SiteMenu } from "@/content/menu";
 import { PRODUCT_PAGES, type ProductSlug } from "@/content/product-pages";
 import {
@@ -15,23 +15,27 @@ import {
   Faq,
   FeatureList,
   LandingShell,
-  MEDIA,
   Pricing,
-  ProductStage,
   Sources,
   Workflow,
   type Go,
 } from "./Landing";
+import { LeadBoard } from "./product/LeadBoard";
+import { FxLayer } from "@/components/fx/FxLayer";
 
 const NAV_ORDER: ProductSlug[] = ["features", "workflow", "pricing", "faq", "contact"];
 
 /* ---------- building blocks ---------- */
-const reveal = { initial: { opacity: 0, y: 18 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.2 } };
+const reveal = { initial: { opacity: 0, y: 26, rotateX: 12, transformPerspective: 900 }, whileInView: { opacity: 1, y: 0, rotateX: 0 }, viewport: { once: true, amount: 0.2 } };
 
-function PageHero({ slug, eyebrow, title, accent, lead, children }: { slug: ProductSlug; eyebrow: string; title: string; accent?: string; lead: string; children?: ReactNode }) {
+function PageHero({ slug, eyebrow, title, accent, lead, children, board }: { slug: ProductSlug; eyebrow: string; title: string; accent?: string; lead: string; children?: ReactNode; board?: string }) {
   return (
-    <section className="pp-hero" data-section={slug}>
+    <section className="pp-hero" data-section={slug} data-board={!!board} data-dz-pause>
+      <FxLayer />
       <div className="pp-grid-bg" aria-hidden="true" />
+      <div className="hero-plane pp-plane" aria-hidden="true" />
+      <div className="par-slow pp-par" aria-hidden="true"><div className="pp-orb pp-orb-a" /></div>
+      <div className="par-fast pp-par" aria-hidden="true"><div className="pp-orb pp-orb-b" /></div>
       <div className="lpx-container relative z-10">
         <nav className="pp-crumbs" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -48,6 +52,11 @@ function PageHero({ slug, eyebrow, title, accent, lead, children }: { slug: Prod
         {children && (
           <motion.div className="pp-hero-actions" {...reveal} transition={{ delay: 0.18, duration: 0.5, ease: EASE }}>
             {children}
+          </motion.div>
+        )}
+        {board && (
+          <motion.div className="pp-hero-board dz-tilt" data-tilt="7" initial={{ opacity: 0, y: 28, rotateX: 8 }} animate={{ opacity: 1, y: 0, rotateX: 0 }} transition={{ delay: 0.2, duration: 0.8, ease: EASE }}>
+            <LeadBoard query={board} />
           </motion.div>
         )}
         <div className="pp-tabs" role="tablist" aria-label="Product pages">
@@ -77,7 +86,7 @@ function CardGrid({ cards, cols = 3 }: { cards: Card[]; cols?: 2 | 3 | 4 }) {
   return (
     <div className="pp-cards" data-cols={cols}>
       {cards.map((c, i) => (
-        <motion.article key={c.title} className="lpx-card pp-card" {...reveal} transition={{ delay: (i % cols) * 0.06, duration: 0.45, ease: EASE }} whileHover={{ y: -4 }}>
+        <motion.article key={c.title} className="lpx-card pp-card pp-glass dz-tilt" {...reveal} transition={{ delay: (i % cols) * 0.06, duration: 0.45, ease: EASE }} whileHover={{ y: -4 }}>
           <span className="pp-card-icon" aria-hidden="true">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <path d={c.icon} />
@@ -105,7 +114,7 @@ function Stats({ items }: { items: { value: string; label: string }[] }) {
   return (
     <div className="pp-stats">
       {items.map((s, i) => (
-        <motion.div key={s.label} className="pp-stat" {...reveal} transition={{ delay: i * 0.06, duration: 0.45, ease: EASE }}>
+        <motion.div key={s.label} className="pp-stat pp-glass dz-tilt" {...reveal} transition={{ delay: i * 0.06, duration: 0.45, ease: EASE }}>
           <b>{s.value}</b>
           <span>{s.label}</span>
         </motion.div>
@@ -192,7 +201,7 @@ function FeaturesPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
   const toDemo = () => document.getElementById("product-demo")?.scrollIntoView({ behavior: "smooth", block: "start" });
   return (
     <>
-      <PageHero slug="features" eyebrow="Product Features" title="Everything Your Next" accent="Opportunity Needs." lead="Find businesses, enrich contacts, and manage outreach in one workspace, from the first search to the first conversation.">
+      <PageHero slug="features" eyebrow="Product Features" title="Everything Your Next" accent="Opportunity Needs." lead="Find businesses, enrich contacts, and manage outreach in one workspace, from the first search to the first conversation." board="dentists in Pune">
         <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}><span className="relative z-10">Get Started For Free</span></button>
         <button type="button" className="lpx-btn lpx-btn-ghost" onClick={toDemo}>Watch The Demo</button>
       </PageHero>
@@ -224,7 +233,6 @@ function FeaturesPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
           />
         </div>
       </section>
-      <ProductStage src={MEDIA.video} poster={MEDIA.poster} />
       <CtaBand title="Ready To Find Better Leads?" lead="Start free with 3 scrape queries, or talk to our team about a plan for your volume." onEnter={onEnter} onContact={contact} />
     </>
   );
@@ -233,7 +241,7 @@ function FeaturesPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
 function WorkflowPage({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
   return (
     <>
-      <PageHero slug="workflow" eyebrow="How It Works" title="Search. Understand." accent="Connect." lead="Three steps take you from an idea of who to sell to, to organised, export-ready leads your team can act on.">
+      <PageHero slug="workflow" eyebrow="How It Works" title="Search. Understand." accent="Connect." lead="Three steps take you from an idea of who to sell to, to organised, export-ready leads your team can act on." board="gyms in Bangalore">
         <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}><span className="relative z-10">Try The Workflow Free</span></button>
       </PageHero>
       <Workflow onContact={contact} />
@@ -242,11 +250,11 @@ function WorkflowPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
           <Heading eyebrow="STEP BY STEP" title="What Happens At Each Step." />
           <ol className="pp-steps">
             {[
-              { n: "01", t: "Define your search", b: "Pick a source and describe who you are looking for. An industry and a location is enough.", p: ["Choose Google Maps, LinkedIn or IndiaMART", "Try examples like “dentists in Pune” or “gyms in Bangalore”", "Re-run recent searches with one click"] },
-              { n: "02", t: "Build the bigger picture", b: "Lead27 collects each business record and enriches it with contact details and context.", p: ["Phone format and email domain checks", "Websites, reviews and social profiles", "AI lead scoring to rank what matters"] },
-              { n: "03", t: "Take the next step", b: "Your leads arrive organised and ready for outreach, follow-up or export.", p: ["Save prospects to My Leads", "Personalized drafts and email threads", "Export to CSV for your CRM"] },
+              { n: "01", t: "Define Your Search", b: "Pick a source and describe who you are looking for. An industry and a location is enough.", p: ["Choose Google Maps, LinkedIn or IndiaMART", "Try examples like “dentists in Pune” or “gyms in Bangalore”", "Re-run recent searches with one click"] },
+              { n: "02", t: "Build The Bigger Picture", b: "Lead27 collects each business record and enriches it with contact details and context.", p: ["Phone format and email domain checks", "Websites, reviews and social profiles", "AI lead scoring to rank what matters"] },
+              { n: "03", t: "Take The Next Step", b: "Your leads arrive organised and ready for outreach, follow-up or export.", p: ["Save prospects to My Leads", "Personalized drafts and email threads", "Export to CSV for your CRM"] },
             ].map((s, i) => (
-              <motion.li key={s.n} className="lpx-card pp-step" {...reveal} transition={{ delay: i * 0.08, duration: 0.5, ease: EASE }}>
+              <motion.li key={s.n} className="lpx-card pp-step pp-glass" {...reveal} transition={{ delay: i * 0.08, duration: 0.5, ease: EASE }}>
                 <span className="pp-step-n">{s.n}</span>
                 <div>
                   <h3>{s.t}</h3>
@@ -301,7 +309,7 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
       <section className="lpx-section">
         <div className="lpx-container">
           <Heading eyebrow="COMPARE PLANS" title="Everything In Each Plan." />
-          <motion.div className="pp-table-wrap lpx-card" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
+          <motion.div className="pp-table-wrap lpx-card pp-glass" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
             <table className="pp-table">
               <thead>
                 <tr>
@@ -336,7 +344,7 @@ function FaqPage({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
     <>
       <PageHero slug="faq" eyebrow="Help Centre" title="Frequently Asked" accent="Questions." lead="Everything you need to know about Lead27 sources, enrichment, scoring, plans and exports." />
       {FAQ_GROUPS.map((g) => (
-        <Faq key={g.title} kicker={g.title} title={g.title === "Data & sources" ? "Where your leads come from" : g.title === "Scoring, reports & outreach" ? "From data to conversations" : "Plans, team and exports"} items={g.items} />
+        <Faq key={g.title} kicker={g.title} title={g.title === "Data & Sources" ? "Where Your Leads Come From" : g.title === "Scoring, Reports & Outreach" ? "From Data To Conversations" : "Plans, Team And Exports"} items={g.items} />
       ))}
       <section className="lpx-section">
         <div className="lpx-container">
@@ -365,11 +373,11 @@ function ContactPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
           <Heading eyebrow="WHAT HAPPENS NEXT" title="From Message To First Search." />
           <ol className="pp-steps pp-steps-row">
             {[
-              { n: "01", t: "Send your request", b: "Share your industry, target regions and monthly lead volume." },
-              { n: "02", t: "We reach out", b: "Our team replies to plan sources, roles and the right Lead27 plan." },
-              { n: "03", t: "Guided onboarding", b: "Set up your workspace, API access and your first searches together." },
+              { n: "01", t: "Send Your Request", b: "Share your industry, target regions and monthly lead volume." },
+              { n: "02", t: "We Reach Out", b: "Our team replies to plan sources, roles and the right Lead27 plan." },
+              { n: "03", t: "Guided Onboarding", b: "Set up your workspace, API access and your first searches together." },
             ].map((s, i) => (
-              <motion.li key={s.n} className="lpx-card pp-step" {...reveal} transition={{ delay: i * 0.08, duration: 0.5, ease: EASE }}>
+              <motion.li key={s.n} className="lpx-card pp-step pp-glass" {...reveal} transition={{ delay: i * 0.08, duration: 0.5, ease: EASE }}>
                 <span className="pp-step-n">{s.n}</span>
                 <div>
                   <h3>{s.t}</h3>
@@ -388,6 +396,7 @@ function ContactPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
 
 export function ProductPage({ slug, menu }: { slug: ProductSlug; menu: SiteMenu }) {
   return (
+    <MotionConfig reducedMotion="user">
     <LandingShell menu={menu} page={slug}>
       {({ onEnter, contact }) =>
         slug === "features" ? <FeaturesPage onEnter={onEnter} contact={contact} />
@@ -397,5 +406,6 @@ export function ProductPage({ slug, menu }: { slug: ProductSlug; menu: SiteMenu 
         : <ContactPage onEnter={onEnter} contact={contact} />
       }
     </LandingShell>
+    </MotionConfig>
   );
 }

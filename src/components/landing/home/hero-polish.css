@@ -1,0 +1,38 @@
+/* Polish for the "AI Scoring" hero scene (HomeHero.tsx). Same design; fixes overlaps and clipping. */
+
+/* Keep the lead card beside the core instead of on top of it, and show the full business name. */
+.h27-card-profile { left: -2%; top: 33%; width: min(240px, 37%); }
+.h27-card-head b { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+.h27-card-head { align-items: flex-start; }
+
+/* Core label always readable above the network lines. */
+.h27-core-label { z-index: 3; text-shadow: 0 1px 8px rgba(2, 6, 23, 0.6); }
+
+/* Rings sized to stay inside the scene so they are never cut off at the bottom. */
+.h27-ring3d { width: 64%; }
+.h27-ring3d.is-b { width: 48%; }
+
+/* Slightly richer glass and depth on the floating cards. */
+.h27-card {
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 24px 50px -24px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(148, 163, 184, 0.06);
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.h27-card:hover { border-color: color-mix(in srgb, var(--h27-accent) 45%, transparent); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset, 0 28px 60px -24px color-mix(in srgb, var(--h27-accent) 40%, transparent); }
+
+/* Bottom-right card and IndiaMART chip pulled in so nothing touches the scene edge. */
+.h27-card-br { right: 2%; bottom: 7%; max-width: 46%; }
+.h27-chip-c { left: 6%; bottom: 14%; }
+
+/* Soft halo behind the core for more depth. */
+.h27-scene::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 46%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--h27-accent) 28%, transparent), transparent 70%);
+  filter: blur(18px); pointer-events: none;
+}
+
+@media (width <= 560px) {
+  .h27-card-profile { width: 62%; left: 0; top: auto; bottom: 4%; }
+  .h27-card-br { max-width: none; }
+}

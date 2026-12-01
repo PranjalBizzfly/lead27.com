@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { MotionConfig, motion } from "motion/react";
 import type { SiteMenu } from "@/content/menu";
 import { LandingShell } from "./Landing";
+import { FxLayer } from "@/components/fx/FxLayer";
 
 const Chevron = ({ up }: { up: boolean }) => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: up ? "rotate(180deg)" : undefined, transition: "transform .2s" }}>
@@ -42,8 +44,11 @@ function Directory({ menu }: { menu: SiteMenu }) {
 
   return (
     <>
-      <section className="sd-hero">
+      <section className="sd-hero" data-dz-pause>
+        <FxLayer />
         <div className="pp-grid-bg" aria-hidden="true" />
+        <div className="hero-plane" aria-hidden="true" />
+        <div className="sd-par par-slow" aria-hidden="true"><div className="pp-orb pp-orb-a" /></div>
         <div className="lpx-container relative z-10">
           <nav className="sd-crumbs" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
@@ -60,7 +65,7 @@ function Directory({ menu }: { menu: SiteMenu }) {
 
       <section className="sd-body">
         <div className="lpx-container">
-          <div className="sd-panel">
+          <div className="sd-panel pp-glass">
             <div className="sd-toolbar">
               <label className="sd-search">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
@@ -93,7 +98,7 @@ function Directory({ menu }: { menu: SiteMenu }) {
             const open = !closed.has(s.label) || !!term;
             const id = `sd-${slug(s.label)}`;
             return (
-              <div key={s.label} className="sd-group">
+              <motion.div key={s.label} className="sd-group" initial={{ opacity: 0, y: 26, rotateX: 10, transformPerspective: 1000 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: 0.1 }} transition={{ duration: 0.45 }}>
                 <div className="sd-group-head">
                   <h2>{s.label}</h2>
                   <button type="button" aria-expanded={open} aria-controls={id} onClick={() => toggle(s.label)}>
@@ -109,7 +114,7 @@ function Directory({ menu }: { menu: SiteMenu }) {
                     ))}
                   </ul>
                 )}
-              </div>
+              </motion.div>
             );
           })}
         </div>
@@ -119,5 +124,5 @@ function Directory({ menu }: { menu: SiteMenu }) {
 }
 
 export function SiteDirectory({ menu }: { menu: SiteMenu }) {
-  return <LandingShell menu={menu} page="site-map">{() => <Directory menu={menu} />}</LandingShell>;
+  return <MotionConfig reducedMotion="user"><LandingShell menu={menu} page="site-map">{() => <Directory menu={menu} />}</LandingShell></MotionConfig>;
 }

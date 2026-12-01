@@ -8,7 +8,6 @@ import "./landing.css";
 import { SiteFooter } from "@/components/landing/Landing";
 import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/content/site";
-import TypingHeadings from "@/components/TypingHeadings";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollToggle } from "@/components/ScrollToggle";
 
@@ -41,6 +40,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `(function(){var t="dark";try{var s=localStorage.getItem("leadgen-theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`,
           }}
         />
+        {/* Pre-paint brand-intro flag: homepage only, first visit per session, never with reduced motion.
+            Safety net clears it if the client intro never takes over. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var d=document.documentElement;if(location.pathname!=="/")return;if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)return;if(sessionStorage.getItem("l27-intro-seen"))return;d.setAttribute("data-intro","on");setTimeout(function(){if(d.getAttribute("data-intro")==="on")d.removeAttribute("data-intro")},9000)}catch(e){}})();`,
+          }}
+        />
       </head>
       <body className="min-h-screen flex flex-col">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-paper focus:px-4 focus:py-2">
@@ -50,7 +56,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SiteChrome><InnerHeader menu={buildSiteMenu()} /></SiteChrome>
         <main id="main" className="flex-1">{children}</main>
         <SiteChrome><SiteFooter menu={buildSiteMenu()} /></SiteChrome>
-        <TypingHeadings />
         <ScrollToTop />
         <ScrollToggle />
       </body>

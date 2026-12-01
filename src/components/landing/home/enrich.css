@@ -1,0 +1,76 @@
+/* "From Raw Listing To Scored Lead" stage flow (EnrichmentDemo.tsx). Uses the landing theme tokens. */
+.h28-enrich { --h28-line: color-mix(in srgb, var(--primary, #3b82f6) 35%, transparent); }
+
+.h28-sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 36px; }
+.h28-sources button {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--border); background: color-mix(in srgb, var(--bg-elev, #0f172a) 70%, transparent);
+  color: var(--text-muted); font-size: 14px; font-weight: 600; transition: color .2s, border-color .2s, background .2s, transform .2s;
+}
+.h28-sources button:hover { color: var(--text); transform: translateY(-1px); }
+.h28-sources button[aria-pressed="true"] { color: var(--text); border-color: var(--h28-line); background: color-mix(in srgb, var(--primary, #3b82f6) 14%, transparent); }
+.h28-query { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; color: var(--text-muted); font-size: 14px; }
+
+.h28-flow { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; perspective: 1400px; }
+.h28-step { position: relative; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.h28-step-head { display: flex; gap: 14px; align-items: flex-start; text-align: left; background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
+.h28-n {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; font-size: 13px; font-weight: 800;
+  border: 1px solid var(--border); color: var(--text-muted); transition: all .3s;
+}
+.h28-step-head strong { display: block; font-size: 17px; font-weight: 700; color: var(--text); }
+.h28-step-head small { display: block; margin-top: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-muted); }
+.h28-step[data-active="true"] .h28-n, .h28-step[data-done="true"] .h28-n { color: #fff; border-color: transparent; background: var(--primary, #3b82f6); box-shadow: 0 8px 24px -8px var(--primary, #3b82f6); }
+
+.h28-card {
+  flex: 1; display: flex; flex-direction: column; gap: 18px; padding: 22px; border-radius: 20px; min-height: 260px;
+  border: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg-elev, #0f172a) 92%, #fff 3%), var(--bg-elev, #0f172a));
+  box-shadow: 0 1px 0 rgba(255,255,255,.04) inset, 0 24px 60px -30px rgba(0,0,0,.7);
+  transition: transform .5s cubic-bezier(.22,1,.36,1), border-color .4s, box-shadow .4s, opacity .4s; opacity: .62; transform: rotateX(4deg) scale(.97);
+}
+.h28-step[data-active="true"] .h28-card {
+  opacity: 1; transform: none; border-color: var(--h28-line);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 30px 80px -30px color-mix(in srgb, var(--primary, #3b82f6) 45%, transparent);
+}
+.h28-step:hover .h28-card { opacity: 1; }
+
+.h28-id { display: flex; gap: 12px; align-items: center; min-width: 0; }
+.h28-id > div { min-width: 0; }
+.h28-avatar { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; font-size: 13px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #60a5fa, #2563eb); }
+.h28-id h3 { margin: 0; font-size: 15px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.h28-id small { font-size: 12.5px; color: var(--text-muted); }
+
+.h28-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.h28-rows li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; color: var(--text); background: color-mix(in srgb, var(--text, #fff) 4%, transparent); }
+.h28-rows li svg { flex: none; color: var(--primary, #60a5fa); }
+.h28-rows li em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; color: #34d399; white-space: nowrap; }
+.h28-rows.is-muted li { color: var(--text-muted); border: 1px dashed var(--border); background: none; }
+.h28-rows.is-muted li svg { color: var(--text-muted); }
+
+.h28-score { display: flex; gap: 18px; align-items: center; }
+.h28-ring {
+  --v: 0; flex: none; position: relative; display: grid; place-items: center; align-content: center; width: 104px; height: 104px; border-radius: 50%;
+  background: conic-gradient(var(--primary, #3b82f6) calc(var(--v) * 1%), color-mix(in srgb, var(--text, #fff) 8%, transparent) 0);
+}
+.h28-ring::before { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--bg-elev, #0f172a); }
+.h28-ring b, .h28-ring small { position: relative; line-height: 1; }
+.h28-ring b { font-size: 28px; font-weight: 800; color: var(--text); }
+.h28-ring small { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+.h28-factors { list-style: none; margin: 0; padding: 0; flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 9px; }
+.h28-factors span { display: block; font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.h28-factors i { display: block; height: 6px; border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--text, #fff) 8%, transparent); }
+.h28-factors em { display: block; height: 100%; border-radius: 6px; transform-origin: left; background: linear-gradient(90deg, #60a5fa, var(--primary, #2563eb)); }
+
+.h28-link {
+  position: absolute; z-index: 2; top: 58%; right: -22px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  border: 1px solid var(--h28-line); color: var(--primary, #60a5fa); background: var(--bg, #020617);
+}
+.h28-foot { display: flex; justify-content: center; margin-top: 28px; }
+
+@media (max-width: 960px) {
+  .h28-flow { grid-template-columns: minmax(0, 1fr); gap: 36px; max-width: 520px; margin-inline: auto; }
+  .h28-card { min-height: 0; opacity: 1; transform: none; }
+  .h28-link { top: auto; bottom: -30px; right: 50%; transform: translateX(50%) rotate(90deg); }
+}
+@media (prefers-reduced-motion: reduce) { .h28-card, .h28-n, .h28-sources button { transition: none; } }
