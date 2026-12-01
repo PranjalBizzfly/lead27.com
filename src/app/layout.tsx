@@ -5,6 +5,7 @@ import { InnerHeader } from "@/components/InnerHeader";
 import { buildSiteMenu } from "@/content/menu";
 import "./landing-header.css";
 import "./landing.css";
+import "./footer-recognition.css";
 import { SiteFooter } from "@/components/landing/Landing";
 import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/content/site";

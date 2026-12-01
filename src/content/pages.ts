@@ -50,7 +50,7 @@ export const categories: Record<CategoryKey, { label: string; hub: string }> = {
   integrity: { label: "Speak Up", hub: "/speak-up" },
   policies: { label: "Legal Centre", hub: "/legal-centre" },
   platform: { label: "Platform Ecosystem", hub: "/platform-ecosystem" },
-  deals: { label: "Deals & Campaigns", hub: "/deals-and-campaigns" },
+  deals: { label: "Live Deals", hub: "/live-deals" },
 };
 
 /* ------------------------------------------------------------------ */

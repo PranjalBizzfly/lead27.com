@@ -117,3 +117,9 @@
 .pp-cta{position:relative;isolation:isolate}
 .pp-cta::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--dz-ang),transparent 0deg,color-mix(in srgb,var(--primary) 80%,transparent) 70deg,transparent 150deg,transparent 220deg,color-mix(in srgb,#60a5fa 55%,transparent) 290deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dzSpin 6s linear infinite}
 @media (max-width:480px){.pp-plane{display:none}}
+
+/* Fair Price Guarantee link card on the pricing page */
+.fp-promo{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;background:var(--surface)}
+.fp-promo h3{font-family:var(--font-heading);font-size:19px;font-weight:700;color:var(--text)}
+.fp-promo p{margin-top:4px;font-size:14.5px;color:var(--text-muted)}
+@media (max-width:720px){.fp-promo{flex-direction:column;align-items:flex-start}}

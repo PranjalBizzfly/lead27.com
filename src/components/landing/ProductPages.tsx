@@ -306,6 +306,15 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
     <>
       <PageHero slug="pricing" eyebrow="Pricing" title="Simple, Honest" accent="Pricing." lead="Choose the plan for your team and scale as you grow. No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." />
       <Pricing onEnter={onEnter} onContact={contact} />
+      <div className="lpx-container">
+        <motion.div className="fp-promo lpx-card" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
+          <div>
+            <h3>Fair Price Guarantee</h3>
+            <p>Pricing adjusted by country. See whether your country qualifies for a discount.</p>
+          </div>
+          <Link className="lpx-btn lpx-btn-ghost" href="/pricing/fair-price-guarantee">Check Your Country</Link>
+        </motion.div>
+      </div>
       <section className="lpx-section">
         <div className="lpx-container">
           <Heading eyebrow="COMPARE PLANS" title="Everything In Each Plan." />

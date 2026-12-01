@@ -40,9 +40,13 @@ const EXTRA: Record<string, MenuLink[]> = {
   ],
 };
 
+/** Standalone app routes outside the pages registry (own app/ folder), listed in the Company group. Labels equal page titles. */
+export const STANDALONE_LINKS: MenuLink[] = [{ label: "Recognition", href: "/recognition" }];
+const standalone = new Map(STANDALONE_LINKS.map((l) => [l.href, l.label]));
+
 const byPath = new Map(pages.map((p) => [p.path, p]));
-const exists = (href: string) => byPath.has(href);
-const title = (href: string) => byPath.get(href)?.title ?? href;
+const exists = (href: string) => byPath.has(href) || standalone.has(href);
+const title = (href: string) => byPath.get(href)?.title ?? standalone.get(href) ?? href;
 const subpages = (href: string) => (href === "/" ? [] : pages.filter((p) => p.path.startsWith(href + "/")));
 
 /** Menu labels always equal the linked page's title. */
@@ -114,12 +118,15 @@ function buildDirectory(groups: MenuGroup[], sections: MenuGroup[]): DirSection[
 
   const buckets = new Map<string, { label: string; href: string }[]>(sections.map((s) => [s.label, []]));
   // Header children first (in menu order), then every other page of the section.
-  for (const s of sections) for (const c of s.children) if (exists(c.href) && assign(c.href, byPath.get(c.href)!.category) === s.label) buckets.get(s.label)!.push({ label: title(c.href), href: c.href });
+  for (const s of sections) for (const c of s.children) if (byPath.has(c.href) && assign(c.href, byPath.get(c.href)!.category) === s.label) buckets.get(s.label)!.push({ label: title(c.href), href: c.href });
   for (const p of pages) {
     if (p.path === "/") continue;
     const list = buckets.get(assign(p.path, p.category))!;
     if (!list.some((x) => x.href === p.path)) list.push({ label: p.title, href: p.path });
   }
+  // Standalone routes: searchable, and they highlight the Company group.
+  const companyList = buckets.get("Company");
+  if (companyList) for (const l of STANDALONE_LINKS) if (!companyList.some((x) => x.href === l.href)) companyList.push({ label: l.label, href: l.href });
   return [
     { label: "Product", href: "/product/features", pages: [{ label: "Home", href: "/" }, ...PRODUCT_LINKS] },
     ...sections.map((s) => ({ label: s.label, href: s.href, pages: buckets.get(s.label)! })),
@@ -133,9 +140,11 @@ function buildCategoryDirectory(): DirSection[] {
       label: "Product",
       pages: [
         { label: "Lead27 Home", href: "/" },
+        { label: "Explore Lead27", href: "/lead27" },
         { label: "Features", href: "/product/features" },
         { label: "Workflow", href: "/product/workflow" },
         { label: "Pricing", href: "/product/pricing" },
+        { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" },
         { label: "FAQs", href: "/product/faq" },
         { label: "Contact", href: "/product/contact" },
       ],

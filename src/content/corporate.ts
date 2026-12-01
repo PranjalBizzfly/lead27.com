@@ -107,7 +107,7 @@ const F: Record<string, Frame> = {
     next: "Explore the other services in the Lead27 ecosystem below.",
   },
   deals: {
-    label: "Deals & Campaigns",
+    label: "Live Deals",
     context: "Lead27 runs seasonal and targeted campaigns. Each campaign page explains the campaign. Offer details appear only when a campaign is actually live.",
     audience: ["Teams planning a Lead27 subscription", "Startups and small businesses watching their budget", "Existing customers considering an upgrade", "Agencies managing several workspaces", "Newsletter subscribers"],
     how: ["When a campaign is live, this page shows the offer, eligibility and exact dates.", "Every offer states which plans it applies to and any limits.", "Offers apply only during the published campaign period.", "Subscribe to the newsletter to hear when campaigns open."],
@@ -244,9 +244,9 @@ const platform: Def[] = [
   sub("sustainability", "Sustainability Portal", "Corporate Ecosystem", "Presents sustainability initiatives, environmental commitments, responsible business practices, sustainability activities and relevant progress information."),
 ];
 
-const deal = (slug: string, title: string, purpose: string): Def => ({ path: `/deals-and-campaigns/${slugOf(title)}`, title, purpose, pending: true });
+const deal = (slug: string, title: string, purpose: string): Def => ({ path: `/live-deals/${slugOf(title)}`, title, purpose, pending: true });
 const deals: Def[] = [
-  { path: "/deals-and-campaigns", title: "Deals & Campaigns", purpose: "Lists every Lead27 seasonal and targeted campaign, with offer details, eligibility, dates and terms published when each campaign is live.", hub: true },
+  { path: "/live-deals", title: "Live Deals", purpose: "Lists every Lead27 seasonal and targeted campaign, with offer details, eligibility, dates and terms published when each campaign is live.", hub: true },
   deal("black-friday", "Black Friday", "Promotes Black Friday offers, discounted subscriptions, software packages, campaign pricing and special purchasing opportunities."),
   deal("cyber-monday", "Cyber Monday", "Promotes Cyber Monday digital product offers, SaaS packages, software bundles and technology related promotional campaigns."),
   deal("11-11-singles-day", "11.11 Singles' Day", "Runs 11.11 Singles' Day promotions offering special packages, discounts, software deals and limited campaign offers."),
@@ -341,10 +341,10 @@ export const corporatePages: PageDef[] = [
 /* Navigation groups for the header and footer (every new page). */
 const link = (d: Def) => ({ label: d.title, href: d.path });
 export const corporateNav = [
-  { label: "Company", href: "/about", children: [{ label: "About", href: "/about" }, ...company.map(link)] },
+  { label: "Company", href: "/about", children: [{ label: "About", href: "/about" }, { label: "Recognition", href: "/recognition" }, ...company.map(link)] },
   { label: "Solutions", href: "/solutions", children: [...solutions.map(link), ...learn.map(link), { label: "Resources & Conference Guides", href: "/resources-and-conference-guides" }, { label: "Blog & Leadership Insights", href: "/blog-and-leadership-insights" }] },
   { label: "Business", href: "/vendors", children: [{ label: "Partners & Sponsors", href: "/partners-and-sponsors" }, { label: "Become A Partner", href: "/partners-and-sponsors/become-a-partner" }, ...business.map(link)] },
   { label: "Support", href: "/support-and-contact", children: [{ label: "Contact", href: "/contact" }, ...support.map(link), ...trust.map(link), ...integrity.map(link), ...policies.map(link)] },
   { label: "Platform", href: "/platform-ecosystem", children: platform.map(link) },
-  { label: "Deals", href: "/deals-and-campaigns", children: deals.map(link) },
+  { label: "Deals", href: "/live-deals", children: deals.map(link) },
 ];

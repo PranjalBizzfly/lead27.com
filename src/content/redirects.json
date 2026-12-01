@@ -1,5 +1,20 @@
 [
  {
+  "source": "/pricing",
+  "destination": "/product/pricing",
+  "permanent": false
+ },
+ {
+  "source": "/deals-and-campaigns",
+  "destination": "/live-deals",
+  "permanent": true
+ },
+ {
+  "source": "/deals-and-campaigns/:slug",
+  "destination": "/live-deals/:slug",
+  "permanent": true
+ },
+ {
   "source": "/support",
   "destination": "/support-and-contact",
   "permanent": true
@@ -131,7 +146,7 @@
  },
  {
   "source": "/deals",
-  "destination": "/deals-and-campaigns",
+  "destination": "/live-deals",
   "permanent": true
  },
  {
@@ -1256,102 +1271,102 @@
  },
  {
   "source": "/deals/black-friday",
-  "destination": "/deals-and-campaigns/black-friday",
+  "destination": "/live-deals/black-friday",
   "permanent": true
  },
  {
   "source": "/deals/cyber-monday",
-  "destination": "/deals-and-campaigns/cyber-monday",
+  "destination": "/live-deals/cyber-monday",
   "permanent": true
  },
  {
   "source": "/deals/11-11-singles-day",
-  "destination": "/deals-and-campaigns/11-11-singles-day",
+  "destination": "/live-deals/11-11-singles-day",
   "permanent": true
  },
  {
   "source": "/deals/christmas",
-  "destination": "/deals-and-campaigns/christmas",
+  "destination": "/live-deals/christmas",
   "permanent": true
  },
  {
   "source": "/deals/new-year",
-  "destination": "/deals-and-campaigns/new-year",
+  "destination": "/live-deals/new-year",
   "permanent": true
  },
  {
   "source": "/deals/boxing-day",
-  "destination": "/deals-and-campaigns/boxing-day",
+  "destination": "/live-deals/boxing-day",
   "permanent": true
  },
  {
   "source": "/deals/year-end-clearance",
-  "destination": "/deals-and-campaigns/year-end-clearance",
+  "destination": "/live-deals/year-end-clearance",
   "permanent": true
  },
  {
   "source": "/deals/easter",
-  "destination": "/deals-and-campaigns/easter",
+  "destination": "/live-deals/easter",
   "permanent": true
  },
  {
   "source": "/deals/valentines-day",
-  "destination": "/deals-and-campaigns/valentines-day",
+  "destination": "/live-deals/valentines-day",
   "permanent": true
  },
  {
   "source": "/deals/summer-sale",
-  "destination": "/deals-and-campaigns/summer-sale",
+  "destination": "/live-deals/summer-sale",
   "permanent": true
  },
  {
   "source": "/deals/back-to-business",
-  "destination": "/deals-and-campaigns/back-to-business",
+  "destination": "/live-deals/back-to-business",
   "permanent": true
  },
  {
   "source": "/deals/spring-sale",
-  "destination": "/deals-and-campaigns/spring-sale",
+  "destination": "/live-deals/spring-sale",
   "permanent": true
  },
  {
   "source": "/deals/anniversary",
-  "destination": "/deals-and-campaigns/anniversary",
+  "destination": "/live-deals/anniversary",
   "permanent": true
  },
  {
   "source": "/deals/founders-day",
-  "destination": "/deals-and-campaigns/founders-day",
+  "destination": "/live-deals/founders-day",
   "permanent": true
  },
  {
   "source": "/deals/flash-sale",
-  "destination": "/deals-and-campaigns/flash-sale",
+  "destination": "/live-deals/flash-sale",
   "permanent": true
  },
  {
   "source": "/deals/lifetime-deal",
-  "destination": "/deals-and-campaigns/lifetime-deal",
+  "destination": "/live-deals/lifetime-deal",
   "permanent": true
  },
  {
   "source": "/deals/startup-small-business",
-  "destination": "/deals-and-campaigns/startup-and-small-business",
+  "destination": "/live-deals/startup-and-small-business",
   "permanent": true
  },
  {
   "source": "/deals/world-productivity-day",
-  "destination": "/deals-and-campaigns/world-productivity-day",
+  "destination": "/live-deals/world-productivity-day",
   "permanent": true
  },
  {
   "source": "/deals/halloween",
-  "destination": "/deals-and-campaigns/halloween",
+  "destination": "/live-deals/halloween",
   "permanent": true
  },
  {
   "source": "/deals/secret-deal",
-  "destination": "/deals-and-campaigns/secret-deal",
+  "destination": "/live-deals/secret-deal",
   "permanent": true
  },
  {

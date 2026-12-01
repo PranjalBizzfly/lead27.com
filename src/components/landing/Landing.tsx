@@ -152,8 +152,8 @@ export const CheckPoly = ({ size, sw }: { size: number; sw: string }) => (
 );
 
 /* ---------- pricing ---------- */
-type Plan = { id: string; name: string; desc: string; monthlyPrice: number; yearlyPrice: number | null; currency: string; features: string[]; featured: boolean; cta: string };
-const PLANS: Plan[] = [
+export type Plan = { id: string; name: string; desc: string; monthlyPrice: number; yearlyPrice: number | null; currency: string; features: string[]; featured: boolean; cta: string };
+export const PLANS: Plan[] = [
   { id: "free", name: "Free", desc: "For small teams just getting started with lead generation.", monthlyPrice: 0, yearlyPrice: null, currency: "INR", features: ["3 scrape queries", "Website enrichment", "Lead dashboard & CSV export", "1 admin user"], featured: false, cta: "Start Free" },
   { id: "growth", name: "Growth", desc: "For growing teams that need deeper insights and automation.", monthlyPrice: 2999, yearlyPrice: null, currency: "INR", features: ["50 scrape queries / mo", "AI lead scoring & outreach", "Full team & 7 role modules", "SEO & website-build reports", "Per-org API keys"], featured: true, cta: "Start Growth" },
   { id: "scale", name: "Scale", desc: "For high-volume operations that demand dedicated infrastructure.", monthlyPrice: 9999, yearlyPrice: null, currency: "INR", features: ["Unlimited queries", "Distributed scrape fleet", "Multi-source (LinkedIn, IndiaMART)", "Priority support & SLA", "Dedicated success manager"], featured: false, cta: "Choose Scale" },
@@ -503,6 +503,7 @@ function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void;
             <Link className="fx-mail" href="/product/contact">
               <Ico d="M4 6h16v12H4zM4 7l8 6 8-6" size={18} /> Contact The Lead27 Team
             </Link>
+            <Link className="fx-recog" href="/recognition" aria-label="View Our Recognition"><span className="fx-recog-ico" aria-hidden="true"><Ico d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9 7 22l5-3 5 3-1.5-8.1" size={16} /></span><span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span></Link>
             {leftExtra && <div className="fx-left-extra"><FootSection s={leftExtra} go={go} /></div>}
           </div>
 

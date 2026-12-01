@@ -1,7 +1,7 @@
 import type { Section } from "../types";
 
 export const dealsDeep: Record<string, Section[]> = {
-  "/deals-and-campaigns": [
+  "/live-deals": [
     {
       heading: "How Lead27 Thinks About Campaigns",
       body: [
@@ -44,7 +44,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/black-friday": [
+  "/live-deals/black-friday": [
     {
       heading: "Why Black Friday Suits Budget Planning",
       body: [
@@ -85,7 +85,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/cyber-monday": [
+  "/live-deals/cyber-monday": [
     {
       heading: "The Cyber Monday Angle: Tooling Decisions",
       body: [
@@ -125,7 +125,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/11-11-singles-day": [
+  "/live-deals/11-11-singles-day": [
     {
       heading: "Singles Day And A Single Focus",
       body: [
@@ -165,7 +165,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/christmas": [
+  "/live-deals/christmas": [
     {
       heading: "Using The Quiet Weeks Well",
       body: [
@@ -205,7 +205,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/new-year": [
+  "/live-deals/new-year": [
     {
       heading: "New Year As A Pipeline Planning Moment",
       body: [
@@ -245,7 +245,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/boxing-day": [
+  "/live-deals/boxing-day": [
     {
       heading: "The Between-Holidays Window",
       body: [
@@ -285,7 +285,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/year-end-clearance": [
+  "/live-deals/year-end-clearance": [
     {
       heading: "Year-End Budget Decisions",
       body: [
@@ -326,7 +326,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/easter": [
+  "/live-deals/easter": [
     {
       heading: "A Spring Checkpoint For The First Quarter",
       body: [
@@ -365,7 +365,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/valentines-day": [
+  "/live-deals/valentines-day": [
     {
       heading: "Relationships, Not Romance",
       body: [
@@ -404,7 +404,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/summer-sale": [
+  "/live-deals/summer-sale": [
     {
       heading: "Summer As A Mid-Year Reset",
       body: [
@@ -443,7 +443,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/back-to-business": [
+  "/live-deals/back-to-business": [
     {
       heading: "Restarting Outreach After The Break",
       body: [
@@ -482,7 +482,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/spring-sale": [
+  "/live-deals/spring-sale": [
     {
       heading: "Spring Cleaning Your Lead Data",
       body: [
@@ -521,7 +521,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/anniversary": [
+  "/live-deals/anniversary": [
     {
       heading: "Marking Another Year Of Lead27",
       body: [
@@ -561,7 +561,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/founders-day": [
+  "/live-deals/founders-day": [
     {
       heading: "The Idea Behind Founders Day",
       body: [
@@ -600,7 +600,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/flash-sale": [
+  "/live-deals/flash-sale": [
     {
       heading: "What A Flash Sale Means At Lead27",
       body: [
@@ -641,7 +641,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/lifetime-deal": [
+  "/live-deals/lifetime-deal": [
     {
       heading: "No Lifetime Deal Is Offered",
       body: [
@@ -682,7 +682,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/startup-and-small-business": [
+  "/live-deals/startup-and-small-business": [
     {
       heading: "Why Small Teams Need A Different Approach",
       body: [
@@ -722,7 +722,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/world-productivity-day": [
+  "/live-deals/world-productivity-day": [
     {
       heading: "Productivity In Prospecting",
       body: [
@@ -761,7 +761,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/halloween": [
+  "/live-deals/halloween": [
     {
       heading: "Facing The Scary Parts Of Your Pipeline",
       body: [
@@ -800,7 +800,7 @@ export const dealsDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/deals-and-campaigns/secret-deal": [
+  "/live-deals/secret-deal": [
     {
       heading: "What A Secret Deal Means Here",
       body: [

@@ -1,0 +1,1959 @@
+{
+ "source": "World Bank, World Development Indicators (NY.GDP.PCAP.CD), current US$",
+ "fetchedAt": "2026-12-01",
+ "countries": [
+  {
+   "name": "Afghanistan",
+   "code": "AF",
+   "code3": "AFG",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Albania",
+   "code": "AL",
+   "code3": "ALB",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 12998,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Algeria",
+   "code": "DZ",
+   "code3": "DZA",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6051,
+   "gdpYear": 2025
+  },
+  {
+   "name": "American Samoa",
+   "code": "AS",
+   "code3": "ASM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Andorra",
+   "code": "AD",
+   "code3": "AND",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 54292,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Angola",
+   "code": "AO",
+   "code3": "AGO",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3129,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "code": "AG",
+   "code3": "ATG",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 24819,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Argentina",
+   "code": "AR",
+   "code3": "ARG",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 14898,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Armenia",
+   "code": "AM",
+   "code3": "ARM",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 9474,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Aruba",
+   "code": "AW",
+   "code3": "ABW",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Australia",
+   "code": "AU",
+   "code3": "AUS",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 65130,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Austria",
+   "code": "AT",
+   "code3": "AUT",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 62930,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Azerbaijan",
+   "code": "AZ",
+   "code3": "AZE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7411,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bahamas, The",
+   "code": "BS",
+   "code3": "BHS",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Bahrain",
+   "code": "BH",
+   "code3": "BHR",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 30597,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bangladesh",
+   "code": "BD",
+   "code3": "BGD",
+   "region": "South Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2597,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Barbados",
+   "code": "BB",
+   "code3": "BRB",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 28365,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Belarus",
+   "code": "BY",
+   "code3": "BLR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 10279,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Belgium",
+   "code": "BE",
+   "code3": "BEL",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 60750,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Belize",
+   "code": "BZ",
+   "code3": "BLZ",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7865,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Benin",
+   "code": "BJ",
+   "code3": "BEN",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1658,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bermuda",
+   "code": "BM",
+   "code3": "BMU",
+   "region": "North America",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Bhutan",
+   "code": "BT",
+   "code3": "BTN",
+   "region": "South Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4493,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bolivia",
+   "code": "BO",
+   "code3": "BOL",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 5148,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "code": "BA",
+   "code3": "BIH",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 10382,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Botswana",
+   "code": "BW",
+   "code3": "BWA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7778,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Brazil",
+   "code": "BR",
+   "code3": "BRA",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 10713,
+   "gdpYear": 2025
+  },
+  {
+   "name": "British Virgin Islands",
+   "code": "VG",
+   "code3": "VGB",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Brunei Darussalam",
+   "code": "BN",
+   "code3": "BRN",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 32235,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Bulgaria",
+   "code": "BG",
+   "code3": "BGR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 20328,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Burkina Faso",
+   "code": "BF",
+   "code3": "BFA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1148,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Burundi",
+   "code": "BI",
+   "code3": "BDI",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 234,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cabo Verde",
+   "code": "CV",
+   "code3": "CPV",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5796,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cambodia",
+   "code": "KH",
+   "code3": "KHM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2872,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cameroon",
+   "code": "CM",
+   "code3": "CMR",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1972,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Canada",
+   "code": "CA",
+   "code3": "CAN",
+   "region": "North America",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 55698,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cayman Islands",
+   "code": "KY",
+   "code3": "CYM",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Central African Republic",
+   "code": "CF",
+   "code3": "CAF",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 556,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Chad",
+   "code": "TD",
+   "code3": "TCD",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1022,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Channel Islands",
+   "code": "JG",
+   "code3": "CHI",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Chile",
+   "code": "CL",
+   "code3": "CHL",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 17995,
+   "gdpYear": 2025
+  },
+  {
+   "name": "China",
+   "code": "CN",
+   "code3": "CHN",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 13862,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Colombia",
+   "code": "CO",
+   "code3": "COL",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8562,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Comoros",
+   "code": "KM",
+   "code3": "COM",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2056,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Congo, Dem. Rep.",
+   "code": "CD",
+   "code3": "COD",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 807,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Congo, Rep.",
+   "code": "CG",
+   "code3": "COG",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2515,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Costa Rica",
+   "code": "CR",
+   "code3": "CRI",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 19970,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cote d'Ivoire",
+   "code": "CI",
+   "code3": "CIV",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3050,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Croatia",
+   "code": "HR",
+   "code3": "HRV",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 27104,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Cuba",
+   "code": "CU",
+   "code3": "CUB",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Curacao",
+   "code": "CW",
+   "code3": "CUW",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Cyprus",
+   "code": "CY",
+   "code3": "CYP",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 41783,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Czechia",
+   "code": "CZ",
+   "code3": "CZE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 35917,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Denmark",
+   "code": "DK",
+   "code3": "DNK",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 76970,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Djibouti",
+   "code": "DJ",
+   "code3": "DJI",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3906,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Dominica",
+   "code": "DM",
+   "code3": "DMA",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 10989,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Dominican Republic",
+   "code": "DO",
+   "code3": "DOM",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 11059,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Ecuador",
+   "code": "EC",
+   "code3": "ECU",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7125,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Egypt, Arab Rep.",
+   "code": "EG",
+   "code3": "EGY",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3086,
+   "gdpYear": 2025
+  },
+  {
+   "name": "El Salvador",
+   "code": "SV",
+   "code3": "SLV",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5767,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Equatorial Guinea",
+   "code": "GQ",
+   "code3": "GNQ",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6615,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Eritrea",
+   "code": "ER",
+   "code3": "ERI",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Estonia",
+   "code": "EE",
+   "code3": "EST",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 34418,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Eswatini",
+   "code": "SZ",
+   "code3": "SWZ",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4108,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Ethiopia",
+   "code": "ET",
+   "code3": "ETH",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 933,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Faroe Islands",
+   "code": "FO",
+   "code3": "FRO",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Fiji",
+   "code": "FJ",
+   "code3": "FJI",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6642,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Finland",
+   "code": "FI",
+   "code3": "FIN",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 56149,
+   "gdpYear": 2025
+  },
+  {
+   "name": "France",
+   "code": "FR",
+   "code3": "FRA",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 48986,
+   "gdpYear": 2025
+  },
+  {
+   "name": "French Polynesia",
+   "code": "PF",
+   "code3": "PYF",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Gabon",
+   "code": "GA",
+   "code3": "GAB",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8263,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Gambia, The",
+   "code": "GM",
+   "code3": "GMB",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 919,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Georgia",
+   "code": "GE",
+   "code3": "GEO",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 9692,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Germany",
+   "code": "DE",
+   "code3": "DEU",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 60496,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Ghana",
+   "code": "GH",
+   "code3": "GHA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3257,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Gibraltar",
+   "code": "GI",
+   "code3": "GIB",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Greece",
+   "code": "GR",
+   "code3": "GRC",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 26948,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Greenland",
+   "code": "GL",
+   "code3": "GRL",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Grenada",
+   "code": "GD",
+   "code3": "GRD",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 12107,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Guam",
+   "code": "GU",
+   "code3": "GUM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Guatemala",
+   "code": "GT",
+   "code3": "GTM",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6598,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Guinea",
+   "code": "GN",
+   "code3": "GIN",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1877,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Guinea-Bissau",
+   "code": "GW",
+   "code3": "GNB",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1124,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Guyana",
+   "code": "GY",
+   "code3": "GUY",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 32414,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Haiti",
+   "code": "HT",
+   "code3": "HTI",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2694,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Honduras",
+   "code": "HN",
+   "code3": "HND",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3598,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Hong Kong SAR, China",
+   "code": "HK",
+   "code3": "HKG",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 56983,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Hungary",
+   "code": "HU",
+   "code3": "HUN",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 25907,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Iceland",
+   "code": "IS",
+   "code3": "ISL",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 98323,
+   "gdpYear": 2025
+  },
+  {
+   "name": "India",
+   "code": "IN",
+   "code3": "IND",
+   "region": "South Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2702,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Indonesia",
+   "code": "ID",
+   "code3": "IDN",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5060,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Iran, Islamic Rep.",
+   "code": "IR",
+   "code3": "IRN",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 3924,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Iraq",
+   "code": "IQ",
+   "code3": "IRQ",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5410,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Ireland",
+   "code": "IE",
+   "code3": "IRL",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 131592,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Isle of Man",
+   "code": "IM",
+   "code3": "IMN",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Israel",
+   "code": "IL",
+   "code3": "ISR",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 60337,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Italy",
+   "code": "IT",
+   "code3": "ITA",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 43309,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Jamaica",
+   "code": "JM",
+   "code3": "JAM",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8003,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Japan",
+   "code": "JP",
+   "code3": "JPN",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 35951,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Jordan",
+   "code": "JO",
+   "code3": "JOR",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5348,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kazakhstan",
+   "code": "KZ",
+   "code3": "KAZ",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 14692,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kenya",
+   "code": "KE",
+   "code3": "KEN",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2363,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kiribati",
+   "code": "KI",
+   "code3": "KIR",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2559,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Korea, Dem. People's Rep.",
+   "code": "KP",
+   "code3": "PRK",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Korea, Rep.",
+   "code": "KR",
+   "code3": "KOR",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 36227,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kosovo",
+   "code": "XK",
+   "code3": "XKX",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7899,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kuwait",
+   "code": "KW",
+   "code3": "KWT",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 32312,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Kyrgyz Republic",
+   "code": "KG",
+   "code3": "KGZ",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3081,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Lao PDR",
+   "code": "LA",
+   "code3": "LAO",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2325,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Latvia",
+   "code": "LV",
+   "code3": "LVA",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 26312,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Lebanon",
+   "code": "LB",
+   "code3": "LBN",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Lesotho",
+   "code": "LS",
+   "code3": "LSO",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1089,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Liberia",
+   "code": "LR",
+   "code3": "LBR",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 915,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Libya",
+   "code": "LY",
+   "code3": "LBY",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6449,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Liechtenstein",
+   "code": "LI",
+   "code3": "LIE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Lithuania",
+   "code": "LT",
+   "code3": "LTU",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 32959,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Luxembourg",
+   "code": "LU",
+   "code3": "LUX",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 147252,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Macao SAR, China",
+   "code": "MO",
+   "code3": "MAC",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 75902,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Madagascar",
+   "code": "MG",
+   "code3": "MDG",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 599,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Malawi",
+   "code": "MW",
+   "code3": "MWI",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 672,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Malaysia",
+   "code": "MY",
+   "code3": "MYS",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 13125,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Maldives",
+   "code": "MV",
+   "code3": "MDV",
+   "region": "South Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 14615,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Mali",
+   "code": "ML",
+   "code3": "MLI",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1193,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Malta",
+   "code": "MT",
+   "code3": "MLT",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 47907,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Marshall Islands",
+   "code": "MH",
+   "code3": "MHL",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8489,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Mauritania",
+   "code": "MR",
+   "code3": "MRT",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2198,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Mauritius",
+   "code": "MU",
+   "code3": "MUS",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 12991,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Mexico",
+   "code": "MX",
+   "code3": "MEX",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 13889,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Micronesia, Fed. Sts.",
+   "code": "FM",
+   "code3": "FSM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 4414,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Moldova",
+   "code": "MD",
+   "code3": "MDA",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8622,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Monaco",
+   "code": "MC",
+   "code3": "MCO",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Mongolia",
+   "code": "MN",
+   "code3": "MNG",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7108,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Montenegro",
+   "code": "ME",
+   "code3": "MNE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 14817,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Morocco",
+   "code": "MA",
+   "code3": "MAR",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4672,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Mozambique",
+   "code": "MZ",
+   "code3": "MOZ",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 627,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Myanmar",
+   "code": "MM",
+   "code3": "MMR",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1489,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Namibia",
+   "code": "NA",
+   "code3": "NAM",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4876,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Naoero",
+   "code": "NR",
+   "code3": "NRU",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 14640,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Nepal",
+   "code": "NP",
+   "code3": "NPL",
+   "region": "South Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1536,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Netherlands",
+   "code": "NL",
+   "code3": "NLD",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 73684,
+   "gdpYear": 2025
+  },
+  {
+   "name": "New Caledonia",
+   "code": "NC",
+   "code3": "NCL",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "New Zealand",
+   "code": "NZ",
+   "code3": "NZL",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 49591,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Nicaragua",
+   "code": "NI",
+   "code3": "NIC",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3173,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Niger",
+   "code": "NE",
+   "code3": "NER",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 775,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Nigeria",
+   "code": "NG",
+   "code3": "NGA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1224,
+   "gdpYear": 2025
+  },
+  {
+   "name": "North Macedonia",
+   "code": "MK",
+   "code3": "MKD",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 10490,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Northern Mariana Islands",
+   "code": "MP",
+   "code3": "MNP",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Norway",
+   "code": "NO",
+   "code3": "NOR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 94594,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Oman",
+   "code": "OM",
+   "code3": "OMN",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 19947,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Pakistan",
+   "code": "PK",
+   "code3": "PAK",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1596,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Palau",
+   "code": "PW",
+   "code3": "PLW",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 19532,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Panama",
+   "code": "PA",
+   "code3": "PAN",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 19790,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Papua New Guinea",
+   "code": "PG",
+   "code3": "PNG",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3020,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Paraguay",
+   "code": "PY",
+   "code3": "PRY",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7027,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Peru",
+   "code": "PE",
+   "code3": "PER",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 9684,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Philippines",
+   "code": "PH",
+   "code3": "PHL",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 4171,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Poland",
+   "code": "PL",
+   "code3": "POL",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 28420,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Portugal",
+   "code": "PT",
+   "code3": "PRT",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 32082,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Puerto Rico (US)",
+   "code": "PR",
+   "code3": "PRI",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 40620,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Qatar",
+   "code": "QA",
+   "code3": "QAT",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 72525,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Romania",
+   "code": "RO",
+   "code3": "ROU",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 22538,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Russian Federation",
+   "code": "RU",
+   "code3": "RUS",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 17547,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Rwanda",
+   "code": "RW",
+   "code3": "RWA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1124,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Samoa",
+   "code": "WS",
+   "code3": "WSM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5873,
+   "gdpYear": 2025
+  },
+  {
+   "name": "San Marino",
+   "code": "SM",
+   "code3": "SMR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Sao Tome and Principe",
+   "code": "ST",
+   "code3": "STP",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4084,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Saudi Arabia",
+   "code": "SA",
+   "code3": "SAU",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 34537,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Senegal",
+   "code": "SN",
+   "code3": "SEN",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1955,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Serbia",
+   "code": "RS",
+   "code3": "SRB",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 15262,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Seychelles",
+   "code": "SC",
+   "code3": "SYC",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 19449,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Sierra Leone",
+   "code": "SL",
+   "code3": "SLE",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 846,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Singapore",
+   "code": "SG",
+   "code3": "SGP",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 98814,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Sint Maarten (Dutch part)",
+   "code": "SX",
+   "code3": "SXM",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 42978,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Slovak Republic",
+   "code": "SK",
+   "code3": "SVK",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 28544,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Slovenia",
+   "code": "SI",
+   "code3": "SVN",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 37376,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Solomon Islands",
+   "code": "SB",
+   "code3": "SLB",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 2086,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Somalia, Fed. Rep.",
+   "code": "SO",
+   "code3": "SOM",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 661,
+   "gdpYear": 2025
+  },
+  {
+   "name": "South Africa",
+   "code": "ZA",
+   "code3": "ZAF",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6598,
+   "gdpYear": 2025
+  },
+  {
+   "name": "South Sudan",
+   "code": "SS",
+   "code3": "SSD",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Spain",
+   "code": "ES",
+   "code3": "ESP",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 38627,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Sri Lanka",
+   "code": "LK",
+   "code3": "LKA",
+   "region": "South Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5002,
+   "gdpYear": 2025
+  },
+  {
+   "name": "St. Kitts and Nevis",
+   "code": "KN",
+   "code3": "KNA",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 25223,
+   "gdpYear": 2025
+  },
+  {
+   "name": "St. Lucia",
+   "code": "LC",
+   "code3": "LCA",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 14746,
+   "gdpYear": 2025
+  },
+  {
+   "name": "St. Martin (French part)",
+   "code": "MF",
+   "code3": "MAF",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "St. Vincent and the Grenadines",
+   "code": "VC",
+   "code3": "VCT",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 12562,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Sudan",
+   "code": "SD",
+   "code3": "SDN",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1165,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Suriname",
+   "code": "SR",
+   "code3": "SUR",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 7070,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Sweden",
+   "code": "SE",
+   "code3": "SWE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 63133,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Switzerland",
+   "code": "CH",
+   "code3": "CHE",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 114769,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Syrian Arab Republic",
+   "code": "SY",
+   "code3": "SYR",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Tajikistan",
+   "code": "TJ",
+   "code3": "TJK",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1637,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Tanzania",
+   "code": "TZ",
+   "code3": "TZA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1319,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Thailand",
+   "code": "TH",
+   "code3": "THA",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 8057,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Timor-Leste",
+   "code": "TL",
+   "code3": "TLS",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1341,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Togo",
+   "code": "TG",
+   "code3": "TGO",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1384,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Tonga",
+   "code": "TO",
+   "code3": "TON",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6547,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "code": "TT",
+   "code3": "TTO",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 18967,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Tunisia",
+   "code": "TN",
+   "code3": "TUN",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4657,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Turkiye",
+   "code": "TR",
+   "code3": "TUR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 18599,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Turkmenistan",
+   "code": "TM",
+   "code3": "TKM",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6540,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Turks and Caicos Islands",
+   "code": "TC",
+   "code3": "TCA",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Tuvalu",
+   "code": "TV",
+   "code3": "TUV",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 6041,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Uganda",
+   "code": "UG",
+   "code3": "UGA",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": 1206,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Ukraine",
+   "code": "UA",
+   "code3": "UKR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5866,
+   "gdpYear": 2025
+  },
+  {
+   "name": "United Arab Emirates",
+   "code": "AE",
+   "code3": "ARE",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "United Kingdom",
+   "code": "GB",
+   "code3": "GBR",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 57602,
+   "gdpYear": 2025
+  },
+  {
+   "name": "United States",
+   "code": "US",
+   "code3": "USA",
+   "region": "North America",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 90027,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Uruguay",
+   "code": "UY",
+   "code3": "URY",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": 25216,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Uzbekistan",
+   "code": "UZ",
+   "code3": "UZB",
+   "region": "Europe & Central Asia",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3968,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Vanuatu",
+   "code": "VU",
+   "code3": "VUT",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 4039,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Venezuela, RB",
+   "code": "VE",
+   "code3": "VEN",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3495,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Viet Nam",
+   "code": "VN",
+   "code3": "VNM",
+   "region": "East Asia & Pacific",
+   "incomeGroup": "Upper middle income",
+   "gdpPerCapita": 5066,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Virgin Islands (U.S.)",
+   "code": "VI",
+   "code3": "VIR",
+   "region": "Latin America & Caribbean",
+   "incomeGroup": "High income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "West Bank and Gaza",
+   "code": "PS",
+   "code3": "PSE",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3171,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Yemen, Rep.",
+   "code": "YE",
+   "code3": "YEM",
+   "region": "Middle East, North Africa, Afghanistan & Pakistan",
+   "incomeGroup": "Low income",
+   "gdpPerCapita": null,
+   "gdpYear": null
+  },
+  {
+   "name": "Zambia",
+   "code": "ZM",
+   "code3": "ZMB",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 1318,
+   "gdpYear": 2025
+  },
+  {
+   "name": "Zimbabwe",
+   "code": "ZW",
+   "code3": "ZWE",
+   "region": "Sub-Saharan Africa",
+   "incomeGroup": "Lower middle income",
+   "gdpPerCapita": 3021,
+   "gdpYear": 2025
+  }
+ ]
+}
