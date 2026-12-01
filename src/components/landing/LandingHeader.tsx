@@ -17,14 +17,15 @@ export const PRODUCT: Group = {
   children: [
     { label: "Features", href: "/product/features" },
     { label: "Workflow", href: "/product/workflow" },
-    { label: "Pricing", href: "/product/pricing" },
-    { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" },
     { label: "FAQ", href: "/product/faq" },
     { label: "Contact", href: "/product/contact" },
   ],
   featured: [],
-  total: 5,
+  total: 4,
 };
+
+/** Pricing is its own top-level header item (not part of the Product dropdown). */
+export const PRICING_HREF = "/product/pricing";
 
 function buildSearchIndex(menu: SiteMenu) {
   const seen = new Set<string>();
@@ -261,7 +262,8 @@ export function LandingHeader({
   };
   // Every page belongs to exactly one directory section, which is also exactly one header group.
   const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname))?.label : undefined;
-  const groupActive = (g: Group) => (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
+  const pricingActive = pathname ? pathname === PRICING_HREF || pathname.startsWith("/pricing/") : active === "pricing";
+  const groupActive = (g: Group) => !pricingActive && (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
 
   return (
     <header className="hx" data-scrolled={scrolled}>
@@ -311,6 +313,9 @@ export function LandingHeader({
               </div>
             );
           })}
+          <button type="button" className="hx-link" data-active={pricingActive} aria-current={pricingActive ? "page" : undefined} onClick={() => nav(PRICING_HREF)}>
+            Pricing
+          </button>
         </nav>
 
         <div className="hx-actions">
@@ -375,6 +380,9 @@ export function LandingHeader({
                   </div>
                 );
               })}
+              <button type="button" className="hx-acc-row" data-active={pricingActive} onClick={() => nav(PRICING_HREF)}>
+                Pricing
+              </button>
             </div>
             <div className="hx-acc-foot">
               <button type="button" className="hx-acc-cta" onClick={() => { setMenu(false); onCta(); }}>Get Started</button>

@@ -1076,7 +1076,7 @@ export function ContactSection() {
 /* ---------- page ---------- */
 
 export type ShellApi = { onEnter: Go; go: (url: string) => void; contact: () => void };
-export function LandingShell({ menu, page = "home", children }: { menu: SiteMenu; page?: string; children: (api: ShellApi) => ReactNode }) {
+export function LandingShell({ menu, page = "home", children, footer }: { menu: SiteMenu; page?: string; children: (api: ShellApi) => ReactNode; footer?: (api: ShellApi) => ReactNode }) {
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState(page);
@@ -1144,7 +1144,7 @@ export function LandingShell({ menu, page = "home", children }: { menu: SiteMenu
 
       <div className="relative">{children({ onEnter, go, contact })}</div>
 
-      <Footer onEnter={onEnter} go={go} menu={menu} />
+      {footer ? footer({ onEnter, go, contact }) : <Footer onEnter={onEnter} go={go} menu={menu} />}
 
       {/* Scroll up/down toggle is global: see ScrollToggle in app/layout.tsx. */}
     </div>

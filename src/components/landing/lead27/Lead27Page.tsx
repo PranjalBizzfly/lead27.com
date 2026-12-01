@@ -1,10 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
-import { useState, type ReactNode } from "react";
+import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import type { SiteMenu } from "@/content/menu";
-import { Faq, LandingShell, MEDIA, Pricing, SIGNUP_URL, type Go } from "../Landing";
+import { Faq, LandingShell, MEDIA, Pricing, ProductStage, SIGNUP_URL, type Go } from "../Landing";
 import { PromoPopup } from "./PromoPopup";
+import { Lead27Footer } from "./Lead27Footer";
 
 /* Dedicated Lead27 product landing page (/lead27). Every capability, integration and price here comes from
    the existing site content (Landing.tsx PLANS/FAQS/FEATURES and the product pages). Nothing is invented. */
@@ -90,33 +91,138 @@ function Hero({ onEnter, explore }: { onEnter: Go; explore: () => void }) {
           </Reveal>
         </div>
 
-        <motion.div
-          className="l7-dash"
-          initial={{ opacity: 0, y: reduced ? 0 : 40, rotateX: reduced ? 0 : 8 }}
-          animate={{ opacity: 1, y: 0, rotateX: 0 }}
-          transition={{ duration: reduced ? 0.01 : 0.9, delay: 0.15, ease: EASE }}
-        >
-          <div className="l7-dash-frame">
-            <div className="l7-chrome"><i /><i /><i /><span>app.lead27.com · Search</span></div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={MEDIA.discovery} alt="Lead27 search screen: choose an industry, location and source to discover leads" width={1400} height={875} fetchPriority="high" />
+        <TiltDash reduced={!!reduced} />
+      </div>
+    </section>
+  );
+}
+
+/* Hero dashboard: entrance + gentle pointer tilt + animated gradient border. */
+function TiltDash({ reduced }: { reduced: boolean }) {
+  const rx = useMotionValue(0);
+  const ry = useMotionValue(0);
+  const srx = useSpring(rx, { stiffness: 120, damping: 18 });
+  const sry = useSpring(ry, { stiffness: 120, damping: 18 });
+  const onMove = (e: PointerEvent<HTMLDivElement>) => {
+    if (reduced || e.pointerType !== "mouse") return;
+    const r = e.currentTarget.getBoundingClientRect();
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 8);
+    rx.set(-((e.clientY - r.top) / r.height - 0.5) * 6);
+  };
+  const reset = () => { rx.set(0); ry.set(0); };
+  return (
+    <motion.div
+      className="l7-dash"
+      onPointerMove={onMove}
+      onPointerLeave={reset}
+      initial={{ opacity: 0, y: reduced ? 0 : 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: reduced ? 0.01 : 0.9, delay: 0.15, ease: EASE }}
+    >
+      <motion.div className="l7-dash-tilt" style={{ rotateX: srx, rotateY: sry }}>
+        <div className="l7-dash-border" aria-hidden="true" />
+        <div className="l7-dash-frame">
+          <div className="l7-chrome"><i /><i /><i /><span>app.lead27.com · Search</span></div>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={MEDIA.discovery} alt="Lead27 search screen: choose an industry, location and source to discover leads" width={1400} height={875} fetchPriority="high" />
+          <div className="l7-scan" aria-hidden="true" />
+        </div>
+        <div className="l7-float l7-float-a">
+          <span className="l7-float-ico"><Icon d={P.spark} size={16} /></span>
+          <span><b>AI Lead Scoring</b><small>Quality, potential, website health, intent</small></span>
+        </div>
+        <div className="l7-float l7-float-b">
+          <span className="l7-float-ico"><Icon d={P.check} size={16} /></span>
+          <span><b>Contact checks</b><small>Email syntax &amp; MX · phone format</small></span>
+        </div>
+        <div className="l7-float l7-float-c">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logos/google-maps.webp" alt="" width={20} height={20} />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/logos/linkedin.svg" alt="" width={20} height={20} />
+          <span>+ IndiaMART</span>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* Real data sources, right under the hero. */
+function SourceStrip() {
+  const src = [
+    { name: "Google Maps", logo: "/logos/google-maps.webp" },
+    { name: "LinkedIn", logo: "/logos/linkedin.svg" },
+    { name: "IndiaMART", logo: "/logos/indiamart.png", wide: true },
+  ];
+  return (
+    <section className="l7-sources" aria-label="Lead sources">
+      <div className="lpx-container l7-sources-in">
+        <p>Find leads across</p>
+        <ul>
+          {src.map((x) => (
+            <li key={x.name} data-wide={x.wide || undefined}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={x.logo} alt={x.wide ? x.name : ""} width={x.wide ? 110 : 26} height={26} />
+              {!x.wide && <span>{x.name}</span>}
+            </li>
+          ))}
+        </ul>
+        <span className="l7-sources-note">+ website, review &amp; social enrichment</span>
+      </div>
+    </section>
+  );
+}
+
+/* Manual prospecting vs. the Lead27 workflow (qualitative, from existing product claims). */
+function Compare() {
+  const rows = [
+    ["Copy business listings into spreadsheets by hand", "Background workers collect results from Google Maps, LinkedIn and IndiaMART"],
+    ["Check emails and phone numbers one by one", "Email syntax & MX and phone format checks on every record"],
+    ["Guess which prospect to call first", "AI Lead Scoring ranks leads by quality, potential, website health and intent"],
+    ["Research each website separately before pitching", "SEO & website reports surface issues you can pitch"],
+    ["Separate spreadsheets on every laptop", "One shared My Leads list with role-based access and CSV export"],
+  ];
+  return (
+    <section className="l7-sec" data-section="compare" id="compare">
+      <div className="lpx-container">
+        <Head kicker="Why Switch" title="Manual prospecting vs." accent="Lead27." />
+        <Reveal className="l7-cmp">
+          <div className="l7-cmp-head">
+            <span>Without Lead27</span>
+            <span><span className="l7-mark l7-mark-sm">L</span> With Lead27</span>
           </div>
-          <div className="l7-float l7-float-a">
-            <span className="l7-float-ico"><Icon d={P.spark} size={16} /></span>
-            <span><b>AI Lead Scoring</b><small>Quality, potential, website health, intent</small></span>
-          </div>
-          <div className="l7-float l7-float-b">
-            <span className="l7-float-ico"><Icon d={P.check} size={16} /></span>
-            <span><b>Contact checks</b><small>Email syntax &amp; MX · phone format</small></span>
-          </div>
-          <div className="l7-float l7-float-c">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/google-maps.webp" alt="" width={20} height={20} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logos/linkedin.svg" alt="" width={20} height={20} />
-            <span>+ IndiaMART</span>
-          </div>
-        </motion.div>
+          {rows.map(([a, b]) => (
+            <div key={a} className="l7-cmp-row">
+              <div className="l7-cmp-a"><span className="l7-x" aria-hidden="true">×</span><span><span className="sr-only">Without Lead27: </span>{a}</span></div>
+              <div className="l7-cmp-b"><span className="l7-ok" aria-hidden="true"><Icon d={P.check} size={14} /></span><span><span className="sr-only">With Lead27: </span>{b}</span></div>
+            </div>
+          ))}
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/* Key numbers, all taken from existing product facts (plans, sources, role modules, scoring signals). */
+function FactBand() {
+  const facts = [
+    { n: "3", label: "Lead sources", sub: "Google Maps, LinkedIn, IndiaMART" },
+    { n: "4", label: "AI scoring signals", sub: "Quality, potential, website health, intent" },
+    { n: "7", label: "Team role modules", sub: "On the Growth plan" },
+    { n: "₹0", label: "To get started", sub: "Free plan, no credit card" },
+  ];
+  return (
+    <section className="l7-facts" aria-label="Lead27 at a glance">
+      <div className="lpx-container">
+        <div className="l7-facts-grid">
+          {facts.map((x, i) => (
+            <Reveal key={x.label} delay={i * 0.06} className="l7-fact">
+              <span className="l7-fact-n lpx-grad-text">{x.n}</span>
+              <span className="l7-fact-l">{x.label}</span>
+              <span className="l7-fact-s">{x.sub}</span>
+            </Reveal>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -146,13 +252,14 @@ function About() {
   );
 }
 
-const FEATURES = [
-  { icon: P.search, title: "Lead Discovery", body: "Turn an industry and location into a focused prospect list from Google Maps, LinkedIn and IndiaMART. Background workers handle the search." },
-  { icon: P.spark, title: "Lead Enrichment", body: "Bring websites, reviews and social profiles into the same record as the contact details." },
-  { icon: P.chart, title: "Business Intelligence", body: "AI Lead Scoring ranks leads by data quality, business potential, website health and buying intent. SEO and website reports surface issues you can pitch." },
-  { icon: P.folder, title: "Lead Organization", body: "Keep every prospect in My Leads, a lead dashboard your team shares instead of separate spreadsheets." },
-  { icon: P.phone, title: "Contact Information", body: "Available emails and phone numbers on every record, with email syntax and domain MX checks and phone format checks." },
-  { icon: P.mail, title: "Lead Management", body: "Prepare personalized drafts, follow-ups and email threads, give teammates role-based access and export to CSV whenever you need." },
+/* Bento features: the two biggest capabilities carry real product screenshots. */
+const FEATURES: { icon: string; title: string; body: string; shot?: string; size: "wide" | "tall" | "std" }[] = [
+  { icon: P.search, title: "Lead Discovery", body: "Turn an industry and location into a focused prospect list from Google Maps, LinkedIn and IndiaMART. Background workers handle the search.", shot: MEDIA.discovery, size: "wide" },
+  { icon: P.spark, title: "Lead Enrichment", body: "Bring websites, reviews and social profiles into the same record as the contact details.", size: "std" },
+  { icon: P.chart, title: "Business Intelligence", body: "AI Lead Scoring ranks leads by data quality, business potential, website health and buying intent. SEO and website reports surface issues you can pitch.", size: "std" },
+  { icon: P.folder, title: "Lead Organization", body: "Keep every prospect in My Leads, a lead dashboard your team shares instead of separate spreadsheets.", shot: MEDIA.enrichment, size: "wide" },
+  { icon: P.phone, title: "Contact Information", body: "Available emails and phone numbers on every record, with email syntax and domain MX checks and phone format checks.", size: "std" },
+  { icon: P.mail, title: "Lead Management", body: "Prepare personalized drafts, follow-ups and email threads, give teammates role-based access and export to CSV whenever you need.", size: "std" },
 ];
 
 function Features() {
@@ -160,12 +267,20 @@ function Features() {
     <section className="l7-sec l7-sec-alt" data-section="features" id="features">
       <div className="lpx-container">
         <Head kicker="Core Features" title="Everything between a search and a" accent="qualified lead." />
-        <div className="l7-grid3">
+        <div className="l7-bento">
           {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={(i % 3) * 0.06} className="l7-card l7-feature">
-              <span className="l7-card-ico"><Icon d={f.icon} /></span>
-              <h3>{f.title}</h3>
-              <p>{f.body}</p>
+            <Reveal key={f.title} delay={(i % 3) * 0.06} className={`l7-card l7-feature l7-bento-${f.size}`}>
+              <div className="l7-bento-copy">
+                <span className="l7-card-ico"><Icon d={f.icon} /></span>
+                <h3>{f.title}</h3>
+                <p>{f.body}</p>
+              </div>
+              {f.shot && (
+                <div className="l7-bento-shot" aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={f.shot} alt="" width={1400} height={875} loading="lazy" />
+                </div>
+              )}
             </Reveal>
           ))}
         </div>
@@ -181,11 +296,15 @@ function HowItWorks() {
     { n: "03", icon: P.folder, title: "Organize", body: "Results land in My Leads, ranked and ready to filter, shared with your team by role." },
     { n: "04", icon: P.mail, title: "Manage Leads", body: "Draft personalized outreach, follow up in email threads and export to CSV." },
   ];
+  const ref = useRef<HTMLOListElement>(null);
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 55%"] });
+  const fill = useTransform(scrollYProgress, [0, 1], [0, 1]);
   return (
     <section className="l7-sec" data-section="workflow" id="how-it-works">
       <div className="lpx-container">
         <Head kicker="How It Works" title="Discover → Enrich → Organize →" accent="Manage." lead="Four steps, one workspace. Each step feeds the next automatically." />
-        <ol className="l7-steps">
+        <ol className="l7-steps" ref={ref}>
+          <li className="l7-steps-track" aria-hidden="true"><motion.span style={{ scaleX: fill }} /></li>
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.08} className="l7-step">
               <div className="l7-step-top">
@@ -330,26 +449,99 @@ function FinalCta({ onEnter }: { onEnter: Go }) {
   );
 }
 
-export function Lead27Page({ menu }: { menu: SiteMenu }) {
-  const explore = () => document.getElementById("features")?.scrollIntoView({ behavior: "smooth", block: "start" });
+const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+/* Inline call-to-action band placed between sections. */
+function CtaStrip({ title, body, primary, secondary }: { title: string; body: string; primary: { label: string; onClick: () => void }; secondary?: { label: string; onClick: () => void } }) {
   return (
-    <LandingShell menu={menu} page="lead27">
+    <div className="lpx-container">
+      <Reveal className="l7-strip">
+        <div className="l7-strip-copy">
+          <h3>{title}</h3>
+          <p>{body}</p>
+        </div>
+        <div className="l7-strip-actions">
+          <button type="button" className="l7-btn l7-btn-primary" onClick={primary.onClick}>{primary.label} <Icon d={P.arrow} size={15} /></button>
+          {secondary && <button type="button" className="l7-btn l7-btn-ghost" onClick={secondary.onClick}>{secondary.label}</button>}
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+/* Sticky bar that slides in once the hero is out of view and hides again near the final CTA/footer. */
+function StickyCta({ onEnter }: { onEnter: Go }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const f = () => {
+      const y = window.scrollY;
+      const nearEnd = window.innerHeight + y > document.documentElement.scrollHeight - 1100;
+      setShow(y > 700 && !nearEnd);
+    };
+    f();
+    window.addEventListener("scroll", f, { passive: true });
+    return () => window.removeEventListener("scroll", f);
+  }, []);
+  return (
+    <div className="l7-sticky" data-show={show} aria-hidden={!show}>
+      <span className="l7-sticky-text"><span className="l7-dot" /> Start finding leads on the Free plan</span>
+      <div className="l7-sticky-actions">
+        <button type="button" className="l7-btn l7-btn-ghost" tabIndex={show ? 0 : -1} onClick={() => scrollToId("pricing")}>Pricing</button>
+        <button type="button" className="l7-btn l7-btn-primary" tabIndex={show ? 0 : -1} onClick={() => onEnter("apply")}>Get Started Free</button>
+      </div>
+    </div>
+  );
+}
+
+export function Lead27Page({ menu }: { menu: SiteMenu }) {
+  const explore = () => scrollToId("features");
+  return (
+    <LandingShell menu={menu} page="lead27" footer={() => <Lead27Footer />}>
       {({ onEnter, contact }) => (
         <div className="l7">
           <Hero onEnter={onEnter} explore={explore} />
+          <SourceStrip />
+          <FactBand />
           <About />
           <Features />
+          <CtaStrip
+            title="Ready to build your first lead list?"
+            body="Run 3 scrape queries free, with website enrichment and CSV export included."
+            primary={{ label: "Start Free", onClick: () => onEnter("apply") }}
+            secondary={{ label: "See How It Works", onClick: () => scrollToId("how-it-works") }}
+          />
           <HowItWorks />
+          <div className="l7-demo" data-section="demo"><ProductStage src={MEDIA.video} poster={MEDIA.poster} /></div>
           <Integrations />
+          <CtaStrip
+            title="Prospect on Google Maps, LinkedIn and IndiaMART"
+            body="Bring every source into one organised lead list your whole team can use."
+            primary={{ label: "Create Free Workspace", onClick: () => onEnter("apply") }}
+            secondary={{ label: "View Pricing", onClick: () => scrollToId("pricing") }}
+          />
           <Screens />
           <Benefits />
+          <Compare />
+          <CtaStrip
+            title="Spend less time researching, more time selling"
+            body="Let Lead27 discover, enrich and score prospects while your team talks to customers."
+            primary={{ label: "Get Started Free", onClick: () => onEnter("apply") }}
+            secondary={{ label: "Talk To Our Team", onClick: contact }}
+          />
           <div data-section="pricing" id="pricing">
             <Pricing onEnter={onEnter} onContact={contact} />
           </div>
           <div data-section="faq" id="faq">
             <Faq items={FAQ_ITEMS} kicker="FAQ" title="Questions About Lead27" />
           </div>
+          <CtaStrip
+            title="Still have questions?"
+            body="Tell us what you sell and where you prospect, and the team will help you set up."
+            primary={{ label: "Contact Us", onClick: contact }}
+            secondary={{ label: "Sign In", onClick: () => onEnter("login") }}
+          />
           <FinalCta onEnter={onEnter} />
+          <StickyCta onEnter={onEnter} />
           <PromoPopup onExplore={explore} />
         </div>
       )}

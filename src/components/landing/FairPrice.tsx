@@ -66,7 +66,7 @@ function discountText(c: CountryRow): string {
   const d = discountOf(c);
   if (d == null) return "Reviewed individually";
   if (d === 0) return "0%";
-  return DISCOUNTS_APPROVED ? `${d}%` : "TBC";
+  return DISCOUNTS_APPROVED ? `${d}%` : "To Be Confirmed";
 }
 
 type SortState = { key: SortKey; dir: 1 | -1 };
@@ -171,11 +171,6 @@ function DiscountTable() {
         )}
       </div>
 
-      <p className="fp-source">
-        GDP per capita in current US$, most recent year reported, from the{" "}
-        <a href={GDP_SOURCE.url} target="_blank" rel="noopener noreferrer">World Bank</a> (retrieved {GDP_SOURCE.fetchedAt}).
-        Country names follow World Bank conventions and do not imply any position on territorial status.
-      </p>
     </motion.div>
   );
 }
@@ -230,7 +225,7 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
               <li key={t.id} data-tier={t.id}>
                 <div className="fp-snapshot-row">
                   <span className="fp-badge" data-tier={t.id}>{t.label}</span>
-                  <span className="fp-snapshot-val">{t.id === "review" ? "Case by case" : t.discount === 0 ? "List price" : DISCOUNTS_APPROVED ? `${t.discount}% off` : "Rate TBC"}</span>
+                  <span className="fp-snapshot-val">{t.id === "review" ? "Case by case" : t.discount === 0 ? "List price" : DISCOUNTS_APPROVED ? `${t.discount}% off` : "Rate To Be Confirmed"}</span>
                 </div>
                 <div className="fp-bar" aria-hidden="true">
                   <motion.i initial={{ width: 0 }} animate={{ width: `${(n / COUNTRIES.length) * 100}%` }} transition={{ delay: 0.5 + i * 0.1, duration: 0.9, ease: EASE }} />
@@ -269,9 +264,9 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
             {counts.map(({ t, n }) => (
               <div key={t.id} className="fp-tier" data-tier={t.id}>
                 <span className="fp-badge" data-tier={t.id}>{t.label}</span>
-                <b>{t.id === "review" ? "Case by case" : DISCOUNTS_APPROVED ? (t.discount === 0 ? "List price" : `${t.discount}% off`) : t.discount === 0 ? "List price" : "Rate TBC"}</b>
+                <b>{t.id === "review" ? "Case by case" : DISCOUNTS_APPROVED ? (t.discount === 0 ? "List price" : `${t.discount}% off`) : t.discount === 0 ? "List price" : "Rate To Be Confirmed"}</b>
                 <small>
-                  {t.minGdp == null ? "No current GDP data" : t.maxGdp == null ? `GDP ≥ ${usd.format(t.minGdp)}` : `${usd.format(t.minGdp)} – ${usd.format(t.maxGdp)}`}
+                  {t.minGdp == null ? "No current Gross Domestic Product (GDP) data" : t.maxGdp == null ? `GDP per capita ≥ ${usd.format(t.minGdp)}` : `${usd.format(t.minGdp)} – ${usd.format(t.maxGdp)}`}
                 </small>
                 <small>{n} countries</small>
               </div>
