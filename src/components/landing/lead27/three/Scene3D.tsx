@@ -19,6 +19,7 @@ export type SceneProps = {
   labels?: RefObject<(HTMLElement | null)[]>;
   shiftX?: number;
   speed?: number;
+  distance?: number;
 };
 
 /* Soft round sprite for every point cloud (default GL points render as squares). Module is client-only (dynamic, ssr:false). */
@@ -63,7 +64,7 @@ const CITIES: [number, number][] = [
   [28.61, 77.2], [12.97, 77.59], [25.2, 55.3], [51.5, -0.12], [40.7, -74], [1.35, 103.8], [-33.9, 151.2], [52.5, 13.4], [35.7, 139.7], [-23.5, -46.6], [37.77, -122.4], [30.04, 31.2],
 ];
 
-function Globe({ focus, discover, still, mobile, shiftX = 0, speed = 0.07 }: SceneProps) {
+function Globe({ focus, discover, still, mobile, shiftX = 0, speed = 0.07, distance = 3.5 }: SceneProps) {
   const group = useRef<THREE.Group>(null!);
   const pointer = useThree((s) => s.pointer);
   const fs = useRef(0);
@@ -176,7 +177,7 @@ function Globe({ focus, discover, still, mobile, shiftX = 0, speed = 0.07 }: Sce
     tmpQ.copy(idleQ).slerp(built.focusQ, f);
     group.current.quaternion.copy(tmpQ);
     group.current.position.x = shiftX * (1 - f);
-    state.camera.position.z = THREE.MathUtils.lerp(3.5, 1.85, f);
+    state.camera.position.z = THREE.MathUtils.lerp(distance, 1.85, f);
 
     const pos = built.pulseObj.geometry.getAttribute("position") as THREE.BufferAttribute;
     built.arcs.forEach((pts, i) => {
@@ -186,9 +187,10 @@ function Globe({ focus, discover, still, mobile, shiftX = 0, speed = 0.07 }: Sce
     });
     pos.needsUpdate = true;
     built.localObj.geometry.setDrawRange(0, Math.floor((discover?.current ?? 0) * built.L));
-    (built.localObj.material as THREE.PointsMaterial).size = 0.05 + Math.sin(t * 5) * 0.006;
+    (built.localObj.material as THREE.PointsMaterial).size = 0.034 + Math.sin(t * 5) * 0.004;
     (built.baseObj.material as THREE.PointsMaterial).size = (mobile ? 0.02 : 0.016) * (1 - 0.6 * f);
-    (built.hotObj.material as THREE.PointsMaterial).size = (mobile ? 0.06 : 0.05) * (1 - 0.55 * f);
+    (built.hotObj.material as THREE.PointsMaterial).size = (mobile ? 0.06 : 0.05) * (1 - 0.8 * f);
+    (built.pulseObj.material as THREE.PointsMaterial).size = 0.07 * (1 - 0.7 * f);
     (built.lineObj.material as THREE.LineBasicMaterial).opacity = 0.38 - f * 0.22;
     built.sat.position.set(Math.cos(t * 0.5) * 1.34, Math.sin(t * 0.5) * 1.34 * Math.sin(Math.PI / 2.3), Math.sin(t * 0.5) * 1.34 * Math.cos(Math.PI / 2.3) * -1);
   });

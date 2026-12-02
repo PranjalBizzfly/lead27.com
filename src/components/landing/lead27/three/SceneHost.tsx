@@ -18,6 +18,7 @@ type Props = {
   labels?: RefObject<(HTMLElement | null)[]>;
   shiftDesktop?: number;
   speed?: number;
+  distance?: number;
   children?: React.ReactNode;
 };
 

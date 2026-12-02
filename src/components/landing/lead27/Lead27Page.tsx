@@ -2,11 +2,13 @@
 
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from "motion/react";
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import type { SiteMenu } from "@/content/menu";
 import { Faq, LandingShell, MEDIA, Pricing, SIGNUP_URL, type Go } from "../Landing";
 import { PromoPopup } from "./PromoPopup";
 import { Lead27Footer } from "./Lead27Footer";
 import { Scene } from "./three/SceneHost";
+import { Dash } from "./Dashboards";
 
 /* /lead27: "The Lead Intelligence Universe". Every capability, source, plan and price comes from the existing
    site content (Landing.tsx PLANS / FAQS / FEATURES and the product pages). Nothing here is invented:
@@ -52,6 +54,40 @@ const Icon = ({ d, size = 20 }: { d: string; size?: number }) => (
 
 const scrollToId = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 
+/* Click (or Enter) opens the full-resolution screenshot so small dashboard text is always readable. Esc / click closes. */
+const kindOf = (src: string) => (src === MEDIA.discovery ? "search" : src === MEDIA.outreach ? "outreach" : "leads") as "search" | "leads" | "outreach";
+
+function Zoom({ alt, big, children }: { alt: string; big: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const k = (e: globalThis.KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", k);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", k);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+  return (
+    <>
+      <div role="button" tabIndex={0} className="l3-zoom" aria-label={`Enlarge: ${alt}`} onClick={() => setOpen(true)} onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), setOpen(true))}>
+        {children}
+        <span className="l3-zoom-hint" aria-hidden="true">Click to enlarge</span>
+      </div>
+      {open &&
+        createPortal(
+          <div className="l3-lightbox" role="dialog" aria-modal="true" aria-label={alt} onClick={() => setOpen(false)}>
+            <button type="button" className="l3-lightbox-x" aria-label="Close">×</button>
+            <div className="l3-lightbox-dash" onClick={(e) => e.stopPropagation()}>{big}</div>
+          </div>,
+          document.body,
+        )}
+    </>
+  );
+}
+
 type Api = { onEnter: Go; go: (url: string) => void; contact: () => void };
 
 function Btn({ children, onClick, kind = "primary", lg = false }: { children: ReactNode; onClick: () => void; kind?: "primary" | "ghost"; lg?: boolean }) {
@@ -74,10 +110,12 @@ function Words({ text, accent, delay = 0 }: { text: string; accent?: string; del
     <span ref={ref}>
       <span className="sr-only">{[text, accent].filter(Boolean).join(" ")}</span>
       {words.map((x, i) => (
-        <span key={i} aria-hidden="true" className="l3-w">
-          <motion.span className={x.a ? "l3-accent" : undefined} style={{ display: "inline-block" }} initial={false} animate={shown || reduced ? { y: 0, opacity: 1 } : { y: "115%", opacity: 0 }} transition={{ duration: reduced ? 0.01 : 0.75, delay: reduced ? 0 : delay + i * 0.07, ease: EASE }}>
-            {x.w}
-          </motion.span>{" "}
+        <span key={i} aria-hidden="true">
+          <span className="l3-w">
+            <motion.span className={x.a ? "l3-accent" : undefined} style={{ display: "inline-block" }} initial={false} animate={shown || reduced ? { y: 0, opacity: 1 } : { y: "115%", opacity: 0 }} transition={{ duration: reduced ? 0.01 : 0.75, delay: reduced ? 0 : delay + i * 0.07, ease: EASE }}>
+              {x.w}
+            </motion.span>
+          </span>{" "}
         </span>
       ))}
     </span>
@@ -106,7 +144,7 @@ function Hero({ api }: { api: Api }) {
   };
   return (
     <section className="l3-hero" data-section="home" id="top" ref={ref} onPointerMove={onMove}>
-      <Scene kind="globe" className="l3-hero-scene" shiftDesktop={0.95} />
+      <Scene kind="globe" className="l3-hero-scene" shiftDesktop={0.95} distance={4.5} />
       <div className="l3-hero-shade" aria-hidden="true" />
       <div className="lpx-container l3-hero-in">
         <div className="l3-hero-copy">
@@ -305,8 +343,9 @@ function StageView({ v }: { v: (typeof STAGES)[number]["view"] }) {
     return (
       <div className="l3-frame">
         <div className="l7-chrome"><i /><i /><i /><span>Lead27</span></div>
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={v.shot} alt={v.alt} width={1400} height={875} loading="lazy" />
+        <Zoom alt={v.alt} big={<Dash kind={kindOf(v.shot)} />}>
+          <Dash kind={kindOf(v.shot)} />
+        </Zoom>
       </div>
     );
   if ("rows" in v)
@@ -397,8 +436,9 @@ function TabView({ t }: { t: (typeof TABS)[number] }) {
     <div className="l3-frame l3-frame-lg">
       <div className="l7-chrome"><i /><i /><i /><span>Lead27 · {t.label}</span></div>
       {"shot" in v ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={v.shot} alt={`Lead27 ${t.label} screen`} width={1400} height={875} loading="lazy" />
+        <Zoom alt={`Lead27 ${t.label} screen`} big={<Dash kind={kindOf(v.shot)} />}>
+          <Dash kind={kindOf(v.shot)} />
+        </Zoom>
       ) : (
         <div className="l3-ill">
           <div className="l3-ill-head"><span className="l3-card-ico"><Icon d={t.icon} /></span><b>{t.title}</b></div>
@@ -578,8 +618,9 @@ function HowItWorks({ api }: { api: Api }) {
               <div className="l7-chrome"><i /><i /><i /><span>Lead27 · {f.n}</span></div>
               <AnimatePresence mode="wait">
                 <motion.div key={f.shot + s} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={f.shot} alt={`Lead27 ${f.n} stage`} width={1400} height={875} loading="lazy" />
+                  <Zoom alt={`Lead27 ${f.n} stage`} big={<Dash kind={kindOf(f.shot)} />}>
+                    <Dash kind={kindOf(f.shot)} />
+                  </Zoom>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -718,7 +759,7 @@ const FAQ_ITEMS = [
 function FinalCta({ api }: { api: Api }) {
   return (
     <section className="l3-final" data-section="final" id="get-started">
-      <Scene kind="globe" speed={0.035} className="l3-final-scene" />
+      <Scene kind="globe" speed={0.035} distance={4.6} className="l3-final-scene" />
       <div className="l3-final-shade" aria-hidden="true" />
       <div className="l3-chip-float l3-cf-a" aria-hidden="true"><Icon d={P.pin} size={14} /> Lead found</div>
       <div className="l3-chip-float l3-cf-b" aria-hidden="true"><Icon d={P.spark} size={14} /> AI scored</div>
