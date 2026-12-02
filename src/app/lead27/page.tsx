@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "../landing.css";
 import "../landing-header.css";
 import "./lead27.css";
+import "./lead27-3d.css";
 import { buildSiteMenu } from "@/content/menu";
 import { Lead27Page } from "@/components/landing/lead27/Lead27Page";
 

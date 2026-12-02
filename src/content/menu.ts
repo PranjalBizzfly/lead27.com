@@ -128,7 +128,7 @@ function buildDirectory(groups: MenuGroup[], sections: MenuGroup[]): DirSection[
   const companyList = buckets.get("Company");
   if (companyList) for (const l of STANDALONE_LINKS) if (!companyList.some((x) => x.href === l.href)) companyList.push({ label: l.label, href: l.href });
   return [
-    { label: "Product", href: "/product/features", pages: [{ label: "Home", href: "/" }, ...PRODUCT_LINKS] },
+    { label: "Lead27", href: "/product/features", pages: [{ label: "Home", href: "/" }, ...PRODUCT_LINKS] },
     ...sections.map((s) => ({ label: s.label, href: s.href, pages: buckets.get(s.label)! })),
   ];
 }
@@ -137,7 +137,7 @@ function buildDirectory(groups: MenuGroup[], sections: MenuGroup[]): DirSection[
 function buildCategoryDirectory(): DirSection[] {
   const out: DirSection[] = [
     {
-      label: "Product",
+      label: "Lead27",
       pages: [
         { label: "Lead27 Home", href: "/" },
         { label: "Explore Lead27", href: "/lead27" },
