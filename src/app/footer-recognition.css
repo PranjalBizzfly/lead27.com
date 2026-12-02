@@ -45,6 +45,7 @@
     linear-gradient(135deg, rgb(224 179 90 / .9), rgb(168 122 42 / .35) 45%, rgb(224 179 90 / .8)) border-box;
 }
 :root[data-theme="light"] .fx-recog-ico { box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgb(224 179 90 / .7), inset 0 -3px 6px rgb(120 80 20 / .35), inset 0 2px 3px rgb(255 255 255 / .7), 0 6px 14px -4px rgb(168 122 42 / .45); }
+:root[data-theme="light"] .fx-recog, :root[data-theme="light"] .fx-recog-txt b { color: #2b1d06; }
 :root[data-theme="light"] .fx-recog-txt small { background: linear-gradient(90deg, #b8862c, #8a5f17); -webkit-background-clip: text; background-clip: text; }
 
 @media (prefers-reduced-motion: reduce) { .fx-recog, .fx-recog::before { transition: none; } .fx-recog:hover { transform: none; } }
