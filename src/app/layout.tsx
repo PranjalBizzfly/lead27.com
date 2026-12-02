@@ -11,6 +11,7 @@ import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/content/site";
 import { ScrollToTop } from "@/components/ScrollToTop";
 import { ScrollToggle } from "@/components/ScrollToggle";
+import { TRACKING_SCRIPT } from "@/lib/salesforge/tracking-script";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -41,6 +42,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             __html: `(function(){var t="dark";try{var s=localStorage.getItem("leadgen-theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`,
           }}
         />
+        {/* Salesforge: remembers the first landing page's utm_* and exposes window.salesforgeTracking(). */}
+        <script dangerouslySetInnerHTML={{ __html: TRACKING_SCRIPT }} />
         {/* Pre-paint brand-intro flag: homepage only, first visit per session, never with reduced motion.
             Safety net clears it if the client intro never takes over. */}
         <script

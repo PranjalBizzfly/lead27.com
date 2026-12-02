@@ -5,6 +5,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { FieldError, PhoneField, useValidatedForm } from "@/components/FormFields";
+import { salesforgeTracking } from "@/lib/salesforge/client";
 import { DEFAULT_COUNTRY, findCountry } from "@/lib/countries";
 import { clean } from "@/lib/validation";
 import {
@@ -967,6 +968,8 @@ function ContactForm() {
     };
     setStatus("sending");
     setErr("");
+    // Copy to Salesforge via our own server; independent of the product backend call below.
+    fetch("/api/access-request", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...v, website: body.website, tracking: salesforgeTracking() }), keepalive: true }).catch(() => {});
     const ctrl = new AbortController();
     const t = setTimeout(() => ctrl.abort(), 15000);
     try {

@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { FieldError, PhoneField, useValidatedForm } from "@/components/FormFields";
 import { DEFAULT_COUNTRY } from "@/lib/countries";
 import { TOPICS } from "@/lib/validation";
+import { salesforgeTracking } from "@/lib/salesforge/client";
 
 type State = { kind: "idle" | "sending" | "ok" | "error"; message?: string; errors?: Record<string, string> };
 
@@ -63,7 +64,7 @@ export function ContactForm() {
     }
     setState({ kind: "sending" });
     const hp = (e.currentTarget.elements.namedItem("company_website") as HTMLInputElement | null)?.value ?? "";
-    const r = await submit("/api/contact", { ...form.values, company_website: hp });
+    const r = await submit("/api/contact", { ...form.values, company_website: hp, tracking: salesforgeTracking() });
     if (r.errors) form.setErrors(r.errors);
     setState(r);
     if (r.kind === "ok") form.reset();

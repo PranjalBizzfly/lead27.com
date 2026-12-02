@@ -1,4 +1,6 @@
+import { after } from "next/server";
 import { forward, str } from "@/lib/forward";
+import { sendLeadToSalesforge, type Context } from "@/lib/salesforge/sender";
 import { findCountry } from "@/lib/countries";
 import { clean, validateAll } from "@/lib/validation";
 
@@ -24,5 +26,8 @@ export async function POST(req: Request) {
     receivedAt: new Date().toISOString(),
   });
   if (!r.ok) return Response.json({ message: r.message }, { status: r.status });
+  // Respond first, then send to Salesforge in the background; a failure there never reaches the visitor.
+  const tracking = (body.tracking ?? {}) as Context;
+  after(() => sendLeadToSalesforge("contact", { ...v, phone: `${country.dial}${v.phone}` }, tracking));
   return Response.json({ message: "Thank you. Your message has been sent and the LEAD27 team will reply." });
 }
