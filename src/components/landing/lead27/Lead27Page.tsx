@@ -66,18 +66,21 @@ function Btn({ children, onClick, kind = "primary", lg = false }: { children: Re
 /* Word-by-word masked headline reveal (plays once when scrolled into view). Screen readers get the plain sentence. */
 function Words({ text, accent, delay = 0 }: { text: string; accent?: string; delay?: number }) {
   const reduced = useReducedMotion();
+  // Observe the whole heading, not the words: the words sit inside an overflow:hidden mask and would never intersect while hidden.
+  const ref = useRef<HTMLSpanElement>(null);
+  const shown = useInView(ref, { once: true, amount: 0.2 });
   const words = [...text.split(" ").map((w) => ({ w, a: false })), ...(accent ? accent.split(" ").map((w) => ({ w, a: true })) : [])].filter((x) => x.w);
   return (
-    <>
+    <span ref={ref}>
       <span className="sr-only">{[text, accent].filter(Boolean).join(" ")}</span>
       {words.map((x, i) => (
         <span key={i} aria-hidden="true" className="l3-w">
-          <motion.span className={x.a ? "l3-accent" : undefined} style={{ display: "inline-block" }} initial={{ y: reduced ? 0 : "115%", opacity: reduced ? 1 : 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true, amount: 0.6 }} transition={{ duration: reduced ? 0.01 : 0.75, delay: reduced ? 0 : delay + i * 0.07, ease: EASE }}>
+          <motion.span className={x.a ? "l3-accent" : undefined} style={{ display: "inline-block" }} initial={false} animate={shown || reduced ? { y: 0, opacity: 1 } : { y: "115%", opacity: 0 }} transition={{ duration: reduced ? 0.01 : 0.75, delay: reduced ? 0 : delay + i * 0.07, ease: EASE }}>
             {x.w}
           </motion.span>{" "}
         </span>
       ))}
-    </>
+    </span>
   );
 }
 
