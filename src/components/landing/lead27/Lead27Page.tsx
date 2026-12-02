@@ -144,7 +144,7 @@ function Hero({ api }: { api: Api }) {
   };
   return (
     <section className="l3-hero" data-section="home" id="top" ref={ref} onPointerMove={onMove}>
-      <Scene kind="globe" className="l3-hero-scene" shiftDesktop={0.95} distance={4.5} />
+      <Scene kind="globe" className="l3-hero-scene" shiftDesktop={0.95} distance={6} />
       <div className="l3-hero-shade" aria-hidden="true" />
       <div className="lpx-container l3-hero-in">
         <div className="l3-hero-copy">
@@ -759,7 +759,7 @@ const FAQ_ITEMS = [
 function FinalCta({ api }: { api: Api }) {
   return (
     <section className="l3-final" data-section="final" id="get-started">
-      <Scene kind="globe" speed={0.035} distance={4.6} className="l3-final-scene" />
+      <Scene kind="globe" speed={0.035} distance={6.4}className="l3-final-scene" />
       <div className="l3-final-shade" aria-hidden="true" />
       <div className="l3-chip-float l3-cf-a" aria-hidden="true"><Icon d={P.pin} size={14} /> Lead found</div>
       <div className="l3-chip-float l3-cf-b" aria-hidden="true"><Icon d={P.spark} size={14} /> AI scored</div>

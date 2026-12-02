@@ -479,6 +479,11 @@
 }
 .l3-lightbox-dash{width:min(96vw,1280px);max-height:94vh;overflow:auto;border-radius:14px;box-shadow:0 40px 100px -20px #000;cursor:default}
 
+/* final CTA: a compact centred card instead of a full-screen band */
+.l3-final,:root[data-theme=light] .l3-final{min-height:clamp(440px,58svh,540px);padding:48px 0;width:min(100% - 48px,1240px);margin:24px auto 56px;border-radius:32px}
+.l3-final-h{font-size:clamp(32px,3.8vw,50px)}
+@media (max-width:639px){.l3-final,:root[data-theme=light] .l3-final{min-height:480px;width:calc(100% - 24px);margin:16px auto 40px;border-radius:24px}}
+
 /* breathing room between the 3D scene and the dashboards, and pills that never wrap */
 .l3-engine-grid{gap:clamp(56px,7vw,128px)}
 .l3-how-in{gap:clamp(40px,6vw,112px)}
