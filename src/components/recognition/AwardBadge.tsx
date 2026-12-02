@@ -68,13 +68,6 @@ export function AwardBadge({ item }: { item: Recognition }) {
       <h3 id={titleId} className="rc-title">{item.title}</h3>
       <p className="rc-cat">{item.category}{verified && item.year ? ` · ${item.year}` : ""}</p>
       <p className="rc-desc">{item.description}</p>
-      {item.verifyUrl && (
-        <a className="rc-link" href={item.verifyUrl} target="_blank" rel="noopener noreferrer">
-          {verified ? "Verify Award" : `Visit ${item.platform}`}
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
-      )}
       <span className="rc-shine" aria-hidden="true" />
     </article>
   );

@@ -239,15 +239,6 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
         </div>
       </section>
 
-      {!DISCOUNTS_APPROVED && (
-        <div className="lpx-container">
-          <div className="fp-notice" role="note">
-            <Icon d="M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z" />
-            <p><b>Discount rates are being finalised.</b> Country tiers are shown below, but the percentage for each tier is still to be confirmed by Lead27. Contact our team to check eligibility today.</p>
-          </div>
-        </div>
-      )}
-
       <section className="lpx-section">
         <div className="lpx-container">
           <Heading eyebrow="HOW IT WORKS" title="How Country-Based Pricing Works." lead="Discounts vary by country. Your tier is set by the economy your business operates in, and confirmed before it is applied." />

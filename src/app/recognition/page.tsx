@@ -50,7 +50,7 @@ export default function RecognitionPage() {
           <h1 id="rc-hero-h">Recognised For <em>Excellence</em></h1>
           <p className="rc-lede">
             Lead27 is building its track record. We never claim awards we have not earned: every verified award or rating
-            will be published on this page with a link to its public source.
+            will be published on this page.
           </p>
           <div className="rc-hero-actions">
             <a className="rc-btn rc-btn-primary" href="#featured">View Verified Awards</a>
@@ -59,7 +59,6 @@ export default function RecognitionPage() {
           <ul className="rc-principles" aria-label="Our recognition principles">
             <li>Verified Sources Only</li>
             <li>No Invented Ratings</li>
-            <li>Public Proof Links</li>
           </ul>
         </div>
       </section>
@@ -108,11 +107,6 @@ export default function RecognitionPage() {
               <span className="rc-mono" aria-hidden="true">{p.mark}</span>
               <span className="rc-platforms-txt"><b>{p.platform}</b><small>{p.category}</small></span>
               <span className="rc-rating" aria-label="No rating yet">No Rating Yet</span>
-              {p.verifyUrl && (
-                <a className="rc-plat-link" href={p.verifyUrl} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${p.platform} (opens in a new tab)`}>
-                  <Icon d="M7 17 17 7M8 7h9v9" size={16} />
-                </a>
-              )}
             </li>
           ))}
         </ul>
