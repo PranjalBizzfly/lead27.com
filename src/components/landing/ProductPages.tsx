@@ -3,6 +3,7 @@
 /* Standalone Product pages (/product/[slug]) built from the landing sections + page-specific content.
    Copy is limited to facts already stated on lead27.com (sources, checks, plans, workflow). */
 
+import { TypedText } from "@/components/TypedText";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
@@ -45,9 +46,9 @@ function PageHero({ slug, eyebrow, title, accent, lead, children, board }: { slu
           <span aria-current="page">{PRODUCT_PAGES[slug].title}</span>
         </nav>
         <motion.span className="lpx-eyebrow" {...reveal} transition={{ duration: 0.45, ease: EASE }}>{eyebrow}</motion.span>
-        <motion.h1 className="pp-title" {...reveal} transition={{ delay: 0.06, duration: 0.55, ease: EASE }}>
-          {title} {accent && <span className="lpx-grad-text">{accent}</span>}
-        </motion.h1>
+        <h1 className="pp-title">
+          <TypedText text={title} accent={accent} accentClass="lpx-grad-text" />
+        </h1>
         <motion.p className="pp-lead" {...reveal} transition={{ delay: 0.12, duration: 0.5, ease: EASE }}>{lead}</motion.p>
         {children && (
           <motion.div className="pp-hero-actions" {...reveal} transition={{ delay: 0.18, duration: 0.5, ease: EASE }}>

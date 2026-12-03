@@ -2,6 +2,7 @@
 
 /* Home page ported 1:1 from lead27.com (Landing chunk). Styles live in src/app/landing.css. */
 
+import { TypedText } from "@/components/TypedText";
 import Link from "next/link";
 import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { FieldError, PhoneField, useValidatedForm } from "@/components/FormFields";
@@ -108,22 +109,12 @@ export function SectionHeading({ kicker, title, description, gradient, align = "
         </motion.span>
       )}
       {title && (
-        <motion.h2
-          initial={{ opacity: 0, x }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={vp}
-          transition={{ delay: reduced ? 0 : 0.08, duration: reduced ? 0.01 : 0.6, ease: EASE_A }}
+        <h2
           className="font-bold leading-[1.15] tracking-[-0.03em]"
           style={{ fontSize: "clamp(28px, 3.4vw, 40px)", color: "var(--text)", marginTop: kicker ? 14 : 0, textWrap: "balance" }}
         >
-          {title}
-          {gradient && (
-            <>
-              {" "}
-              <span className="lpx-grad-text">{gradient}</span>
-            </>
-          )}
-        </motion.h2>
+          <TypedText text={title} accent={gradient} accentClass="lpx-grad-text" />
+        </h2>
       )}
       {description && (
         <motion.p

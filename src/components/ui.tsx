@@ -5,6 +5,7 @@ import { themes } from "@/content/site";
 import type { Faq } from "@/content/faq";
 import { FaqAccordion } from "@/components/FaqAccordion";
 import { toTitleCase } from "@/lib/text";
+import { TypedText } from "@/components/TypedText";
 import { FxLayer } from "@/components/fx/FxLayer";
 
 // Inner-page building blocks. All colours come from theme tokens (globals.css), so every block
@@ -105,7 +106,7 @@ export function Hero({ eyebrow, title, intro, status, trail, badges = [], primar
         <div className={mockup ? "grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16" : ""}>
           <div className="hero-copy fade-up min-w-0 max-w-3xl space-y-4 sm:space-y-6">
             <Eyebrow>{eyebrow}</Eyebrow>
-            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink text-balance sm:text-4xl md:text-5xl xl:text-[3.5rem]">{toTitleCase(title)}</h1>
+            <h1 className="font-display text-3xl font-extrabold leading-[1.08] tracking-tight text-ink text-balance sm:text-4xl md:text-5xl xl:text-[3.5rem]"><TypedText text={toTitleCase(title)} /></h1>
             <p className="max-w-2xl text-base leading-relaxed text-muted sm:text-lg md:text-xl">{intro}</p>
             {(status || badges.length > 0) && (
               <div className="flex flex-wrap gap-2.5 pt-1">

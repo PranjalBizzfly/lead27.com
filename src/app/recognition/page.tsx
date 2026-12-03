@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { TypedText } from "@/components/TypedText";
 import type { CSSProperties } from "react";
 import "./recognition.css";
 import { verifiedAwards, recognitionPlatforms, recognitionThemes } from "@/content/recognition";
@@ -9,7 +10,7 @@ import { RecognitionSection } from "@/components/recognition/RecognitionSection"
 export const metadata: Metadata = {
   title: "Recognition",
   description: "Awards and recognition for Lead27. Verified awards are published here once received, along with the review platforms where Lead27 may be reviewed.",
-  alternates: { canonical: "/recognition" },
+  alternates: { canonical: "/company/recognition" },
 };
 
 /** Line icons per theme (24px, stroke). */
@@ -47,7 +48,7 @@ export default function RecognitionPage() {
             <span className="rc-hero-plinth" aria-hidden="true" />
           </div>
           <p className="rc-eyebrow rc-eyebrow-center"><span aria-hidden="true" />Awards &amp; Recognition<span aria-hidden="true" /></p>
-          <h1 id="rc-hero-h">Recognised For <em>Excellence</em></h1>
+          <h1 id="rc-hero-h"><TypedText text="Recognised For" /> <em><TypedText text="Excellence" /></em></h1>
           <p className="rc-lede">
             Lead27 is building its track record. We never claim awards we have not earned: every verified award or rating
             will be published on this page.

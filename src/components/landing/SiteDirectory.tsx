@@ -1,5 +1,6 @@
 "use client";
 
+import { TypedText } from "@/components/TypedText";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { MotionConfig, motion } from "motion/react";
@@ -56,7 +57,7 @@ function Directory({ menu }: { menu: SiteMenu }) {
             <span aria-current="page">Explore All Pages</span>
           </nav>
           <span className="sd-badge"><i aria-hidden="true" />Directory</span>
-          <h1 className="sd-title">Every Page, In One Place</h1>
+          <h1 className="sd-title"><TypedText text="Every Page, In One Place" /></h1>
           <p className="sd-lead">
             {total} pages across {sections.length} sections. Filter by section, or type to find a page by name.
           </p>

@@ -261,7 +261,7 @@ export function LandingHeader({
     go(href);
   };
   // Every page belongs to exactly one directory section, which is also exactly one header group.
-  const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname))?.label : undefined;
+  const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname || `/${d.label.toLowerCase()}${p.href}` === pathname))?.label : undefined;
   const pricingActive = pathname ? pathname === PRICING_HREF || pathname.startsWith("/pricing/") : active === "pricing";
   const groupActive = (g: Group) => !pricingActive && (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
 

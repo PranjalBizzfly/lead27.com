@@ -84,14 +84,20 @@ function buildSections(groups: MenuGroup[]): MenuGroup[] {
   const rest = groups.filter((g) => !CORPORATE_GROUPS.includes(g.label));
   if (!corp.length) return rest;
   const inCorp = new Set(corp.flatMap((g) => g.children.map((c) => c.href)));
+  // Pages already inside a content dropdown (e.g. Conference → About) are not repeated under Company:
+  // each page has one place in the header, matching its address.
+  const owned = rest.flatMap((g) => g.children.map((c) => c.href));
+  const elsewhere = (href: string) => owned.some((h) => href === h || href.startsWith(h + "/"));
+  const columns = corp.flatMap((g) => {
+    const own = g.children.filter((c) => !elsewhere(c.href));
+    if (!own.length) return [];
+    // Group headings link to the hub of each corporate group (headings are exempt from title matching).
+    return [{ label: g.label, href: elsewhere(g.href) ? own[0].href : g.href, pages: own.slice(0, 7), count: own.length }];
+  });
   const company: MenuGroup = {
     label: "Company",
-    href: corp[0].href,
-    children: [
-      // Group headings link to the hub of each corporate group (headings are exempt from title matching).
-      ...corp.map((g) => ({ label: g.label, href: g.href, pages: g.children.slice(0, 7), count: g.children.length })),
-      ...legalLinks().filter((l) => !inCorp.has(l.href)),
-    ],
+    href: columns[0]?.href ?? corp[0].href,
+    children: [...columns, ...legalLinks().filter((l) => !inCorp.has(l.href) && !elsewhere(l.href))],
     featured: [],
     total: corp.reduce((s, g) => s + g.total, 0),
   };
@@ -109,7 +115,16 @@ function buildDirectory(groups: MenuGroup[], sections: MenuGroup[]): DirSection[
   for (const l of legalLinks()) if (!groupOfHref.has(l.href)) groupOfHref.set(l.href, "Company");
   const prefixes = [...groupOfHref.keys()].sort((a, b) => b.length - a.length);
 
+  // A page shown inside a content dropdown (e.g. Conference → About → Our Story) belongs to that
+  // section, even if the Company menu links it too.
+  const dropdown = groups
+    .filter((g) => !CORPORATE_GROUPS.includes(g.label))
+    .flatMap((g) => g.children.map((c) => ({ href: c.href, section: g.label })))
+    .sort((a, b) => b.href.length - a.href.length);
+  const inDropdown = (path: string) => dropdown.find((d) => path === d.href || path.startsWith(d.href + "/"))?.section;
+
   const assign = (path: string, category: CategoryKey) =>
+    inDropdown(path) ??
     groupOfHref.get(path) ??
     groupOfHref.get(prefixes.find((h) => h !== "/" && path.startsWith(h + "/")) ?? "") ??
     groupOfHref.get(categories[category].hub) ??

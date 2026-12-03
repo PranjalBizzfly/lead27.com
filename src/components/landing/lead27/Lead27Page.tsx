@@ -9,6 +9,7 @@ import { PromoPopup } from "./PromoPopup";
 import { Lead27Footer } from "./Lead27Footer";
 import { Scene } from "./three/SceneHost";
 import { Dash } from "./Dashboards";
+import { TypedText } from "@/components/TypedText";
 
 /* /lead27: "The Lead Intelligence Universe". Every capability, source, plan and price comes from the existing
    site content (Landing.tsx PLANS / FAQS / FEATURES and the product pages). Nothing here is invented:
@@ -99,28 +100,7 @@ function Btn({ children, onClick, kind = "primary", lg = false }: { children: Re
   );
 }
 
-/* Word-by-word masked headline reveal (plays once when scrolled into view). Screen readers get the plain sentence. */
-function Words({ text, accent, delay = 0 }: { text: string; accent?: string; delay?: number }) {
-  const reduced = useReducedMotion();
-  // Observe the whole heading, not the words: the words sit inside an overflow:hidden mask and would never intersect while hidden.
-  const ref = useRef<HTMLSpanElement>(null);
-  const shown = useInView(ref, { once: true, amount: 0.2 });
-  const words = [...text.split(" ").map((w) => ({ w, a: false })), ...(accent ? accent.split(" ").map((w) => ({ w, a: true })) : [])].filter((x) => x.w);
-  return (
-    <span ref={ref}>
-      <span className="sr-only">{[text, accent].filter(Boolean).join(" ")}</span>
-      {words.map((x, i) => (
-        <span key={i} aria-hidden="true">
-          <span className="l3-w">
-            <motion.span className={x.a ? "l3-accent" : undefined} style={{ display: "inline-block" }} initial={false} animate={shown || reduced ? { y: 0, opacity: 1 } : { y: "115%", opacity: 0 }} transition={{ duration: reduced ? 0.01 : 0.75, delay: reduced ? 0 : delay + i * 0.07, ease: EASE }}>
-              {x.w}
-            </motion.span>
-          </span>{" "}
-        </span>
-      ))}
-    </span>
-  );
-}
+const Words = ({ text, accent }: { text: string; accent?: string }) => <TypedText text={text} accent={accent} accentClass="l3-accent" />;
 
 function Head({ kicker, title, accent, lead, center = false }: { kicker: string; title: string; accent?: string; lead?: string; center?: boolean }) {
   return (
@@ -149,9 +129,7 @@ function Hero({ api }: { api: Api }) {
       <div className="lpx-container l3-hero-in">
         <div className="l3-hero-copy">
           <Reveal><span className="l3-badge"><span className="l7-dot" /> LEAD27 · The Lead Intelligence Universe</span></Reveal>
-          <Reveal delay={0.06}>
-            <h1 className="l3-h1"><Words text="Turn Every Market Into Your" accent="Next Opportunity." delay={0.2} /></h1>
-          </Reveal>
+          <h1 className="l3-h1"><Words text="Turn Every Market Into Your" accent="Next Opportunity." /></h1>
           <Reveal delay={0.12}>
             <p className="l3-hero-lead">
               Lead27 is a lead generation and prospect intelligence platform. It discovers businesses from Google Maps, LinkedIn and IndiaMART, enriches

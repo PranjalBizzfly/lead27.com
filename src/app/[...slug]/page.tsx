@@ -4,6 +4,7 @@ import { HeroMockup } from "@/components/HeroMockup";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { pages, pageByPath, pagesInCategory, categories, boardArticlePaths, hallOfFameArticlePaths } from "@/content/pages";
+import { publicPath } from "@/content/urls";
 import { verified } from "@/content/verified";
 import { faqs } from "@/content/faq";
 import { site } from "@/content/site";
@@ -34,9 +35,9 @@ export async function generateMetadata({ params }: PageProps<"/[...slug]">): Pro
   return {
     title,
     description,
-    alternates: { canonical: p.path },
+    alternates: { canonical: publicPath(p.path) },
     robots: indexable ? undefined : { index: false, follow: true },
-    openGraph: { title, description, url: p.path, type: p.kind === "article" ? "article" : "website" },
+    openGraph: { title, description, url: publicPath(p.path), type: p.kind === "article" ? "article" : "website" },
   };
 }
 
@@ -183,9 +184,9 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: site.url + c.href })),
+      itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.label, item: site.url + publicPath(c.href) })),
     },
-    p.kind === "article" ? { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, publisher: { "@type": "Organization", name: "LEAD27" }, mainEntityOfPage: site.url + p.path } : null,
+    p.kind === "article" ? { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, publisher: { "@type": "Organization", name: "LEAD27" }, mainEntityOfPage: site.url + publicPath(p.path) } : null,
     p.path === "/frequently-asked-questions" ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) } : null,
   ].filter(Boolean);
 

@@ -3,6 +3,7 @@
 /* Fair Price Guarantee (/pricing/fair-price-guarantee): country-based pricing policy and the
    searchable discount-per-country table. All rates come from src/content/fair-price.ts. */
 
+import { TypedText } from "@/components/TypedText";
 import { useDeferredValue, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
@@ -197,9 +198,9 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
             <span aria-current="page">Fair Price Guarantee</span>
           </nav>
           <motion.span className="lpx-eyebrow" {...reveal} transition={{ duration: 0.45, ease: EASE }}>Pricing Policy</motion.span>
-          <motion.h1 className="pp-title" {...reveal} transition={{ delay: 0.06, duration: 0.55, ease: EASE }}>
-            Fair Price <span className="lpx-grad-text">Guarantee.</span>
-          </motion.h1>
+          <h1 className="pp-title">
+            <TypedText text="Fair Price" accent="Guarantee." accentClass="lpx-grad-text" />
+          </h1>
           <motion.p className="pp-lead" {...reveal} transition={{ delay: 0.12, duration: 0.5, ease: EASE }}>
             Great lead generation should not depend on where your business is based. Lead27 adjusts paid plan pricing by country, using GDP per capita, so teams in every economy pay a price that is fair for them.
           </motion.p>
