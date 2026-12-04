@@ -41,7 +41,7 @@ const EXTRA: Record<string, MenuLink[]> = {
 };
 
 /** Standalone app routes outside the pages registry (own app/ folder), listed in the Company group. Labels equal page titles. */
-export const STANDALONE_LINKS: MenuLink[] = [{ label: "Recognition", href: "/recognition" }];
+export const STANDALONE_LINKS: MenuLink[] = [{ label: "Recognition", href: "/recognition" }, { label: "Our Other Products", href: "/our-other-products" }];
 const standalone = new Map(STANDALONE_LINKS.map((l) => [l.href, l.label]));
 
 const byPath = new Map(pages.map((p) => [p.path, p]));
@@ -97,7 +97,8 @@ function buildSections(groups: MenuGroup[]): MenuGroup[] {
   const company: MenuGroup = {
     label: "Company",
     href: columns[0]?.href ?? corp[0].href,
-    children: [...columns, ...legalLinks().filter((l) => !inCorp.has(l.href) && !elsewhere(l.href))],
+    // "Our Other Products" (Master Dashboard products page) is a direct link in the Company menu.
+    children: [...columns, ...legalLinks().filter((l) => !inCorp.has(l.href) && !elsewhere(l.href)), { label: "Our Other Products", href: "/our-other-products" }],
     featured: [],
     total: corp.reduce((s, g) => s + g.total, 0),
   };

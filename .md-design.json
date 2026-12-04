@@ -1,0 +1,9 @@
+{
+  "font": "inherit",
+  "radius": 14,
+  "light": { "accent": "#2868f5", "accent_text": "#ffffff", "background": "#f5f7fa", "surface": "#ffffff",
+             "text": "#1d2638", "muted": "#5d6b84", "border": "#e0e5ee" },
+  "dark":  { "accent": "#80b1ff", "accent_text": "#06111f", "background": "#050708", "surface": "#0d1215",
+             "text": "#f1f5f9", "muted": "#a4afbc", "border": "#242e36" },
+  "fab":   { "position": "bottom-right", "label": "Help", "offset_y": 88 }
+}

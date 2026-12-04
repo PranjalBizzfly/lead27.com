@@ -20,6 +20,7 @@ import {
 } from "motion/react";
 import type { SiteMenu } from "@/content/menu";
 import { useRouter } from "next/navigation";
+import { useMdPages, useMdSocials, useSiteContent, withYear } from "@/lib/master-dashboard";
 import { LandingHeader } from "./LandingHeader";
 import { HomeHero } from "./home/HomeHero";
 import { EnrichmentDemo } from "./home/EnrichmentDemo";
@@ -436,15 +437,22 @@ const PAYMENTS: { name: string; node: ReactNode }[] = [
   { name: "UPI", node: <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: 14, color: "#5f259f" }}>UPI<span style={{ color: "#f37021" }}>›</span></span> },
 ];
 
-type FootSec = { label: string; href?: string; pages: { label: string; href: string }[] };
+type FootSec = { label: string; href?: string; pages: { label: string; href: string; newTab?: boolean }[] };
+
+/** A footer link: site paths go through the router, outside / mailto / tel links open normally, no href = "coming soon" (plain). */
+function FootLink({ label, href, newTab, go }: { label: string; href: string; newTab?: boolean; go: (u: string) => void }) {
+  if (!href) return <span>{label}</span>;
+  if (!href.startsWith("/")) return <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>;
+  return <a href={href} onClick={(e) => { e.preventDefault(); go(href); }}>{label}</a>;
+}
 
 function FootSection({ s, go, max = 8 }: { s: FootSec; go: (u: string) => void; max?: number }) {
   return (
     <div className="fx-sec">
       <h4 className="fx-head">{s.label}</h4>
       <ul className="fx-list">
-        {s.pages.slice(0, max).map((p) => (
-          <li key={p.href}><a href={p.href} onClick={(e) => { e.preventDefault(); go(p.href); }}>{p.label}</a></li>
+        {s.pages.slice(0, max).map((p, i) => (
+          <li key={p.href || `${p.label}-${i}`}><FootLink label={p.label} href={p.href} newTab={p.newTab} go={go} /></li>
         ))}
       </ul>
       {s.pages.length > max && (
@@ -458,37 +466,83 @@ const Ico = ({ d, size = 16 }: { d: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
 
+// Built-in legal links (bottom bar), matched to Master Dashboard legal pages by slug.
+const LEGAL: { slug: string; label: string; href: string }[] = [
+  { slug: "privacy", label: "Privacy Policy", href: "/privacy-policy" },
+  { slug: "terms", label: "Terms Of Use", href: "/terms-of-use" },
+];
+
 function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void; menu: SiteMenu }) {
+  // Content from Master Dashboard (Surfaces → lead27.com → Site content), else the built-in values below. Layout unchanged.
+  const c = useSiteContent();
+  const mdSocials = useMdSocials();
+  const mdPages = useMdPages();
   const dir = menu.directory;
-  const mid = dir.slice(0, 8);
-  const leftExtra = dir[8];
-  const rest = dir.slice(9);
+  const mdGroups: FootSec[] | null = c.groups?.length ? c.groups.map((g) => ({ label: g.title, pages: g.links.map((l) => ({ label: l.label, href: l.url ?? "", newTab: l.new_tab })) })) : null;
+  const mid = mdGroups ?? dir.slice(0, 8);
+  const leftExtra = mdGroups ? undefined : dir[8];
+  const rest = mdGroups ? [] : dir.slice(9);
   const cols = [0, 1, 2, 3].map((i) => mid.filter((_, j) => j % 4 === i));
   const company = [...menu.legal, ...menu.more].filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i);
   const nav = (to: string) => (to === "apply" || to === "login" ? onEnter(to) : go(to));
+  // Socials merged network by network: Master Dashboard's link replaces the built-in one; built-ins it has no link for stay.
+  const mdByNet = new Map(mdSocials.map((s) => [s.network, s]));
+  const builtIn = SOCIALS.map((s) => {
+    const m = mdByNet.get(s.label.toLowerCase());
+    return { key: s.label, label: s.label, href: m?.url ?? s.href, color: s.color, d: s.d };
+  });
+  const extra = mdSocials.filter((s) => !SOCIALS.some((b) => b.label.toLowerCase() === s.network)).map((s) => ({ key: s.network, label: s.label, href: s.url ?? "", color: "currentColor", d: s.icon }));
+  const order = mdSocials.map((s) => s.network);
+  const socials = [...builtIn, ...extra].sort((a, b) => {
+    const ia = order.indexOf(a.key.toLowerCase()), ib = order.indexOf(b.key.toLowerCase());
+    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+  });
+  const cards = c.cards?.length
+    ? c.cards.map((x) => ({ title: x.title, sub: x.subtitle ?? x.eyebrow ?? "", tag: x.badge ?? "", to: x.url ?? "", d: FEATURE_CARDS[0].d }))
+    : FEATURE_CARDS.map((x) => ({ ...x }));
+  const why = c.badges?.length ? c.badges : WHY;
+  const ctaLabel = c.cta?.button?.label ?? "Start For Free";
+  const ctaUrl = c.cta?.button?.url;
+  const payments = c.payment_groups?.[0]?.items.length
+    ? c.payment_groups[0].items.map((i) => ({
+        name: i.label,
+        // eslint-disable-next-line @next/next/no-img-element
+        node: PAYMENTS.find((p) => p.name.toLowerCase() === i.label.toLowerCase())?.node ?? (i.image ? <img src={i.image} alt="" height={20} /> : <span>{i.label}</span>),
+      }))
+    : PAYMENTS;
+  const pageBySlug = new Map(mdPages.map((p) => [p.slug, p]));
+  const legal = [
+    ...LEGAL.map((l) => ({ ...l, label: pageBySlug.get(l.slug)?.title ?? l.label })),
+    ...mdPages.filter((p) => !LEGAL.some((l) => l.slug === p.slug)).map((p) => ({ slug: p.slug, label: p.title, href: `/legal?page=${encodeURIComponent(p.slug)}` })),
+  ];
+  const openExternal = (u: string) => (u.startsWith("/") ? go(u) : window.open(u, "_blank", "noopener,noreferrer"));
   return (
     <footer className="fx">
       <Particles />
-      <div className="fx-banner"><span>Find Better Leads In One Place</span></div>
+      <div className="fx-banner"><span>{c.brand?.banner ?? c.cta?.heading ?? "Find Better Leads In One Place"}</span></div>
       <div className="lpx-container fx-inner">
         <div className="fx-top">
           <div className="fx-brand">
             <div className="fx-logo">
               <span className="fx-logo-mark">L</span>
-              <span className="fx-logo-name">Lead27</span>
+              <span className="fx-logo-name">{c.brand?.name ?? "Lead27"}</span>
             </div>
-            <p className="fx-desc">AI-powered lead generation and prospect intelligence for modern sales teams.</p>
+            <p className="fx-desc">{c.brand?.description ?? "AI-powered lead generation and prospect intelligence for modern sales teams."}</p>
             <div className="fx-social">
-              {SOCIALS.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Lead27 on ${s.label}`} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></a>
-              ))}
+              {socials.map((s) =>
+                s.href ? (
+                  <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Lead27 on ${s.label}`} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></a>
+                ) : (
+                  <span key={s.key} role="img" aria-label={s.label} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></span>
+                ),
+              )}
             </div>
             <div className="fx-cards">
-              {FEATURE_CARDS.map((c) => (
-                <button key={c.title} type="button" className="fx-card" onClick={() => nav(c.to)}>
-                  <span className="fx-card-ico"><Ico d={c.d} size={18} /></span>
-                  <span className="fx-card-txt"><b>{c.title}</b><small>{c.sub}</small></span>
-                  <span className="fx-tag">{c.tag}</span>
+              {cards.map((x) => (
+                <button key={x.title} type="button" className="fx-card" onClick={() => x.to && (x.to === "apply" || x.to === "login" ? nav(x.to) : openExternal(x.to))}>
+                  <span className="fx-card-ico"><Ico d={x.d} size={18} /></span>
+                  <span className="fx-card-txt"><b>{x.title}</b><small>{x.sub}</small></span>
+                  {x.tag && <span className="fx-tag">{x.tag}</span>}
                 </button>
               ))}
             </div>
@@ -508,12 +562,12 @@ function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void;
           <div className="fx-side">
             <h4 className="fx-head">Why Lead27</h4>
             <div className="fx-why">
-              {WHY.map((w) => (
+              {why.map((w) => (
                 <div key={w} className="fx-why-card"><Ico d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3" /> {w}</div>
               ))}
             </div>
             <div className="fx-pill"><i aria-hidden="true" /> Free Plan Available</div>
-            <button type="button" className="fx-cta" onClick={() => onEnter("apply")}>Start For Free <Ico d="M7 17 17 7M8 7h9v9" size={15} /></button>
+            <button type="button" className="fx-cta" onClick={() => (ctaUrl ? openExternal(ctaUrl) : onEnter("apply"))}>{ctaLabel} <Ico d="M7 17 17 7M8 7h9v9" size={15} /></button>
             <div className="fx-sec">
               <h4 className="fx-head">Company</h4>
               <ul className="fx-list">
@@ -536,14 +590,14 @@ function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void;
       <div className="fx-bar">
         <div className="lpx-container fx-bar-in">
           <div className="fx-copy">
-            © <Year /> Lead27. All Rights Reserved.
+            {c.brand?.copyright ? withYear(c.brand.copyright) : <>© <Year /> Lead27. All Rights Reserved.</>}
             <span className="fx-made">Made With <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a></span>
           </div>
-          <div className="fx-pay" aria-label="Accepted payment methods">
-            {PAYMENTS.map((p) => <span key={p.name} className="fx-pay-card" title={p.name} role="img" aria-label={p.name}>{p.node}</span>)}
+          <div className="fx-pay" aria-label={c.payment_groups?.[0]?.title ?? "Accepted payment methods"}>
+            {payments.map((p) => <span key={p.name} className="fx-pay-card" title={p.name} role="img" aria-label={p.name}>{p.node}</span>)}
           </div>
           <nav className="fx-legal" aria-label="Legal">
-            {[["Privacy Policy", "/privacy-policy"], ["Terms Of Use", "/terms-of-use"], ["Explore All Pages", "/site-map"]].map(([l, h]) => (
+            {[...legal.map((l) => [l.label, l.href]), ["Explore All Pages", "/site-map"]].map(([l, h]) => (
               <a key={h} href={h} onClick={(e) => { e.preventDefault(); go(h); }}>{l}</a>
             ))}
             <a href={LOGIN_URL} onClick={(e) => { e.preventDefault(); onEnter("login"); }}>Sign In</a>

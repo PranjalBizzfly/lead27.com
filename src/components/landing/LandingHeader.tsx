@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import type { MenuGroup, SiteMenu } from "@/content/menu";
 import { MobileDrawer } from "@/components/MobileDrawer";
+import { useMdSocials, useSiteContent, type MdLink } from "@/lib/master-dashboard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -260,6 +261,19 @@ export function LandingHeader({
     setMenu(false);
     go(href);
   };
+  // Header content from Master Dashboard (Site content → Header), else the built-in header below.
+  const h = useSiteContent().header ?? {};
+  const mdSocials = useMdSocials();
+  const contact = useSiteContent().contact;
+  const openLink = (l: MdLink) => {
+    if (!l.url) return;
+    if (l.url.startsWith("/")) nav(l.url);
+    else if (l.new_tab) window.open(l.url, "_blank", "noopener,noreferrer");
+    else window.location.assign(l.url);
+  };
+  // A button with no url keeps the product's own action: the filled one signs up, the others sign in.
+  const runButton = (b: MdLink) => (b.url ? openLink(b) : b.primary ? onCta() : onLogin());
+  const mdNav = h.nav?.length ? h.nav : null;
   // Every page belongs to exactly one directory section, which is also exactly one header group.
   const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname || `/${d.label.toLowerCase()}${p.href}` === pathname))?.label : undefined;
   const pricingActive = pathname ? pathname === PRICING_HREF || pathname.startsWith("/pricing/") : active === "pricing";
@@ -268,6 +282,14 @@ export function LandingHeader({
   return (
     <header className="hx" data-scrolled={scrolled}>
       <motion.div className="hx-progress" style={{ scaleX: progress }} aria-hidden="true" />
+      {h.topbar?.text && (
+        <div className="hx-topbar" style={{ textAlign: "center", fontSize: 13, padding: "6px 16px", background: "var(--primary)", color: "var(--on-primary)" }}>
+          {h.topbar.text}
+          {h.topbar.link?.url && (
+            <button type="button" onClick={() => openLink(h.topbar!.link!)} style={{ marginLeft: 10, fontWeight: 700, textDecoration: "underline", background: "none", border: 0, color: "inherit", cursor: "pointer" }}>{h.topbar.link.label}</button>
+          )}
+        </div>
+      )}
       <div className="hx-inner">
         <button type="button" className="hx-brand" onClick={onHome} aria-label="Lead27 home">
           <span className="hx-logo">L</span>
@@ -275,6 +297,34 @@ export function LandingHeader({
         </button>
 
         <nav className="hx-menu" aria-label="Main">
+          {mdNav ? (
+            mdNav.map((item) => {
+              if (!item.children?.length)
+                return <button key={item.label} type="button" className="hx-link" data-active={!!item.url && pathname === item.url} onClick={() => openLink(item)}>{item.label}</button>;
+              const open = dropdown === item.label;
+              return (
+                <div key={item.label} className="hx-dd" data-single="true" onMouseEnter={() => openDd(item.label)} onMouseLeave={closeDd}>
+                  <button type="button" className="hx-link" aria-expanded={open} aria-haspopup="true" onClick={() => setDropdown(open ? null : item.label)}>
+                    {item.label}
+                    <Chevron open={open} />
+                  </button>
+                  <AnimatePresence>
+                    {open && (
+                      <div className="hx-mega-wrap">
+                        <motion.div className="hx-mega" style={{ "--cols": 1 } as React.CSSProperties} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.18, ease: EASE }}>
+                          <div className="hx-mega-col">
+                            <div className="hx-mega-links">
+                              {item.children.map((l) => <button key={l.label} type="button" onClick={() => openLink(l)}>{l.label}</button>)}
+                            </div>
+                          </div>
+                        </motion.div>
+                      </div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })
+          ) : (<>
           <button type="button" className="hx-link" data-active={!pathname && active === "home"} onClick={onHome}>
             Home
           </button>
@@ -316,17 +366,41 @@ export function LandingHeader({
           <button type="button" className="hx-link" data-active={pricingActive} aria-current={pricingActive ? "page" : undefined} onClick={() => nav(PRICING_HREF)}>
             Pricing
           </button>
+          </>)}
         </nav>
 
         <div className="hx-actions">
           <button type="button" className="hx-search" onClick={() => setSearch(true)} aria-label="Search pages (press /)">
             <SearchIcon />
-            <span className="hx-search-label">Search</span>
+            <span className="hx-search-label">{h.search_placeholder ?? "Search"}</span>
             <kbd>/</kbd>
           </button>
           <button type="button" className="hx-icon" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun /> : <Moon />}
           </button>
+          {h.show_socials && mdSocials.map((s) => (s.url ? (
+            <a key={s.network} className="hx-icon hx-hide-md" href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg></a>
+          ) : (
+            <span key={s.network} className="hx-icon hx-hide-md" role="img" aria-label={s.label}><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.icon} /></svg></span>
+          )))}
+          {h.show_contact && contact?.support_email && (
+            <a className="hx-plain hx-hide-md" href={`mailto:${contact.support_email}`}>{contact.support_email}</a>
+          )}
+          {h.show_contact && contact?.phone?.number && (
+            <a className="hx-plain hx-hide-md" href={`tel:${(contact.phone.code ?? "") + contact.phone.number.replace(/\s+/g, "")}`}>{[contact.phone.code, contact.phone.number].filter(Boolean).join(" ")}</a>
+          )}
+          {h.buttons ? (
+            h.buttons.map((b) =>
+              b.primary ? (
+                <button key={b.label} type="button" className="hx-cta" onClick={() => runButton(b)}>
+                  <span>{b.label}</span>
+                  <span className="hx-cta-arrow"><Arrow /></span>
+                </button>
+              ) : (
+                <button key={b.label} type="button" className={b.plain ? "hx-plain hx-hide-md" : "hx-outline hx-hide-sm"} onClick={() => runButton(b)}>{b.label}</button>
+              ),
+            )
+          ) : (<>
           <button type="button" className="hx-plain hx-hide-md" onClick={() => nav("/contact")}>
             Contact
           </button>
@@ -339,6 +413,7 @@ export function LandingHeader({
               <Arrow />
             </span>
           </button>
+          </>)}
           <button type="button" className="hx-icon hx-burger" onClick={() => setMenu((m) => !m)} aria-label={menu ? "Close Menu" : "Open Menu"} aria-expanded={menu} aria-controls="hx-mobile-menu">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               {menu ? (
@@ -359,6 +434,25 @@ export function LandingHeader({
               </button>
             </div>
             <div className="hx-mobile-inner">
+              {mdNav ? (
+                mdNav.map((item) =>
+                  item.children?.length ? (
+                    <div key={item.label} className="hx-acc">
+                      <button type="button" className="hx-acc-row" aria-expanded={accOpen === item.label} onClick={() => setAccOpen(accOpen === item.label ? null : item.label)}>
+                        {item.label}
+                        <Chevron open={accOpen === item.label} />
+                      </button>
+                      {accOpen === item.label && (
+                        <div className="hx-acc-panel">
+                          {item.children.map((l) => <button key={l.label} type="button" className="hx-mobile-link" onClick={() => openLink(l)}>{l.label}</button>)}
+                        </div>
+                      )}
+                    </div>
+                  ) : (
+                    <button key={item.label} type="button" className="hx-acc-row" onClick={() => openLink(item)}>{item.label}</button>
+                  ),
+                )
+              ) : (<>
               <button type="button" className="hx-acc-row" data-active={!pathname && active === "home"} onClick={() => { setMenu(false); onHome(); }}>
                 Home
               </button>
@@ -383,10 +477,17 @@ export function LandingHeader({
               <button type="button" className="hx-acc-row" data-active={pricingActive} onClick={() => nav(PRICING_HREF)}>
                 Pricing
               </button>
+              </>)}
             </div>
             <div className="hx-acc-foot">
+              {h.buttons ? (
+                h.buttons.map((b) => (
+                  <button key={b.label} type="button" className={b.primary ? "hx-acc-cta" : "hx-acc-signin"} onClick={() => { setMenu(false); runButton(b); }}>{b.label}</button>
+                ))
+              ) : (<>
               <button type="button" className="hx-acc-cta" onClick={() => { setMenu(false); onCta(); }}>Get Started</button>
               <button type="button" className="hx-acc-signin" onClick={() => { setMenu(false); onLogin(); }}>Sign In</button>
+              </>)}
             </div>
       </MobileDrawer>
 

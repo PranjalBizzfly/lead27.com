@@ -5,7 +5,7 @@ import { internalPath, publicPath } from "@/content/urls";
 
 // Only the 300 approved routes exist. Unknown paths get a real HTTP 404 (Cache Components
 // streams the page shell, so calling notFound() inside the page alone would answer 200).
-const valid = new Set(["/lead27", "/recognition", "/pricing/fair-price-guarantee", ...pages.map((p) => p.path), ...Object.keys(PRODUCT_PAGES).map((s) => `/product/${s}`)]);
+const valid = new Set(["/lead27", "/recognition", "/our-other-products", "/legal", "/pricing/fair-price-guarantee", ...pages.map((p) => p.path), ...Object.keys(PRODUCT_PAGES).map((s) => `/product/${s}`)]);
 
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/+$/, "") || "/";

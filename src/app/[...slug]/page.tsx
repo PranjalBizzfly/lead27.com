@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LEGAL_SLUGS, MdLegal } from "@/components/md/MdLegal";
 import { HeroMockup } from "@/components/HeroMockup";
 import Image from "next/image";
 import { notFound } from "next/navigation";
@@ -215,7 +216,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
             </div>
           )}
           {p.path === "/site-map" && <SiteMapListing />}
-          {p.sections.length > 0 && <Body p={p} />}
+          {p.sections.length > 0 && (LEGAL_SLUGS[p.path] ? <MdLegal slug={LEGAL_SLUGS[p.path]}><Body p={p} /></MdLegal> : <Body p={p} />)}
           {(() => {
             const sec = p.path === "/site-map" ? undefined : sectionOf(p);
             return sec ? (

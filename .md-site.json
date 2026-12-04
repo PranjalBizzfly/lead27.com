@@ -1,0 +1,1416 @@
+{
+  "content": {
+    "header": {
+      "nav": [
+        {
+          "label": "Home",
+          "url": "/"
+        },
+        {
+          "label": "Product",
+          "children": [
+            {
+              "label": "Features",
+              "url": "/product/features"
+            },
+            {
+              "label": "Workflow",
+              "url": "/product/workflow"
+            },
+            {
+              "label": "FAQ",
+              "url": "/product/faq"
+            },
+            {
+              "label": "Contact",
+              "url": "/product/contact"
+            }
+          ]
+        },
+        {
+          "label": "Conference",
+          "children": [
+            {
+              "label": "About",
+              "url": "/conference/about"
+            },
+            {
+              "label": "Navigate Through Tensions",
+              "url": "/conference/navigate-through-tensions"
+            },
+            {
+              "label": "Conference Format",
+              "url": "/conference/conference-format"
+            },
+            {
+              "label": "Venue",
+              "url": "/conference/venue"
+            },
+            {
+              "label": "Conference Editions",
+              "url": "/conference/conference-editions"
+            },
+            {
+              "label": "Registration",
+              "url": "/conference/registration"
+            },
+            {
+              "label": "The Conference",
+              "url": "/conference/the-conference"
+            },
+            {
+              "label": "Why Attend",
+              "url": "/conference/why-attend"
+            },
+            {
+              "label": "Who Should Attend",
+              "url": "/conference/who-should-attend"
+            },
+            {
+              "label": "Zurich",
+              "url": "/conference/zurich"
+            }
+          ]
+        },
+        {
+          "label": "Themes",
+          "children": [
+            {
+              "label": "Performance vs. Possibility",
+              "url": "/themes/performance-vs-possibility"
+            },
+            {
+              "label": "Transformation vs. Capacity",
+              "url": "/themes/transformation-vs-capacity"
+            },
+            {
+              "label": "Human vs. Machine",
+              "url": "/themes/human-vs-machine"
+            },
+            {
+              "label": "Conference Themes & Leadership Topics",
+              "url": "/themes/conference-themes-and-leadership-topics"
+            }
+          ]
+        },
+        {
+          "label": "Program",
+          "children": [
+            {
+              "label": "Speakers",
+              "url": "/program/speakers"
+            },
+            {
+              "label": "Sessions & Presentations",
+              "url": "/program/sessions-and-presentations"
+            },
+            {
+              "label": "Workshops & Program",
+              "url": "/program/workshops-and-program"
+            }
+          ]
+        },
+        {
+          "label": "Community",
+          "children": [
+            {
+              "label": "Networking & Community",
+              "url": "/community/networking-and-community"
+            },
+            {
+              "label": "Partners & Sponsors",
+              "url": "/community/partners-and-sponsors"
+            },
+            {
+              "label": "Board Members",
+              "url": "/community/board-members"
+            },
+            {
+              "label": "Hall Of Fame",
+              "url": "/community/hall-of-fame"
+            },
+            {
+              "label": "Gallery & Archives",
+              "url": "/community/gallery-and-archives"
+            }
+          ]
+        },
+        {
+          "label": "Insights",
+          "children": [
+            {
+              "label": "Blog & Leadership Insights",
+              "url": "/insights/blog-and-leadership-insights"
+            },
+            {
+              "label": "Perspectives",
+              "url": "/insights/perspectives"
+            },
+            {
+              "label": "Resources & Conference Guides",
+              "url": "/insights/resources-and-conference-guides"
+            },
+            {
+              "label": "Press & Media",
+              "url": "/insights/press-and-media"
+            },
+            {
+              "label": "Stay Informed",
+              "url": "/insights/stay-informed"
+            }
+          ]
+        },
+        {
+          "label": "Company",
+          "children": [
+            {
+              "label": "Company",
+              "url": "/company/recognition"
+            },
+            {
+              "label": "Solutions",
+              "url": "/company/solutions"
+            },
+            {
+              "label": "Business",
+              "url": "/company/vendors"
+            },
+            {
+              "label": "Support",
+              "url": "/company/support-and-contact"
+            },
+            {
+              "label": "Platform",
+              "url": "/company/platform-ecosystem"
+            },
+            {
+              "label": "Deals",
+              "url": "/company/live-deals"
+            },
+            {
+              "label": "Frequently Asked Questions",
+              "url": "/company/frequently-asked-questions"
+            },
+            {
+              "label": "Imprint",
+              "url": "/company/imprint"
+            },
+            {
+              "label": "Privacy Policy",
+              "url": "/company/privacy-policy"
+            },
+            {
+              "label": "Terms Of Use",
+              "url": "/company/terms-of-use"
+            },
+            {
+              "label": "Accessibility",
+              "url": "/company/accessibility"
+            },
+            {
+              "label": "Site Map",
+              "url": "/company/site-map"
+            },
+            {
+              "label": "Our Other Products",
+              "url": "/company/our-other-products"
+            }
+          ]
+        },
+        {
+          "label": "Pricing",
+          "url": "/product/pricing"
+        }
+      ],
+      "buttons": [
+        {
+          "label": "Contact",
+          "url": "/company/contact",
+          "plain": true
+        },
+        {
+          "label": "Sign In",
+          "url": "https://lead27.com/login"
+        },
+        {
+          "label": "Get Started",
+          "url": "https://lead27.com/signup",
+          "primary": true
+        }
+      ],
+      "search_placeholder": "Search",
+      "show_socials": false,
+      "show_contact": false
+    },
+    "brand": {
+      "name": "Lead27",
+      "description": "AI-powered lead generation and prospect intelligence for modern sales teams.",
+      "banner": "Find Better Leads In One Place",
+      "copyright": "© {year} Lead27. All Rights Reserved."
+    },
+    "socials": {
+      "facebook": "",
+      "instagram": "",
+      "linkedin": "",
+      "x": "",
+      "youtube": ""
+    },
+    "social_order": [
+      "facebook",
+      "instagram",
+      "linkedin",
+      "x",
+      "youtube"
+    ],
+    "social_placement": "brand",
+    "groups": [
+      {
+        "title": "Lead27",
+        "links": [
+          {
+            "label": "Lead27 Home",
+            "url": "/"
+          },
+          {
+            "label": "Explore Lead27",
+            "url": "/lead27"
+          },
+          {
+            "label": "Features",
+            "url": "/product/features"
+          },
+          {
+            "label": "Workflow",
+            "url": "/product/workflow"
+          },
+          {
+            "label": "Pricing",
+            "url": "/product/pricing"
+          },
+          {
+            "label": "Fair Price Guarantee",
+            "url": "/pricing/fair-price-guarantee"
+          },
+          {
+            "label": "FAQs",
+            "url": "/product/faq"
+          },
+          {
+            "label": "Contact",
+            "url": "/product/contact"
+          }
+        ]
+      },
+      {
+        "title": "Conference",
+        "links": [
+          {
+            "label": "About",
+            "url": "/conference/about"
+          },
+          {
+            "label": "The Conference",
+            "url": "/conference/the-conference"
+          },
+          {
+            "label": "Navigate Through Tensions",
+            "url": "/conference/navigate-through-tensions"
+          },
+          {
+            "label": "Venue",
+            "url": "/conference/venue"
+          },
+          {
+            "label": "Registration",
+            "url": "/conference/registration"
+          },
+          {
+            "label": "Zurich",
+            "url": "/conference/zurich"
+          },
+          {
+            "label": "Why Attend",
+            "url": "/conference/why-attend"
+          },
+          {
+            "label": "Who Should Attend",
+            "url": "/conference/who-should-attend"
+          }
+        ]
+      },
+      {
+        "title": "Conference Themes & Leadership Topics",
+        "links": [
+          {
+            "label": "Conference Themes & Leadership Topics",
+            "url": "/themes/conference-themes-and-leadership-topics"
+          },
+          {
+            "label": "Leading Through Ambiguity",
+            "url": "/themes/conference-themes-and-leadership-topics/leading-through-ambiguity"
+          },
+          {
+            "label": "Holding Two Truths At Once",
+            "url": "/themes/conference-themes-and-leadership-topics/holding-two-truths-at-once"
+          },
+          {
+            "label": "Strategic Patience",
+            "url": "/themes/conference-themes-and-leadership-topics/strategic-patience"
+          },
+          {
+            "label": "Decision Rights In Complex Organisations",
+            "url": "/themes/conference-themes-and-leadership-topics/decision-rights-in-complex-organisations"
+          },
+          {
+            "label": "The Courage To Stop",
+            "url": "/themes/conference-themes-and-leadership-topics/the-courage-to-stop"
+          },
+          {
+            "label": "Trust As Infrastructure",
+            "url": "/themes/conference-themes-and-leadership-topics/trust-as-infrastructure"
+          },
+          {
+            "label": "Purpose Under Pressure",
+            "url": "/themes/conference-themes-and-leadership-topics/purpose-under-pressure"
+          }
+        ]
+      },
+      {
+        "title": "Performance vs. Possibility",
+        "links": [
+          {
+            "label": "Performance vs. Possibility",
+            "url": "/themes/performance-vs-possibility"
+          },
+          {
+            "label": "Redefining Performance",
+            "url": "/themes/performance-vs-possibility/redefining-performance"
+          },
+          {
+            "label": "Resilience As A Strategic Capability",
+            "url": "/themes/performance-vs-possibility/resilience-as-a-strategic-capability"
+          },
+          {
+            "label": "Short-Term Results, Long-Term Bets",
+            "url": "/themes/performance-vs-possibility/short-term-results-long-term-bets"
+          },
+          {
+            "label": "Strategic Decision-Making Under Pressure",
+            "url": "/themes/performance-vs-possibility/strategic-decision-making-under-pressure"
+          },
+          {
+            "label": "Optimisation Versus Exploration",
+            "url": "/themes/performance-vs-possibility/optimisation-versus-exploration"
+          },
+          {
+            "label": "Metrics That Shape Behaviour",
+            "url": "/themes/performance-vs-possibility/metrics-that-shape-behaviour"
+          },
+          {
+            "label": "High Performance Without Burnout",
+            "url": "/themes/performance-vs-possibility/high-performance-without-burnout"
+          }
+        ]
+      },
+      {
+        "title": "Transformation vs. Capacity",
+        "links": [
+          {
+            "label": "Transformation vs. Capacity",
+            "url": "/themes/transformation-vs-capacity"
+          },
+          {
+            "label": "Transformation Fatigue",
+            "url": "/themes/transformation-vs-capacity/transformation-fatigue"
+          },
+          {
+            "label": "Organisational Capacity For Change",
+            "url": "/themes/transformation-vs-capacity/organisational-capacity-for-change"
+          },
+          {
+            "label": "Culture As A Transformation Lever",
+            "url": "/themes/transformation-vs-capacity/culture-as-a-transformation-lever"
+          },
+          {
+            "label": "Adaptability As An Organisational Skill",
+            "url": "/themes/transformation-vs-capacity/adaptability-as-an-organisational-skill"
+          },
+          {
+            "label": "People At The Centre Of Change",
+            "url": "/themes/transformation-vs-capacity/people-at-the-centre-of-change"
+          },
+          {
+            "label": "Middle Management In Transformation",
+            "url": "/themes/transformation-vs-capacity/middle-management-in-transformation"
+          },
+          {
+            "label": "Restructuring With Integrity",
+            "url": "/themes/transformation-vs-capacity/restructuring-with-integrity"
+          }
+        ]
+      },
+      {
+        "title": "Human vs. Machine",
+        "links": [
+          {
+            "label": "Human vs. Machine",
+            "url": "/themes/human-vs-machine"
+          },
+          {
+            "label": "Human Accountability In The Age Of AI",
+            "url": "/themes/human-vs-machine/human-accountability-in-the-age-of-ai"
+          },
+          {
+            "label": "AI Governance For Boards",
+            "url": "/themes/human-vs-machine/ai-governance-for-boards"
+          },
+          {
+            "label": "Trust In Intelligent Systems",
+            "url": "/themes/human-vs-machine/trust-in-intelligent-systems"
+          },
+          {
+            "label": "AI Strategy Beyond Pilots",
+            "url": "/themes/human-vs-machine/ai-strategy-beyond-pilots"
+          },
+          {
+            "label": "The Future Of Knowledge Work",
+            "url": "/themes/human-vs-machine/the-future-of-knowledge-work"
+          },
+          {
+            "label": "Responsible AI Principles In Practice",
+            "url": "/themes/human-vs-machine/responsible-ai-principles-in-practice"
+          },
+          {
+            "label": "Data Ethics And Leadership",
+            "url": "/themes/human-vs-machine/data-ethics-and-leadership"
+          }
+        ]
+      },
+      {
+        "title": "Speakers",
+        "links": [
+          {
+            "label": "Speakers",
+            "url": "/program/speakers"
+          },
+          {
+            "label": "The CEO's View Of Performance vs. Possibility",
+            "url": "/program/speakers/the-ceos-view-of-performance-vs-possibility"
+          },
+          {
+            "label": "The CFO's View Of Long-Term Value",
+            "url": "/program/speakers/the-cfos-view-of-long-term-value"
+          },
+          {
+            "label": "The CHRO's View Of Transformation vs. Capacity",
+            "url": "/program/speakers/the-chros-view-of-transformation-vs-capacity"
+          },
+          {
+            "label": "The CTO's View Of Human vs. Machine",
+            "url": "/program/speakers/the-ctos-view-of-human-vs-machine"
+          },
+          {
+            "label": "The Board Chair's View Of Leadership Tensions",
+            "url": "/program/speakers/the-board-chairs-view-of-leadership-tensions"
+          },
+          {
+            "label": "The Founder's View Of Growth And Structure",
+            "url": "/program/speakers/the-founders-view-of-growth-and-structure"
+          },
+          {
+            "label": "The Transformation Officer's View Of Change Capacity",
+            "url": "/program/speakers/the-transformation-officers-view-of-change-capacity"
+          }
+        ]
+      },
+      {
+        "title": "Sessions & Presentations",
+        "links": [
+          {
+            "label": "Sessions & Presentations",
+            "url": "/program/sessions-and-presentations"
+          },
+          {
+            "label": "Discussion Guide: Performance Under Pressure",
+            "url": "/program/sessions-and-presentations/discussion-guide-performance-under-pressure"
+          },
+          {
+            "label": "Discussion Guide: Making Room For Possibility",
+            "url": "/program/sessions-and-presentations/discussion-guide-making-room-for-possibility"
+          },
+          {
+            "label": "Discussion Guide: Resilient Strategy",
+            "url": "/program/sessions-and-presentations/discussion-guide-resilient-strategy"
+          },
+          {
+            "label": "Discussion Guide: Long-Term Value",
+            "url": "/program/sessions-and-presentations/discussion-guide-long-term-value"
+          },
+          {
+            "label": "Discussion Guide: Change Without Exhaustion",
+            "url": "/program/sessions-and-presentations/discussion-guide-change-without-exhaustion"
+          },
+          {
+            "label": "Discussion Guide: Culture In Transformation",
+            "url": "/program/sessions-and-presentations/discussion-guide-culture-in-transformation"
+          },
+          {
+            "label": "Discussion Guide: Adaptability",
+            "url": "/program/sessions-and-presentations/discussion-guide-adaptability"
+          }
+        ]
+      },
+      {
+        "title": "Workshops & Program",
+        "links": [
+          {
+            "label": "Workshops & Program",
+            "url": "/program/workshops-and-program"
+          },
+          {
+            "label": "How To Get The Most From A Leadership Workshop",
+            "url": "/program/workshops-and-program/how-to-get-the-most-from-a-leadership-workshop"
+          },
+          {
+            "label": "Tension Mapping Method",
+            "url": "/program/workshops-and-program/tension-mapping-method"
+          },
+          {
+            "label": "Peer Coaching Circles",
+            "url": "/program/workshops-and-program/peer-coaching-circles"
+          },
+          {
+            "label": "Scenario Workshops",
+            "url": "/program/workshops-and-program/scenario-workshops"
+          },
+          {
+            "label": "Design Thinking For Leaders",
+            "url": "/program/workshops-and-program/design-thinking-for-leaders"
+          },
+          {
+            "label": "Facilitating Difficult Conversations",
+            "url": "/program/workshops-and-program/facilitating-difficult-conversations"
+          },
+          {
+            "label": "AI Literacy Lab Format",
+            "url": "/program/workshops-and-program/ai-literacy-lab-format"
+          }
+        ]
+      },
+      {
+        "title": "Networking & Community",
+        "links": [
+          {
+            "label": "Networking & Community",
+            "url": "/community/networking-and-community"
+          },
+          {
+            "label": "Why Executive Networking Matters",
+            "url": "/community/networking-and-community/why-executive-networking-matters"
+          },
+          {
+            "label": "Networking With Purpose",
+            "url": "/community/networking-and-community/networking-with-purpose"
+          },
+          {
+            "label": "Building Peer Learning Groups",
+            "url": "/community/networking-and-community/building-peer-learning-groups"
+          },
+          {
+            "label": "Cross-Industry Learning",
+            "url": "/community/networking-and-community/cross-industry-learning"
+          },
+          {
+            "label": "Mentoring Relationships",
+            "url": "/community/networking-and-community/mentoring-relationships"
+          },
+          {
+            "label": "The LEAD27 Community Idea",
+            "url": "/community/networking-and-community/the-lead27-community-idea"
+          },
+          {
+            "label": "Networking For Introverts",
+            "url": "/community/networking-and-community/networking-for-introverts"
+          }
+        ]
+      },
+      {
+        "title": "Partners & Sponsors",
+        "links": [
+          {
+            "label": "Partners & Sponsors",
+            "url": "/community/partners-and-sponsors"
+          },
+          {
+            "label": "Become A Partner",
+            "url": "/community/partners-and-sponsors/become-a-partner"
+          },
+          {
+            "label": "Why Organisations Partner With Leadership Conferences",
+            "url": "/community/partners-and-sponsors/why-organisations-partner-with-leadership-conferences"
+          },
+          {
+            "label": "Financial Services And Leadership Tensions",
+            "url": "/community/partners-and-sponsors/financial-services-and-leadership-tensions"
+          },
+          {
+            "label": "Technology Companies And Human vs. Machine",
+            "url": "/community/partners-and-sponsors/technology-companies-and-human-vs-machine"
+          },
+          {
+            "label": "Consulting And Transformation Capacity",
+            "url": "/community/partners-and-sponsors/consulting-and-transformation-capacity"
+          },
+          {
+            "label": "Healthcare And Life Sciences Leadership",
+            "url": "/community/partners-and-sponsors/healthcare-and-life-sciences-leadership"
+          },
+          {
+            "label": "Industry And Manufacturing Leadership",
+            "url": "/community/partners-and-sponsors/industry-and-manufacturing-leadership"
+          }
+        ]
+      },
+      {
+        "title": "Board & Hall Of Fame",
+        "links": [
+          {
+            "label": "Board Members",
+            "url": "/community/board-members"
+          },
+          {
+            "label": "Hall Of Fame",
+            "url": "/community/hall-of-fame"
+          },
+          {
+            "label": "The Role Of A Conference Board",
+            "url": "/community/board-and-hall-of-fame/the-role-of-a-conference-board"
+          },
+          {
+            "label": "Board Diversity And Perspective",
+            "url": "/community/board-and-hall-of-fame/board-diversity-and-perspective"
+          },
+          {
+            "label": "Board Oversight Of Strategy And Risk",
+            "url": "/community/board-and-hall-of-fame/board-oversight-of-strategy-and-risk"
+          },
+          {
+            "label": "Board Effectiveness Reviews",
+            "url": "/community/board-and-hall-of-fame/board-effectiveness-reviews"
+          },
+          {
+            "label": "What Makes Leadership Worth Recognising",
+            "url": "/community/board-and-hall-of-fame/what-makes-leadership-worth-recognising"
+          },
+          {
+            "label": "Recognising Leadership Under Tension",
+            "url": "/community/board-and-hall-of-fame/recognising-leadership-under-tension"
+          }
+        ]
+      },
+      {
+        "title": "Gallery & Archives",
+        "links": [
+          {
+            "label": "Gallery & Archives",
+            "url": "/community/gallery-and-archives"
+          },
+          {
+            "label": "About The LEAD27 Archive",
+            "url": "/community/gallery-and-archives/about-the-lead27-archive"
+          },
+          {
+            "label": "Edition 2026 Archive Overview",
+            "url": "/community/gallery-and-archives/edition-2026-archive-overview"
+          },
+          {
+            "label": "Photography And Image Rights",
+            "url": "/community/gallery-and-archives/photography-and-image-rights"
+          },
+          {
+            "label": "Requesting Removal Of An Image",
+            "url": "/community/gallery-and-archives/requesting-removal-of-an-image"
+          },
+          {
+            "label": "Using Conference Images In The Media",
+            "url": "/community/gallery-and-archives/using-conference-images-in-the-media"
+          },
+          {
+            "label": "Visual Storytelling Of Leadership Events",
+            "url": "/community/gallery-and-archives/visual-storytelling-of-leadership-events"
+          },
+          {
+            "label": "Presentation Archive Principles",
+            "url": "/community/gallery-and-archives/presentation-archive-principles"
+          }
+        ]
+      },
+      {
+        "title": "Blog & Leadership Insights",
+        "links": [
+          {
+            "label": "Blog & Leadership Insights",
+            "url": "/insights/blog-and-leadership-insights"
+          },
+          {
+            "label": "Why Tensions, Not Problems",
+            "url": "/insights/blog-and-leadership-insights/why-tensions-not-problems"
+          },
+          {
+            "label": "Three Tensions Every Leader Recognises",
+            "url": "/insights/blog-and-leadership-insights/three-tensions-every-leader-recognises"
+          },
+          {
+            "label": "The Myth Of The Balanced Leader",
+            "url": "/insights/blog-and-leadership-insights/the-myth-of-the-balanced-leader"
+          },
+          {
+            "label": "What Zurich Teaches About Leadership",
+            "url": "/insights/blog-and-leadership-insights/what-zurich-teaches-about-leadership"
+          },
+          {
+            "label": "Leadership Lessons From Complexity Science",
+            "url": "/insights/blog-and-leadership-insights/leadership-lessons-from-complexity-science"
+          },
+          {
+            "label": "The Quiet Revolution Of AI In Management",
+            "url": "/insights/blog-and-leadership-insights/the-quiet-revolution-of-ai-in-management"
+          },
+          {
+            "label": "Capacity Is The New Strategy",
+            "url": "/insights/blog-and-leadership-insights/capacity-is-the-new-strategy"
+          }
+        ]
+      },
+      {
+        "title": "Resources & Conference Guides",
+        "links": [
+          {
+            "label": "Resources & Conference Guides",
+            "url": "/insights/resources-and-conference-guides"
+          },
+          {
+            "label": "Conference Preparation Checklist",
+            "url": "/insights/resources-and-conference-guides/conference-preparation-checklist"
+          },
+          {
+            "label": "Visiting Zurich: Practical Orientation",
+            "url": "/insights/resources-and-conference-guides/visiting-zurich-practical-orientation"
+          },
+          {
+            "label": "Leadership Tension Self-Assessment",
+            "url": "/insights/resources-and-conference-guides/leadership-tension-self-assessment"
+          },
+          {
+            "label": "Team Debrief Guide",
+            "url": "/insights/resources-and-conference-guides/team-debrief-guide"
+          },
+          {
+            "label": "Reading List Approach",
+            "url": "/insights/resources-and-conference-guides/reading-list-approach"
+          },
+          {
+            "label": "Glossary Of Leadership Tensions",
+            "url": "/insights/resources-and-conference-guides/glossary-of-leadership-tensions"
+          },
+          {
+            "label": "Guide For First-Time Participants",
+            "url": "/insights/resources-and-conference-guides/guide-for-first-time-participants"
+          }
+        ]
+      },
+      {
+        "title": "Help & Legal",
+        "links": [
+          {
+            "label": "Frequently Asked Questions",
+            "url": "/company/frequently-asked-questions"
+          },
+          {
+            "label": "Contact",
+            "url": "/company/contact"
+          },
+          {
+            "label": "Imprint",
+            "url": "/company/imprint"
+          },
+          {
+            "label": "Privacy Policy",
+            "url": "/company/privacy-policy"
+          },
+          {
+            "label": "Terms Of Use",
+            "url": "/company/terms-of-use"
+          }
+        ]
+      },
+      {
+        "title": "Perspectives",
+        "links": [
+          {
+            "label": "Perspectives",
+            "url": "/insights/perspectives"
+          },
+          {
+            "label": "The Philosophy Of Navigating Tensions",
+            "url": "/insights/perspectives/the-philosophy-of-navigating-tensions"
+          },
+          {
+            "label": "Leadership Polarities Explained",
+            "url": "/insights/perspectives/leadership-polarities-explained"
+          },
+          {
+            "label": "The Tension Between Stability And Change",
+            "url": "/insights/perspectives/the-tension-between-stability-and-change"
+          },
+          {
+            "label": "Individual And Collective Leadership",
+            "url": "/insights/perspectives/individual-and-collective-leadership"
+          },
+          {
+            "label": "Global And Local Leadership",
+            "url": "/insights/perspectives/global-and-local-leadership"
+          },
+          {
+            "label": "Control And Empowerment",
+            "url": "/insights/perspectives/control-and-empowerment"
+          },
+          {
+            "label": "Speed And Quality",
+            "url": "/insights/perspectives/speed-and-quality"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "Our Story",
+            "url": "/conference/about/our-story"
+          },
+          {
+            "label": "Mission & Vision",
+            "url": "/conference/about/mission-and-vision"
+          },
+          {
+            "label": "Our Values",
+            "url": "/conference/about/our-values"
+          },
+          {
+            "label": "Leadership",
+            "url": "/conference/about/leadership"
+          },
+          {
+            "label": "Our Team",
+            "url": "/conference/about/our-team"
+          },
+          {
+            "label": "Locations",
+            "url": "/conference/about/locations"
+          },
+          {
+            "label": "Awards & Recognition",
+            "url": "/conference/about/awards-and-recognition"
+          },
+          {
+            "label": "Careers",
+            "url": "/company/careers"
+          }
+        ]
+      },
+      {
+        "title": "Solutions",
+        "links": [
+          {
+            "label": "Products",
+            "url": "/company/products"
+          },
+          {
+            "label": "Services",
+            "url": "/company/services"
+          },
+          {
+            "label": "Solutions",
+            "url": "/company/solutions"
+          },
+          {
+            "label": "Industries",
+            "url": "/company/industries"
+          },
+          {
+            "label": "Customers",
+            "url": "/company/customers"
+          },
+          {
+            "label": "Case Studies",
+            "url": "/company/case-studies"
+          },
+          {
+            "label": "Testimonials",
+            "url": "/company/testimonials"
+          },
+          {
+            "label": "Success Stories",
+            "url": "/company/success-stories"
+          }
+        ]
+      },
+      {
+        "title": "Learn",
+        "links": [
+          {
+            "label": "Blog",
+            "url": "/company/blog"
+          },
+          {
+            "label": "Guides",
+            "url": "/company/guides"
+          },
+          {
+            "label": "Reports",
+            "url": "/company/reports"
+          },
+          {
+            "label": "Whitepapers",
+            "url": "/company/whitepapers"
+          },
+          {
+            "label": "Webinars",
+            "url": "/company/webinars"
+          },
+          {
+            "label": "Events",
+            "url": "/company/events"
+          }
+        ]
+      },
+      {
+        "title": "Partners & Vendors",
+        "links": [
+          {
+            "label": "Find A Partner",
+            "url": "/community/partners-and-sponsors/find-a-partner"
+          },
+          {
+            "label": "Vendors",
+            "url": "/company/vendors"
+          },
+          {
+            "label": "Become A Vendor",
+            "url": "/company/vendors/become-a-vendor"
+          },
+          {
+            "label": "Vendor Requirements",
+            "url": "/company/vendors/vendor-requirements"
+          },
+          {
+            "label": "Vendor Policies",
+            "url": "/company/vendors/vendor-policies"
+          },
+          {
+            "label": "Affiliate Program",
+            "url": "/company/affiliate-program"
+          },
+          {
+            "label": "Join The Affiliate Program",
+            "url": "/company/affiliate-program/join-the-affiliate-program"
+          },
+          {
+            "label": "Affiliate Terms",
+            "url": "/company/affiliate-program/affiliate-terms"
+          }
+        ]
+      },
+      {
+        "title": "Trust Centre",
+        "links": [
+          {
+            "label": "Trust Centre",
+            "url": "/company/trust-centre"
+          },
+          {
+            "label": "Security",
+            "url": "/company/trust-centre/security"
+          },
+          {
+            "label": "Privacy At Lead27",
+            "url": "/company/trust-centre/privacy-at-lead27"
+          },
+          {
+            "label": "Compliance",
+            "url": "/company/trust-centre/compliance"
+          },
+          {
+            "label": "Certifications",
+            "url": "/company/trust-centre/certifications"
+          },
+          {
+            "label": "Responsible Disclosure",
+            "url": "/company/trust-centre/responsible-disclosure"
+          }
+        ]
+      },
+      {
+        "title": "Support & Contact",
+        "links": [
+          {
+            "label": "Support",
+            "url": "/company/support-and-contact"
+          },
+          {
+            "label": "Help Centre",
+            "url": "/company/support-and-contact/help-centre"
+          },
+          {
+            "label": "Support FAQ",
+            "url": "/company/support-and-contact/support-faq"
+          },
+          {
+            "label": "Contact Support",
+            "url": "/company/support-and-contact/contact-support"
+          },
+          {
+            "label": "Contact Sales",
+            "url": "/company/support-and-contact/contact-sales"
+          },
+          {
+            "label": "Media Contact",
+            "url": "/company/support-and-contact/media-contact"
+          },
+          {
+            "label": "Partner Enquiries",
+            "url": "/company/support-and-contact/partner-enquiries"
+          },
+          {
+            "label": "Office Locations",
+            "url": "/company/support-and-contact/office-locations"
+          }
+        ]
+      },
+      {
+        "title": "Speak Up",
+        "links": [
+          {
+            "label": "Speak Up",
+            "url": "/company/speak-up"
+          },
+          {
+            "label": "Anonymous Reporting",
+            "url": "/company/speak-up/anonymous-reporting"
+          },
+          {
+            "label": "Ethics Concerns",
+            "url": "/company/speak-up/ethics-concerns"
+          },
+          {
+            "label": "Workplace Concerns",
+            "url": "/company/speak-up/workplace-concerns"
+          },
+          {
+            "label": "Whistleblower Policy",
+            "url": "/company/speak-up/whistleblower-policy"
+          }
+        ]
+      },
+      {
+        "title": "Legal Centre",
+        "links": [
+          {
+            "label": "Legal Centre",
+            "url": "/company/legal-centre"
+          },
+          {
+            "label": "Terms & Conditions",
+            "url": "/company/legal-centre/terms-and-conditions"
+          },
+          {
+            "label": "Privacy Policy",
+            "url": "/company/legal-centre/privacy-policy"
+          },
+          {
+            "label": "Cookie Policy",
+            "url": "/company/legal-centre/cookie-policy"
+          },
+          {
+            "label": "Accessibility Statement",
+            "url": "/company/legal-centre/accessibility-statement"
+          },
+          {
+            "label": "Legal Notices",
+            "url": "/company/legal-centre/legal-notices"
+          },
+          {
+            "label": "Disclaimer",
+            "url": "/company/legal-centre/disclaimer"
+          },
+          {
+            "label": "Licenses",
+            "url": "/company/legal-centre/licenses"
+          }
+        ]
+      },
+      {
+        "title": "Platform Ecosystem",
+        "links": [
+          {
+            "label": "Platform Ecosystem",
+            "url": "/company/platform-ecosystem"
+          },
+          {
+            "label": "Account",
+            "url": "/company/platform-ecosystem/account"
+          },
+          {
+            "label": "Customer Portal",
+            "url": "/company/platform-ecosystem/customer-portal"
+          },
+          {
+            "label": "Support Desk",
+            "url": "/company/platform-ecosystem/support-desk"
+          },
+          {
+            "label": "Community",
+            "url": "/company/platform-ecosystem/community"
+          },
+          {
+            "label": "Academy",
+            "url": "/company/platform-ecosystem/academy"
+          },
+          {
+            "label": "Billing",
+            "url": "/company/platform-ecosystem/billing"
+          },
+          {
+            "label": "Onboarding",
+            "url": "/company/platform-ecosystem/onboarding"
+          }
+        ]
+      },
+      {
+        "title": "Live Deals",
+        "links": [
+          {
+            "label": "Live Deals",
+            "url": "/company/live-deals"
+          },
+          {
+            "label": "Black Friday",
+            "url": "/company/live-deals/black-friday"
+          },
+          {
+            "label": "Cyber Monday",
+            "url": "/company/live-deals/cyber-monday"
+          },
+          {
+            "label": "11.11 Singles' Day",
+            "url": "/company/live-deals/11-11-singles-day"
+          },
+          {
+            "label": "Christmas",
+            "url": "/company/live-deals/christmas"
+          },
+          {
+            "label": "New Year",
+            "url": "/company/live-deals/new-year"
+          },
+          {
+            "label": "Boxing Day",
+            "url": "/company/live-deals/boxing-day"
+          },
+          {
+            "label": "Year-End Clearance",
+            "url": "/company/live-deals/year-end-clearance"
+          }
+        ]
+      },
+      {
+        "title": "Company",
+        "links": [
+          {
+            "label": "Frequently Asked Questions",
+            "url": "/company/frequently-asked-questions"
+          },
+          {
+            "label": "Contact",
+            "url": "/company/contact"
+          },
+          {
+            "label": "Imprint",
+            "url": "/company/imprint"
+          },
+          {
+            "label": "Privacy Policy",
+            "url": "/company/privacy-policy"
+          },
+          {
+            "label": "Terms Of Use",
+            "url": "/company/terms-of-use"
+          },
+          {
+            "label": "Accessibility",
+            "url": "/company/accessibility"
+          },
+          {
+            "label": "Site Map",
+            "url": "/company/site-map"
+          },
+          {
+            "label": "Why Attend",
+            "url": "/conference/why-attend"
+          },
+          {
+            "label": "Who Should Attend",
+            "url": "/conference/who-should-attend"
+          },
+          {
+            "label": "Zurich",
+            "url": "/conference/zurich"
+          },
+          {
+            "label": "Press & Media",
+            "url": "/insights/press-and-media"
+          },
+          {
+            "label": "Stay Informed",
+            "url": "/insights/stay-informed"
+          },
+          {
+            "label": "Sign In",
+            "url": "https://lead27.com/login"
+          }
+        ]
+      }
+    ],
+    "cards": [
+      {
+        "title": "Free Plan",
+        "subtitle": "No Credit Card Required",
+        "badge": "Free",
+        "url": "https://lead27.com/signup"
+      },
+      {
+        "title": "Google Maps Leads",
+        "subtitle": "Local Businesses In Minutes",
+        "badge": "Explore",
+        "url": "/product/features"
+      },
+      {
+        "title": "AI Lead Scoring",
+        "subtitle": "Focus On The Best Prospects",
+        "badge": "Smart",
+        "url": "/product/workflow"
+      },
+      {
+        "title": "Help Center",
+        "subtitle": "Answers, Guides And Contact",
+        "badge": "Support",
+        "url": "/product/faq"
+      }
+    ],
+    "payment_groups": [
+      {
+        "title": "Accepted payment methods",
+        "items": [
+          {
+            "label": "Mastercard"
+          },
+          {
+            "label": "Maestro"
+          },
+          {
+            "label": "Visa"
+          },
+          {
+            "label": "American Express"
+          },
+          {
+            "label": "PayPal"
+          },
+          {
+            "label": "RuPay"
+          },
+          {
+            "label": "UPI"
+          }
+        ]
+      }
+    ],
+    "badges": [
+      "Leads From Maps, LinkedIn And IndiaMART",
+      "AI Scoring And Enrichment",
+      "Export-Ready Lead Lists",
+      "Team Access And Shared Workspaces"
+    ],
+    "cta": {
+      "button": {
+        "label": "Start For Free",
+        "url": "https://lead27.com/signup"
+      }
+    }
+  },
+  "layout": {
+    "header": {
+      "colors": {
+        "background": "#050708",
+        "text": "#f1f5f9",
+        "link": "#a4afbc"
+      },
+      "style": {
+        "align": "center",
+        "btn": {
+          "bg": "#80b1ff",
+          "color": "#06111f",
+          "r": 999
+        }
+      }
+    },
+    "footer": {
+      "colors": {
+        "background": "#050708",
+        "text": "#a4afbc",
+        "heading": "#f1f5f9",
+        "link": "#a4afbc"
+      },
+      "place": {
+        "cards": "brand",
+        "badges": "col:Why Lead27",
+        "socials": "brand",
+        "legal": "bottom",
+        "copyright": "left",
+        "cta": "col:Why Lead27"
+      },
+      "brand_order": [
+        "name",
+        "desc",
+        "socials",
+        "cards"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "slug": "privacy",
+      "title": "Privacy Policy",
+      "mode": "link",
+      "url": "/company/privacy-policy"
+    },
+    {
+      "slug": "terms",
+      "title": "Terms Of Use",
+      "mode": "link",
+      "url": "/company/terms-of-use"
+    },
+    {
+      "slug": "imprint",
+      "title": "Imprint",
+      "mode": "link",
+      "url": "/company/imprint"
+    },
+    {
+      "slug": "accessibility",
+      "title": "Accessibility",
+      "mode": "link",
+      "url": "/company/accessibility"
+    }
+  ]
+}
