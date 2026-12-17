@@ -4,7 +4,8 @@
    Copy is limited to facts already stated on lead27.com (sources, checks, plans, workflow). */
 
 import { TypedText } from "@/components/TypedText";
-import type { ReactNode } from "react";
+import { useCallback, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { PENDING_VIEW_KEY, SHOW_OFFERS_EVENT } from "@/lib/offer";
 import Link from "next/link";
 import { MotionConfig, motion } from "motion/react";
 import type { SiteMenu } from "@/content/menu";
@@ -29,7 +30,7 @@ const NAV_ORDER: ProductSlug[] = ["features", "workflow", "pricing", "faq", "con
 /* ---------- building blocks ---------- */
 const reveal = { initial: { opacity: 0, y: 26, rotateX: 12, transformPerspective: 900 }, whileInView: { opacity: 1, y: 0, rotateX: 0 }, viewport: { once: true, amount: 0.2 } };
 
-function PageHero({ slug, eyebrow, title, accent, lead, children, board }: { slug: ProductSlug; eyebrow: string; title: string; accent?: string; lead: string; children?: ReactNode; board?: string }) {
+function PageHero({ slug, eyebrow, title, accent, lead, children, board, tabs }: { slug: ProductSlug; eyebrow: string; title: string; accent?: string; lead: string; children?: ReactNode; board?: string; tabs?: ReactNode }) {
   return (
     <section className="pp-hero" data-section={slug} data-board={!!board} data-dz-pause>
       <FxLayer />
@@ -60,13 +61,13 @@ function PageHero({ slug, eyebrow, title, accent, lead, children, board }: { slu
             <LeadBoard query={board} />
           </motion.div>
         )}
-        <div className="pp-tabs" role="tablist" aria-label="Product pages">
+        {tabs ?? <div className="pp-tabs" role="tablist" aria-label="Product pages">
           {NAV_ORDER.map((s) => (
             <Link key={s} href={`/product/${s}`} role="tab" aria-selected={s === slug} data-active={s === slug}>
               {PRODUCT_PAGES[s].title}
             </Link>
           ))}
-        </div>
+        </div>}
       </div>
     </section>
   );
@@ -124,7 +125,7 @@ function Stats({ items }: { items: { value: string; label: string }[] }) {
   );
 }
 
-function CtaBand({ title, lead, onEnter, onContact }: { title: string; lead: string; onEnter: Go; onContact: () => void }) {
+function CtaBand({ title, lead, onContact }: { title: string; lead: string; onEnter: Go; onContact: () => void }) {
   return (
     <section className="lpx-section">
       <div className="lpx-container">
@@ -134,9 +135,6 @@ function CtaBand({ title, lead, onEnter, onContact }: { title: string; lead: str
             <p>{lead}</p>
           </div>
           <div className="pp-cta-actions">
-            <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}>
-              <span className="relative z-10">Get Started For Free</span>
-            </button>
             <button type="button" className="lpx-btn lpx-btn-ghost" onClick={onContact}>
               Talk To Our Team
             </button>
@@ -203,7 +201,6 @@ function FeaturesPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
   return (
     <>
       <PageHero slug="features" eyebrow="Product Features" title="Everything Your Next" accent="Opportunity Needs." lead="Find businesses, enrich contacts, and manage outreach in one workspace, from the first search to the first conversation." board="dentists in Pune">
-        <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}><span className="relative z-10">Get Started For Free</span></button>
         <button type="button" className="lpx-btn lpx-btn-ghost" onClick={toDemo}>Watch The Demo</button>
       </PageHero>
       <div className="ls-sources"><Sources /></div>
@@ -243,7 +240,6 @@ function WorkflowPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
   return (
     <>
       <PageHero slug="workflow" eyebrow="How It Works" title="Search. Understand." accent="Connect." lead="Three steps take you from an idea of who to sell to, to organised, export-ready leads your team can act on." board="gyms in Bangalore">
-        <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}><span className="relative z-10">Try The Workflow Free</span></button>
       </PageHero>
       <Workflow onContact={contact} />
       <section className="lpx-section">
@@ -288,7 +284,63 @@ function WorkflowPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
   );
 }
 
+type PView = "plans" | "fair" | "offers";
+const VIEWS: { id: PView; label: string; hash: string }[] = [
+  { id: "plans", label: "Pricing", hash: "#pricing" },
+  { id: "fair", label: "Fair Pricing", hash: "#fair-pricing" },
+  { id: "offers", label: "Offers", hash: "#pricing-offers" },
+];
+const viewFromHash = (h: string): PView | null => VIEWS.find((v) => v.hash === h)?.id ?? null;
+
+/* Pricing / Fair Pricing / Offers switcher. Pricing is the default; #pricing-offers (and the Offers buttons around the site) open Offers. */
+function PricingTabs({ view, onPick }: { view: PView; onPick: (v: PView) => void }) {
+  const key = (e: KeyboardEvent<HTMLDivElement>) => {
+    const i = VIEWS.findIndex((v) => v.id === view);
+    const n = e.key === "ArrowRight" ? i + 1 : e.key === "ArrowLeft" ? i - 1 : e.key === "Home" ? 0 : e.key === "End" ? VIEWS.length - 1 : -1;
+    if (n < 0) return;
+    e.preventDefault();
+    const v = VIEWS[(n + VIEWS.length) % VIEWS.length];
+    onPick(v.id);
+    document.getElementById("pt-tab-" + v.id)?.focus();
+  };
+  return (
+    <div className="pt-tabs" role="tablist" aria-label="Pricing sections" onKeyDown={key}>
+      {VIEWS.map((v) => (
+        <button key={v.id} id={"pt-tab-" + v.id} type="button" role="tab" aria-selected={view === v.id} aria-controls="pricing-view" tabIndex={view === v.id ? 0 : -1} data-active={view === v.id} onClick={() => onPick(v.id)}>
+          {view === v.id && <motion.i layoutId="pt-pill" className="pt-pill" transition={{ type: "spring", stiffness: 420, damping: 34 }} aria-hidden="true" />}
+          <span>{v.label}</span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
 function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
+  const [view, setView] = useState<PView>("plans");
+  const aim = useCallback((smooth: boolean) => {
+    const el = document.getElementById("pricing-view");
+    if (el) el.scrollIntoView({ behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto", block: "start" });
+  }, []);
+  const pick = (v: PView) => {
+    setView(v);
+    history.replaceState(null, "", VIEWS.find((x) => x.id === v)!.hash);
+    window.setTimeout(() => aim(true), 60);
+  };
+  useEffect(() => {
+    const timers: number[] = [];
+    // Read the address after mount (so server and first client render match): #pricing-offers or #fair-pricing pick a tab.
+    const fromHash = () => {
+      let pending: string | null = null;
+      try { pending = sessionStorage.getItem(PENDING_VIEW_KEY); sessionStorage.removeItem(PENDING_VIEW_KEY); } catch { /* ignore */ }
+      const v = viewFromHash(window.location.hash) ?? (pending === "offers" ? "offers" : null);
+      if (v) { setView(v); timers.push(...[250, 900, 1800].map((ms) => window.setTimeout(() => aim(false), ms))); }
+    };
+    timers.push(window.setTimeout(fromHash, 0));
+    const showOffers = () => setView("offers");
+    window.addEventListener(SHOW_OFFERS_EVENT, showOffers);
+    window.addEventListener("hashchange", fromHash);
+    return () => { timers.forEach(window.clearTimeout); window.removeEventListener(SHOW_OFFERS_EVENT, showOffers); window.removeEventListener("hashchange", fromHash); };
+  }, [aim]);
   const rows: [string, string, string, string][] = [
     ["Scrape queries", "3", "50 / month", "Unlimited"],
     ["Website enrichment", "✓", "✓", "✓"],
@@ -305,12 +357,16 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
   ];
   return (
     <>
-      <PageHero slug="pricing" eyebrow="Pricing" title="Simple, Honest" accent="Pricing." lead="Choose the plan for your team and scale as you grow. No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." />
-      <Pricing onEnter={onEnter} onContact={contact} />
+      <PageHero slug="pricing" eyebrow="Pricing" title="Simple, Honest" accent="Pricing." lead="Choose the plan for your team and scale as you grow. No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." tabs={<></>} />
+      <div className="pt-bar"><div className="lpx-container"><PricingTabs view={view} onPick={pick} /></div></div>
+      <div id="pricing-view" role="tabpanel" aria-labelledby={"pt-tab-" + view} className="pt-view" style={{ scrollMarginTop: 150 }}>
+        <motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }}>
+      <Pricing onEnter={onEnter} onContact={contact} part={view} />
+      {view === "plans" && <>
       <div className="lpx-container">
         <motion.div className="fp-promo lpx-card" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
           <div>
-            <h3>Fair Price Guarantee</h3>
+            <h3>Fair Pricing</h3>
             <p>Pricing adjusted by country. See whether your country qualifies for a discount.</p>
           </div>
           <Link className="lpx-btn lpx-btn-ghost" href="/pricing/fair-price-guarantee">Check Your Country</Link>
@@ -343,6 +399,9 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
           </motion.div>
         </div>
       </section>
+      </>}
+        </motion.div>
+      </div>
       <Faq kicker="Billing" title="Pricing Questions" items={FAQ_GROUPS[2].items} />
       <CtaBand title="Not Sure Which Plan Fits?" lead="Tell us how many leads you need each month and we’ll help you choose." onEnter={onEnter} onContact={contact} />
     </>
@@ -404,10 +463,10 @@ function ContactPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
   );
 }
 
-export function ProductPage({ slug, menu }: { slug: ProductSlug; menu: SiteMenu }) {
+export function ProductPage({ slug, menu, faq }: { slug: ProductSlug; menu: SiteMenu; faq?: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-    <LandingShell menu={menu} page={slug}>
+    <LandingShell menu={menu} page={slug} faq={faq}>
       {({ onEnter, contact }) =>
         slug === "features" ? <FeaturesPage onEnter={onEnter} contact={contact} />
         : slug === "workflow" ? <WorkflowPage onEnter={onEnter} contact={contact} />

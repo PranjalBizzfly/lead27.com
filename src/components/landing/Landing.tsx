@@ -4,7 +4,7 @@
 
 import { TypedText } from "@/components/TypedText";
 import Link from "next/link";
-import { useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { Fragment, Suspense, useCallback, useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
 import { FieldError, PhoneField, useValidatedForm } from "@/components/FormFields";
 import { salesforgeTracking } from "@/lib/salesforge/client";
 import { DEFAULT_COUNTRY, findCountry } from "@/lib/countries";
@@ -22,7 +22,16 @@ import type { SiteMenu } from "@/content/menu";
 import { useRouter } from "next/navigation";
 import { useMdPages, useMdSocials, useSiteContent, withYear } from "@/lib/master-dashboard";
 import { LandingHeader } from "./LandingHeader";
+import { FooterFlow, FootSection, type FootPage, type FootSec } from "./FooterFlow";
+import { PricingOffers } from "./PricingOffers";
+import { StickyCta } from "./StickyCta";
+import { usePub } from "@/lib/public-path";
+import { Dash } from "./lead27/Dashboards";
+import { ALL_CAMPAIGNS } from "@/content/campaigns";
+import { useToday } from "@/content/offers";
+import { FairPricing } from "./FairPricing";
 import { HomeHero } from "./home/HomeHero";
+import { HomeAwards } from "./home/HomeAwards";
 import { EnrichmentDemo } from "./home/EnrichmentDemo";
 import { SourcesShowcase } from "./home/SourcesShowcase";
 import { PipelineFlow } from "./home/PipelineFlow";
@@ -50,7 +59,7 @@ function useTheme() {
   const theme = useSyncExternalStore<Theme>(
     subscribeTheme,
     () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"),
-    () => "dark",
+    () => "light",
   );
   // Cross-tab sync, as on lead27.com.
   useEffect(() => {
@@ -145,12 +154,9 @@ export const CheckPoly = ({ size, sw }: { size: number; sw: string }) => (
 );
 
 /* ---------- pricing ---------- */
-export type Plan = { id: string; name: string; desc: string; monthlyPrice: number; yearlyPrice: number | null; currency: string; features: string[]; featured: boolean; cta: string };
-export const PLANS: Plan[] = [
-  { id: "free", name: "Free", desc: "For small teams just getting started with lead generation.", monthlyPrice: 0, yearlyPrice: null, currency: "INR", features: ["3 scrape queries", "Website enrichment", "Lead dashboard & CSV export", "1 admin user"], featured: false, cta: "Start Free" },
-  { id: "growth", name: "Growth", desc: "For growing teams that need deeper insights and automation.", monthlyPrice: 2999, yearlyPrice: null, currency: "INR", features: ["50 scrape queries / mo", "AI lead scoring & outreach", "Full team & 7 role modules", "SEO & website-build reports", "Per-org API keys"], featured: true, cta: "Start Growth" },
-  { id: "scale", name: "Scale", desc: "For high-volume operations that demand dedicated infrastructure.", monthlyPrice: 9999, yearlyPrice: null, currency: "INR", features: ["Unlimited queries", "Distributed scrape fleet", "Multi-source (LinkedIn, IndiaMART)", "Priority support & SLA", "Dedicated success manager"], featured: false, cta: "Choose Scale" },
-];
+import { PLANS, type Plan } from "@/content/plans";
+export { PLANS };
+export type { Plan };
 
 function PriceTicker({ value, currency, suffix, featured }: { value: number; currency: string; suffix?: string; featured: boolean }) {
   // Server and first paint show the real price; the count-up only runs client-side once in view.
@@ -182,11 +188,14 @@ function PriceTicker({ value, currency, suffix, featured }: { value: number; cur
   );
 }
 
-function PlanCard({ plan, billing, index, onEnter, onContact }: { plan: Plan; billing: string; index: number; onEnter: Go; onContact: () => void }) {
+function PlanCard({ plan, billing, index, onContact }: { plan: Plan; billing: string; index: number; onEnter: Go; onContact: () => void }) {
   const talk = plan.cta.toLowerCase().includes("talk");
   const annual = billing === "annual" && plan.yearlyPrice !== null;
-  const price = annual ? Math.round((plan.yearlyPrice as number) / 12) : plan.monthlyPrice;
-  const note = annual && (plan.yearlyPrice as number) > 0 ? `${formatMoney(plan.yearlyPrice as number, plan.currency)}/yr billed annually` : null;
+  // Annual view shows the full yearly price (larger than the monthly price); the per-month equivalent goes in the note.
+  const price = annual ? (plan.yearlyPrice as number) : plan.monthlyPrice;
+  // Annual billing is offered, but no yearly price has been confirmed yet: say so instead of inventing one.
+  const annualPending = billing === "annual" && plan.monthlyPrice > 0 && plan.yearlyPrice === null;
+  const note = annual && (plan.yearlyPrice as number) > 0 ? `Billed once a year. That is ${formatMoney(Math.round((plan.yearlyPrice as number) / 12), plan.currency)}/mo, ${formatMoney(plan.monthlyPrice * 12 - (plan.yearlyPrice as number), plan.currency)} less than paying monthly.` : null;
   return (
     <motion.div
       initial={{ opacity: 0, y: 30 }}
@@ -209,9 +218,16 @@ function PlanCard({ plan, billing, index, onEnter, onContact }: { plan: Plan; bi
       )}
       <h3 className="font-extrabold tracking-[-0.02em]" style={{ fontSize: 27, color: "var(--text)" }}>{plan.name}</h3>
       <p className="mt-1.5" style={{ fontSize: 15, color: "var(--text-muted)", lineHeight: 1.5 }}>{plan.desc}</p>
-      <div className="mt-6 flex items-baseline gap-1">
-        <PriceTicker key={`${billing}-${plan.name}-${plan.currency}`} value={price} currency={plan.currency} suffix="/mo" featured={plan.featured} />
-      </div>
+      {annualPending ? (
+        <div className="mt-6" style={{ minHeight: 78 }}>
+          <p className="font-extrabold tracking-[-0.02em]" style={{ fontSize: 26, lineHeight: 1.15, color: plan.featured ? "var(--primary)" : "var(--text)" }}>Annual price coming soon</p>
+          <p className="mt-2" style={{ fontSize: 13.5, color: "var(--text-faint)", lineHeight: 1.45 }}>Not confirmed yet. Monthly price: {formatMoney(plan.monthlyPrice, plan.currency)}/mo. Ask us about annual billing.</p>
+        </div>
+      ) : (
+        <div className="mt-6 flex items-baseline gap-1">
+          <PriceTicker key={`${billing}-${plan.name}-${plan.currency}`} value={price} currency={plan.currency} suffix={billing === "annual" ? "/yr" : "/mo"} featured={plan.featured} />
+        </div>
+      )}
       {note && <p className="mt-1" style={{ fontSize: 13, color: "var(--text-faint)" }}>{note}</p>}
       <div className="flex flex-col gap-3 mt-6 mb-7 flex-1">
         {plan.features.map((f) => (
@@ -221,7 +237,7 @@ function PlanCard({ plan, billing, index, onEnter, onContact }: { plan: Plan; bi
           </div>
         ))}
       </div>
-      <motion.button whileTap={{ scale: 0.98 }} onClick={() => (talk ? onContact() : onEnter("apply"))} className={`lpx-btn w-full ${plan.featured ? "lpx-btn-primary" : "lpx-btn-ghost"}`}>
+      {talk && <motion.button whileTap={{ scale: 0.98 }} onClick={onContact} className={`lpx-btn w-full ${plan.featured ? "lpx-btn-primary" : "lpx-btn-ghost"}`}>
         <span className="relative z-10 inline-flex items-center gap-2">
           {plan.cta}
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -229,25 +245,37 @@ function PlanCard({ plan, billing, index, onEnter, onContact }: { plan: Plan; bi
             <polyline points="12 5 19 12 12 19" />
           </svg>
         </span>
-      </motion.button>
+      </motion.button>}
     </motion.div>
   );
 }
 
-export function Pricing({ onEnter, onContact }: { onEnter: Go; onContact: () => void }) {
+export type PricingPart = "all" | "plans" | "fair" | "offers";
+/* part: which block to show. "all" is the stacked layout used on the home page; the Pricing page shows one block per tab. */
+export function Pricing({ onEnter, onContact, part = "all" }: { onEnter: Go; onContact: () => void; part?: PricingPart }) {
   const [billing, setBilling] = useState("monthly");
   const plans = PLANS;
-  const hasAnnual = plans.some((p) => p.monthlyPrice > 0 && (p.yearlyPrice ?? 0) > 0);
+  const hasAnnual = plans.some((p) => p.monthlyPrice > 0); // the Monthly / Annual switch is always offered; annual prices that are not confirmed show "coming soon"
   const savings = plans.filter((p) => p.monthlyPrice > 0 && (p.yearlyPrice ?? 0) > 0).map((p) => Math.round((1 - (p.yearlyPrice as number) / (p.monthlyPrice * 12)) * 100)).filter((s) => s > 0);
   const max = savings.length ? Math.max(...savings) : 0;
   const saveLabel = savings.length ? (savings.every((s) => s === max) ? `Save ${max}%` : `Save up to ${max}%`) : null;
   const eff = hasAnnual ? billing : "monthly";
+  // Arriving with #pricing-offers: sections above render late and shift the layout, so keep re-aiming for a few seconds.
+  useEffect(() => {
+    if (part !== "all" || window.location.hash !== "#pricing-offers") return;
+    const go = (smooth: boolean) => { const el = document.getElementById("pricing-offers"); if (el && Math.abs(el.getBoundingClientRect().top) > 24) el.scrollIntoView({ behavior: smooth ? "smooth" : "auto", block: "start" }); };
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    go(!reduce);
+    const ts = [600, 1200, 2000, 3000].map((ms) => window.setTimeout(() => go(false), ms));
+    return () => ts.forEach(window.clearTimeout);
+  }, [part]);
+  const showPlans = part === "all" || part === "plans";
   return (
-    <section className="lpx-section relative overflow-hidden">
+    <section id={part === "all" || part === "plans" ? "pricing" : `pricing-${part}-view`} className="lpx-section relative overflow-hidden" style={{ scrollMarginTop: 90 }}>
       <div className="lpx-dots" aria-hidden="true" />
       <div className="lpx-container relative z-10">
-        <SectionHeading kicker="Pricing" title="Simple, Honest Pricing" description="Choose the perfect plan for your team. Scale as you grow. No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." />
-        {hasAnnual && (
+        {showPlans && <SectionHeading kicker="Pricing" title="Simple, Honest Pricing" description="Choose the perfect plan for your team. Scale as you grow. No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." />}
+        {showPlans && hasAnnual && (
           <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2, duration: 0.35, ease: EASE }} className="flex justify-center mt-10">
             <div className="relative flex items-center rounded-full p-1" style={{ width: "100%", maxWidth: 300, height: 50, background: "var(--surface-2)", border: "1px solid var(--border)" }}>
               <motion.div animate={{ left: billing === "monthly" ? 4 : "calc(50% + 0px)" }} transition={{ type: "spring", stiffness: 500, damping: 35 }} className="absolute top-1 bottom-1 rounded-full" style={{ width: "calc(50% - 4px)", background: "var(--lpx-grad)", boxShadow: "0 6px 16px -8px rgba(99,102,241,0.6)" }} />
@@ -264,11 +292,15 @@ export function Pricing({ onEnter, onContact }: { onEnter: Go; onContact: () => 
             </div>
           </motion.div>
         )}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-12 items-stretch">
-          {plans.map((p, i) => (
-            <PlanCard key={p.id} plan={p} billing={eff} index={i} onEnter={onEnter} onContact={onContact} />
-          ))}
-        </div>
+        {showPlans && (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-12 items-stretch">
+            {plans.map((p, i) => (
+              <PlanCard key={p.id} plan={p} billing={eff} index={i} onEnter={onEnter} onContact={onContact} />
+            ))}
+          </div>
+        )}
+        {(part === "all" || part === "fair") && <FairPricing plans={plans} />}
+        {(part === "all" || part === "offers") && <Suspense fallback={null}><PricingOffers /></Suspense>}
       </div>
     </section>
   );
@@ -419,7 +451,6 @@ const SOCIALS: { label: string; href: string; color: string; d: string }[] = [
 ];
 
 const FEATURE_CARDS = [
-  { title: "Free Plan", sub: "No Credit Card Required", tag: "Free", to: "apply", d: "M12 3l2.4 5 5.6.8-4 3.9.9 5.6L12 15.6 7.1 18.3 8 12.7 4 8.8 9.6 8z" },
   { title: "Google Maps Leads", sub: "Local Businesses In Minutes", tag: "Explore", to: "/product/features", d: "M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" },
   { title: "AI Lead Scoring", sub: "Focus On The Best Prospects", tag: "Smart", to: "/product/workflow", d: "M3 17l6-6 4 4 8-8M15 7h6v6" },
   { title: "Help Center", sub: "Answers, Guides And Contact", tag: "Support", to: "/product/faq", d: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zm0-6a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM5 5l4 4M15 15l4 4M19 5l-4 4M9 15l-4 4" },
@@ -427,63 +458,116 @@ const FEATURE_CARDS = [
 
 const WHY = ["Leads From Maps, LinkedIn And IndiaMART", "AI Scoring And Enrichment", "Export-Ready Lead Lists", "Team Access And Shared Workspaces"];
 
-const PAYMENTS: { name: string; node: ReactNode }[] = [
-  { name: "Mastercard", node: <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true"><circle cx="15" cy="12" r="8" fill="#eb001b" /><circle cx="25" cy="12" r="8" fill="#f79e1b" fillOpacity=".9" /></svg> },
-  { name: "Maestro", node: <svg viewBox="0 0 40 24" width="34" height="20" aria-hidden="true"><circle cx="15" cy="12" r="8" fill="#0099df" /><circle cx="25" cy="12" r="8" fill="#ed0006" fillOpacity=".85" /></svg> },
-  { name: "Visa", node: <span style={{ color: "#1a1f71", fontWeight: 900, fontStyle: "italic", fontSize: 15, letterSpacing: "-.02em" }}>VISA</span> },
-  { name: "American Express", node: <span style={{ background: "#2e77bc", color: "#fff", fontWeight: 900, fontSize: 8, lineHeight: 1, padding: "3px 4px", borderRadius: 3, textAlign: "center" }}>AMERICAN<br />EXPRESS</span> },
-  { name: "PayPal", node: <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: 13 }}><span style={{ color: "#003087" }}>Pay</span><span style={{ color: "#009cde" }}>Pal</span></span> },
-  { name: "RuPay", node: <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: 13, color: "#0f3b82" }}>Ru<span style={{ color: "#f37021" }}>Pay</span></span> },
-  { name: "UPI", node: <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: 14, color: "#5f259f" }}>UPI<span style={{ color: "#f37021" }}>›</span></span> },
+const PAYMENTS: { name: string; bg?: string; node: ReactNode }[] = [
+  { name: "Mastercard", bg: "#1b1f6e", node: <svg viewBox="0 0 40 24" width="34" height="22" aria-hidden="true"><circle cx="15" cy="12" r="8" fill="#eb001b" /><circle cx="25" cy="12" r="8" fill="#f79e1b" fillOpacity=".92" /></svg> },
+  { name: "Maestro", bg: "#1d4f9f", node: <svg viewBox="0 0 40 24" width="34" height="22" aria-hidden="true"><circle cx="15" cy="12" r="8" fill="#eb001b" /><circle cx="25" cy="12" r="8" fill="#0099df" fillOpacity=".92" /></svg> },
+  { name: "Diners Club", node: <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#0079be" strokeWidth="3" /><path d="M12.5 9.5v13M19.5 9.5v13" stroke="#0079be" strokeWidth="2.6" /></svg> },
+  { name: "PayPal", node: <span style={{ fontWeight: 900, fontStyle: "italic", fontSize: 13, lineHeight: 1.05, textAlign: "center" }}><span style={{ color: "#003087", display: "block" }}>Pay</span><span style={{ color: "#009cde", display: "block" }}>Pal</span></span> },
+  { name: "American Express", bg: "#2e77bc", node: <span style={{ color: "#fff", fontWeight: 900, fontSize: 9, lineHeight: 1, textAlign: "center" }}>AMERICAN<br />EXPRESS</span> },
+  { name: "Visa", node: <span style={{ color: "#1a1f71", fontWeight: 900, fontStyle: "italic", fontSize: 18, letterSpacing: "-.02em" }}>VISA</span> },
 ];
-
-type FootSec = { label: string; href?: string; pages: { label: string; href: string; newTab?: boolean }[] };
-
-/** A footer link: site paths go through the router, outside / mailto / tel links open normally, no href = "coming soon" (plain). */
-function FootLink({ label, href, newTab, go }: { label: string; href: string; newTab?: boolean; go: (u: string) => void }) {
-  if (!href) return <span>{label}</span>;
-  if (!href.startsWith("/")) return <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>;
-  return <a href={href} onClick={(e) => { e.preventDefault(); go(href); }}>{label}</a>;
-}
-
-function FootSection({ s, go, max = 8 }: { s: FootSec; go: (u: string) => void; max?: number }) {
-  return (
-    <div className="fx-sec">
-      <h4 className="fx-head">{s.label}</h4>
-      <ul className="fx-list">
-        {s.pages.slice(0, max).map((p, i) => (
-          <li key={p.href || `${p.label}-${i}`}><FootLink label={p.label} href={p.href} newTab={p.newTab} go={go} /></li>
-        ))}
-      </ul>
-      {s.pages.length > max && (
-        <Link className="fx-all" href={s.href ?? "/site-map"}>All {s.pages.length} Pages</Link>
-      )}
-    </div>
-  );
-}
 
 const Ico = ({ d, size = 16 }: { d: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
 
-// Built-in legal links (bottom bar), matched to Master Dashboard legal pages by slug.
-const LEGAL: { slug: string; label: string; href: string }[] = [
-  { slug: "privacy", label: "Privacy Policy", href: "/privacy-policy" },
-  { slug: "terms", label: "Terms Of Use", href: "/terms-of-use" },
+/* Footer section 2: the corporate groups, in the standard's order (About Us, Products & Solutions, Resources, Business,
+   Trust & Security, Engagement & Reporting, Support, Legal, Customer Ecosystem, Deals). The site's own names are kept. */
+const SECTION2_ORDER = ["Company", "Solutions", "Learn", "Partners & Vendors", "Trust Centre", "Speak Up", "Support & Contact", "Legal Centre", "Platform Ecosystem", "Live Deals"];
+const SOCIAL_ORDER = ["facebook", "instagram", "linkedin", "x", "youtube"];
+const NET_COLOR: Record<string, string> = { tiktok: "#000000", github: "#24292f", pinterest: "#e60023", whatsapp: "#25d366", telegram: "#26a5e4", reddit: "#ff4500" };
+const PAY_ORDER = ["mastercard", "maestro", "diners club", "paypal", "american express", "visa"];
+// Bottom bar links, in this order, on the right of the last row.
+const BAR_LINKS: { label: string; href: string }[] = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms and Conditions", href: "/terms-of-use" },
+  { label: "API Integration", href: "/platform-ecosystem/integrations" },
+  { label: "Sitemap", href: "/site-map" },
 ];
 
+/* Bottom bar shared by the home and /lead27 footers: WE ACCEPT cards, then copyright | Made with | links. */
+export function FooterBar({ go }: { go: (url: string) => void }) {
+  const c = useSiteContent();
+  const pub = usePub();
+  const payRank = (n: string) => { const i = PAY_ORDER.indexOf(n.toLowerCase()); return i < 0 ? 99 : i; };
+  const payments = (c.payment_groups?.[0]?.items.length
+    ? c.payment_groups[0].items.map((i) => ({
+        name: i.label,
+                ...(()=>{const m=PAYMENTS.find((p) => p.name.toLowerCase() === i.label.toLowerCase());return m?{bg:m.bg}:{};})(),
+        // eslint-disable-next-line @next/next/no-img-element
+        node: PAYMENTS.find((p) => p.name.toLowerCase() === i.label.toLowerCase())?.node ?? (i.image ? <img src={i.image} alt="" height={20} /> : <span>{i.label}</span>),
+      }))
+    : PAYMENTS
+  ).slice().sort((a, b) => payRank(a.name) - payRank(b.name));
+  return (
+    <>
+      <div className="fx-bar">
+        <div className="lpx-container fx-bar-1">
+          <span className="fx-accept">WE ACCEPT</span>
+          <div className="fx-pay" aria-label={c.payment_groups?.[0]?.title ?? "Accepted payment methods"}>
+            {payments.map((p) => <span key={p.name} className="fx-pay-card" style={"bg" in p && p.bg ? { background: p.bg, borderColor: p.bg } : undefined} title={p.name} role="img" aria-label={p.name}>{p.node}</span>)}
+          </div>
+        </div>
+        <div className="fx-bar-2">
+          <div className="lpx-container fx-bar-2-in">
+            <div className="fx-copy">{c.brand?.copyright ? withYear(c.brand.copyright) : <>© <Year /> Lead27. All Rights Reserved.</>}</div>
+            <div className="fx-made">Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a></div>
+            <nav className="fx-legal" aria-label="Legal">
+              {BAR_LINKS.map((l, i) => (
+                <Fragment key={l.href}>
+                  {i > 0 && <span className="fx-dot" aria-hidden="true">·</span>}
+                  <a href={pub(l.href)} onClick={(e) => { e.preventDefault(); go(l.href); }}>{l.label}</a>
+                </Fragment>
+              ))}
+            </nav>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+
+/* "Live Deals" footer group: only the live and nearest few campaigns are listed; the rest stay on the All Live Deals page. */
+const DEAL_CAMPAIGN: Record<string, string> = { "christmas": "christmas-special", "new year": "new-year-special", "boxing day": "boxing-day", "black friday": "black-friday", "cyber monday": "cyber-monday", "11.11 singles' day": "singles-day", "year-end clearance": "year-end-celebration" };
+const DEALS_SHOWN = 4;
+function currentDeals(g: FootSec, today: string): FootSec {
+  if (g.label !== "Live Deals") return g;
+  const hub = g.pages.find((p) => !DEAL_CAMPAIGN[p.label.toLowerCase()]);
+  const rank = (p: FootPage) => {
+    const def = DEAL_CAMPAIGN[p.label.toLowerCase()];
+    const c = ALL_CAMPAIGNS.filter((x) => x.defId === def && x.endDate >= today).sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
+    if (!c) return 1e9; // no dated campaign ahead: after everything that has dates
+    return c.startDate <= today ? 0 : Math.max(1, Math.round((Date.parse(c.startDate) - Date.parse(today)) / 864e5));
+  };
+  const deals = g.pages.filter((p) => DEAL_CAMPAIGN[p.label.toLowerCase()]).map((p, i) => ({ p, r: today ? rank(p) : 0, i })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.p);
+  return { ...g, href: g.href ?? hub?.href, all: false, max: DEALS_SHOWN, pages: [...deals, ...(hub ? [hub] : [])] };
+}
+
 function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void; menu: SiteMenu }) {
-  // Content from Master Dashboard (Surfaces → lead27.com → Site content), else the built-in values below. Layout unchanged.
+  // Content from Master Dashboard (Surfaces → lead27.com → Site content), else the built-in values below.
   const c = useSiteContent();
   const mdSocials = useMdSocials();
   const mdPages = useMdPages();
   const dir = menu.directory;
-  const mdGroups: FootSec[] | null = c.groups?.length ? c.groups.map((g) => ({ label: g.title, pages: g.links.map((l) => ({ label: l.label, href: l.url ?? "", newTab: l.new_tab })) })) : null;
-  const mid = mdGroups ?? dir.slice(0, 8);
-  const leftExtra = mdGroups ? undefined : dir[8];
-  const rest = mdGroups ? [] : dir.slice(9);
-  const cols = [0, 1, 2, 3].map((i) => mid.filter((_, j) => j % 4 === i));
-  const company = [...menu.legal, ...menu.more].filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i);
+  const mdGroups: FootSec[] | null = c.groups?.length ? c.groups.map((g) => ({ label: g.title, pages: g.links.filter((l) => !/\/about\/awards-and-recognition\/?$/.test(l.url ?? "")).map((l) => ({ label: /^fair price guarantee$/i.test(l.label.trim()) ? "Fair Pricing" : l.label, href: l.url ?? "", newTab: l.new_tab })) })) : null;
+  // Section 1: every content group, then Company. They flow across all columns (see FooterFlow).
+  const company: FootSec = {
+    label: "Company",
+    all: true,
+    pages: [...menu.legal, ...menu.more].filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i).map((l) => ({ label: l.label, href: l.href })),
+  };
+  const section2Labels = new Set(SECTION2_ORDER);
+  const today = useToday(""); // "": the footer is prerendered on every page, so it starts date-free and sorts after mount
+  const section1: FootSec[] = [...(mdGroups ?? dir.filter((d) => !section2Labels.has(d.label))), company].map((g) => currentDeals(g, today));
+  // Section 2: only with the built-in directory. Extra legal pages from Master Dashboard end up in Legal Centre, not the bottom bar.
+  const extraLegal = mdPages.filter((p) => !["privacy", "terms"].includes(p.slug)).map((p) => ({ label: p.title, href: `/legal?page=${encodeURIComponent(p.slug)}` }));
+  const section2: FootSec[] = mdGroups
+    ? []
+    : SECTION2_ORDER.flatMap((label) => {
+        const g = dir.find((d) => d.label === label);
+        if (!g) return [];
+        return [label === "Legal Centre" && extraLegal.length ? { ...g, pages: [...g.pages, ...extraLegal], all: true } : currentDeals(g, today)];
+      });
   const nav = (to: string) => (to === "apply" || to === "login" ? onEnter(to) : go(to));
   // Socials merged network by network: Master Dashboard's link replaces the built-in one; built-ins it has no link for stay.
   const mdByNet = new Map(mdSocials.map((s) => [s.network, s]));
@@ -491,122 +575,79 @@ function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void;
     const m = mdByNet.get(s.label.toLowerCase());
     return { key: s.label, label: s.label, href: m?.url ?? s.href, color: s.color, d: s.d };
   });
-  const extra = mdSocials.filter((s) => !SOCIALS.some((b) => b.label.toLowerCase() === s.network)).map((s) => ({ key: s.network, label: s.label, href: s.url ?? "", color: "currentColor", d: s.icon }));
-  const order = mdSocials.map((s) => s.network);
-  const socials = [...builtIn, ...extra].sort((a, b) => {
-    const ia = order.indexOf(a.key.toLowerCase()), ib = order.indexOf(b.key.toLowerCase());
-    return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
-  });
+  const extra = mdSocials.filter((s) => !SOCIALS.some((b) => b.label.toLowerCase() === s.network)).map((s) => ({ key: s.network, label: s.label, href: s.url ?? "", color: NET_COLOR[s.network.toLowerCase()] ?? "#475569", d: s.icon }));
+  // One fixed order on every site: Facebook, Instagram, LinkedIn, X, YouTube, then any other network.
+  const rank = (k: string) => { const i = SOCIAL_ORDER.indexOf(k.toLowerCase()); return i < 0 ? 99 : i; };
+  const socials = [...builtIn, ...extra].sort((a, b) => rank(a.key) - rank(b.key));
   const cards = c.cards?.length
     ? c.cards.map((x) => ({ title: x.title, sub: x.subtitle ?? x.eyebrow ?? "", tag: x.badge ?? "", to: x.url ?? "", d: FEATURE_CARDS[0].d }))
     : FEATURE_CARDS.map((x) => ({ ...x }));
   const why = c.badges?.length ? c.badges : WHY;
-  const ctaLabel = c.cta?.button?.label ?? "Start For Free";
-  const ctaUrl = c.cta?.button?.url;
-  const payments = c.payment_groups?.[0]?.items.length
-    ? c.payment_groups[0].items.map((i) => ({
-        name: i.label,
-        // eslint-disable-next-line @next/next/no-img-element
-        node: PAYMENTS.find((p) => p.name.toLowerCase() === i.label.toLowerCase())?.node ?? (i.image ? <img src={i.image} alt="" height={20} /> : <span>{i.label}</span>),
-      }))
-    : PAYMENTS;
-  const pageBySlug = new Map(mdPages.map((p) => [p.slug, p]));
-  const legal = [
-    ...LEGAL.map((l) => ({ ...l, label: pageBySlug.get(l.slug)?.title ?? l.label })),
-    ...mdPages.filter((p) => !LEGAL.some((l) => l.slug === p.slug)).map((p) => ({ slug: p.slug, label: p.title, href: `/legal?page=${encodeURIComponent(p.slug)}` })),
-  ];
   const openExternal = (u: string) => (u.startsWith("/") ? go(u) : window.open(u, "_blank", "noopener,noreferrer"));
+
+  const left = (
+    <>
+      <div className="fx-follow">
+        <button type="button" className="fx-landing" onClick={() => go("/lead27")}>
+          <span>Lead27 Landing Page</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </button>
+        <h4 className="fx-follow-h">Follow Us</h4>
+        <div className="fx-social">
+          {socials.map((s) =>
+            s.href ? (
+              <a key={s.key} data-net={s.key.toLowerCase()} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Lead27 on ${s.label}`} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></a>
+            ) : (
+              <span key={s.key} data-net={s.key.toLowerCase()} role="img" aria-label={s.label} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></span>
+            ),
+          )}
+        </div>
+      </div>
+      <div className="fx-cards">
+        {cards.map((x) => (
+          <button key={x.title} type="button" className="fx-card" onClick={() => x.to && (x.to === "apply" || x.to === "login" ? nav(x.to) : openExternal(x.to))}>
+            <span className="fx-card-ico"><Ico d={x.d} size={18} /></span>
+            <span className="fx-card-txt"><b>{x.title}</b><small>{x.sub}</small></span>
+            {x.tag && <span className="fx-tag">{x.tag}</span>}
+          </button>
+        ))}
+      </div>
+      <a className="fx-mail" href="mailto:contact@lead27.com">
+        <Ico d="M4 6h16v12H4zM4 7l8 6 8-6" size={18} /> contact@lead27.com
+      </a>
+      <Link className="fx-recog" href="/company/recognition" aria-label="View Our Recognition"><span className="fx-recog-ico" aria-hidden="true"><Ico d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9 7 22l5-3 5 3-1.5-8.1" size={16} /></span><span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span></Link>
+    </>
+  );
+  const right = (
+    <>
+      <h4 className="fx-head">Why Lead27</h4>
+      <div className="fx-why">
+        {why.map((w) => (
+          <div key={w} className="fx-why-card"><Ico d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3" /> {w}</div>
+        ))}
+      </div>
+      <div className="fx-pill"><i aria-hidden="true" /> Free Plan Available</div>
+    </>
+  );
+
   return (
     <footer className="fx">
       <Particles />
       <div className="fx-banner"><span>{c.brand?.banner ?? c.cta?.heading ?? "Find Better Leads In One Place"}</span></div>
       <div className="lpx-container fx-inner">
-        <div className="fx-top">
-          <div className="fx-brand">
-            <div className="fx-logo">
-              <span className="fx-logo-mark">L</span>
-              <span className="fx-logo-name">{c.brand?.name ?? "Lead27"}</span>
-            </div>
-            <p className="fx-desc">{c.brand?.description ?? "AI-powered lead generation and prospect intelligence for modern sales teams."}</p>
-            <div className="fx-social">
-              {socials.map((s) =>
-                s.href ? (
-                  <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`Lead27 on ${s.label}`} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></a>
-                ) : (
-                  <span key={s.key} role="img" aria-label={s.label} title={s.label} style={{ "--brand": s.color } as React.CSSProperties}><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg></span>
-                ),
-              )}
-            </div>
-            <div className="fx-cards">
-              {cards.map((x) => (
-                <button key={x.title} type="button" className="fx-card" onClick={() => x.to && (x.to === "apply" || x.to === "login" ? nav(x.to) : openExternal(x.to))}>
-                  <span className="fx-card-ico"><Ico d={x.d} size={18} /></span>
-                  <span className="fx-card-txt"><b>{x.title}</b><small>{x.sub}</small></span>
-                  {x.tag && <span className="fx-tag">{x.tag}</span>}
-                </button>
-              ))}
-            </div>
-            <Link className="fx-mail" href="/product/contact">
-              <Ico d="M4 6h16v12H4zM4 7l8 6 8-6" size={18} /> Contact The Lead27 Team
-            </Link>
-            <Link className="fx-recog" href="/recognition" aria-label="View Our Recognition"><span className="fx-recog-ico" aria-hidden="true"><Ico d="M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 13.9 7 22l5-3 5 3-1.5-8.1" size={16} /></span><span className="fx-recog-txt"><small>Recognition</small><b>View Our Recognition</b></span></Link>
-            {leftExtra && <div className="fx-left-extra"><FootSection s={leftExtra} go={go} /></div>}
-          </div>
-
-          <div className="fx-mid">
-            {cols.map((c, i) => (
-              <div key={i} className="fx-col">{c.map((s) => <FootSection key={s.label} s={s} go={go} />)}</div>
-            ))}
-          </div>
-
-          <div className="fx-side">
-            <h4 className="fx-head">Why Lead27</h4>
-            <div className="fx-why">
-              {why.map((w) => (
-                <div key={w} className="fx-why-card"><Ico d="M22 11.1V12a10 10 0 1 1-5.9-9.1M22 4 12 14l-3-3" /> {w}</div>
-              ))}
-            </div>
-            <div className="fx-pill"><i aria-hidden="true" /> Free Plan Available</div>
-            <button type="button" className="fx-cta" onClick={() => (ctaUrl ? openExternal(ctaUrl) : onEnter("apply"))}>{ctaLabel} <Ico d="M7 17 17 7M8 7h9v9" size={15} /></button>
-            <div className="fx-sec">
-              <h4 className="fx-head">Company</h4>
-              <ul className="fx-list">
-                {company.map((l) => (
-                  <li key={l.href}><a href={l.href} onClick={(e) => { e.preventDefault(); go(l.href); }}>{l.label}</a></li>
-                ))}
-                <li><a href={LOGIN_URL} onClick={(e) => { e.preventDefault(); onEnter("login"); }}>Sign In</a></li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {rest.length > 0 && (
-          <div className="fx-bottom-grid">
-            {rest.map((s) => <FootSection key={s.label} s={s} go={go} />)}
+        <FooterFlow left={left} right={right} groups={section1} go={go} />
+        {section2.length > 0 && (
+          <div className="fx-s2">
+            {section2.map((s) => <FootSection key={s.label} s={s} go={go} />)}
           </div>
         )}
       </div>
 
-      <div className="fx-bar">
-        <div className="lpx-container fx-bar-in">
-          <div className="fx-copy">
-            {c.brand?.copyright ? withYear(c.brand.copyright) : <>© <Year /> Lead27. All Rights Reserved.</>}
-            <span className="fx-made">Made With <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a></span>
-          </div>
-          <div className="fx-pay" aria-label={c.payment_groups?.[0]?.title ?? "Accepted payment methods"}>
-            {payments.map((p) => <span key={p.name} className="fx-pay-card" title={p.name} role="img" aria-label={p.name}>{p.node}</span>)}
-          </div>
-          <nav className="fx-legal" aria-label="Legal">
-            {[...legal.map((l) => [l.label, l.href]), ["Explore All Pages", "/site-map"]].map(([l, h]) => (
-              <a key={h} href={h} onClick={(e) => { e.preventDefault(); go(h); }}>{l}</a>
-            ))}
-            <a href={LOGIN_URL} onClick={(e) => { e.preventDefault(); onEnter("login"); }}>Sign In</a>
-          </nav>
-        </div>
-      </div>
+      <FooterBar go={go} />
     </footer>
   );
 }
+
 
 /* ---------- workflow ---------- */
 const STEPS = [{ title: "Define Your Search" }, { title: "Build The Bigger Picture" }, { title: "Take The Next Step" }];
@@ -924,7 +965,7 @@ const FEATURES = [
   { kind: "outreach", number: "03", kicker: "OUTREACH", title: "Start The Next Conversation.", description: "Prepare personalized emails and follow-ups in a shared workspace.", points: ["Personalized drafts & email threads", "My Leads organisation & CSV export"], cta: "Create Your Workspace", alt: "Lead27 email conversations and reply workspace" },
 ] as const;
 
-export function FeatureList({ onEnter, onDemo }: { onEnter: Go; onDemo: () => void }) {
+export function FeatureList({ onDemo }: { onEnter: Go; onDemo: () => void }) {
   return (
     <>
       <section className="ls-section" data-section="features" id="features">
@@ -951,19 +992,18 @@ export function FeatureList({ onEnter, onDemo }: { onEnter: Go; onDemo: () => vo
                     </li>
                   ))}
                 </ul>
-                <button className="ls-text-link" onClick={() => (f.kind === "enrichment" ? onDemo() : onEnter("apply"))}>
+                {f.kind === "enrichment" && <button className="ls-text-link" onClick={onDemo}>
                   {f.cta}{" "}
                   <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M5 12h14M13 6l6 6-6 6" />
                   </svg>
-                </button>
+                </button>}
                 {f.kind !== "enrichment" && <p style={{ marginTop: 8, fontSize: 12 }}>Create a free account to get started.</p>}
               </div>
               <div className={`ls-media-stage ls-stage-${f.kind}`}>
                 <span className="ls-flat-backdrop" aria-hidden="true" />
                 <div className={`ls-media ls-media-${f.kind}`}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={MEDIA[f.kind]} alt={f.alt} loading="lazy" decoding="async" />
+                  <Dash kind={f.kind === "discovery" ? "search" : f.kind === "enrichment" ? "leads" : "outreach"} />
                 </div>
               </div>
             </article>
@@ -981,6 +1021,7 @@ function Showcase({ onEnter, onContact }: { onEnter: Go; onContact: () => void }
   return (
     <>
       <HomeHero onEnter={onEnter} onWatchDemo={toDemo} />
+      <HomeAwards />
       <Rise><SourcesShowcase /></Rise>
       <Rise><EnrichmentDemo /></Rise>
       <Rise tilt={5}><ProductStage src={MEDIA.video} poster={MEDIA.poster} /></Rise>
@@ -1124,7 +1165,7 @@ export function ContactSection() {
 /* ---------- page ---------- */
 
 export type ShellApi = { onEnter: Go; go: (url: string) => void; contact: () => void };
-export function LandingShell({ menu, page = "home", children, footer }: { menu: SiteMenu; page?: string; children: (api: ShellApi) => ReactNode; footer?: (api: ShellApi) => ReactNode }) {
+export function LandingShell({ menu, page = "home", children, footer, faq }: { menu: SiteMenu; page?: string; children: (api: ShellApi) => ReactNode; footer?: (api: ShellApi) => ReactNode; faq?: ReactNode }) {
   const router = useRouter();
   const { theme, toggleTheme } = useTheme();
   const [active, setActive] = useState(page);
@@ -1171,14 +1212,15 @@ export function LandingShell({ menu, page = "home", children, footer }: { menu: 
     }, 200);
   }, []);
 
+  const pub = usePub();
   const go = useCallback(
     (url: string) => {
       const id = url.startsWith("/#") ? url.slice(2) : null;
       if (id && document.querySelector(`[data-section="${id}"]`)) scrollTo(id);
-      else if (url.startsWith("/")) router.push(url);
+      else if (url.startsWith("/")) router.push(pub(url));
       else window.location.assign(url);
     },
-    [scrollTo, router],
+    [scrollTo, router, pub],
   );
 
   const contact = () => {
@@ -1192,10 +1234,11 @@ export function LandingShell({ menu, page = "home", children, footer }: { menu: 
 
       <div className="relative">{children({ onEnter, go, contact })}</div>
 
+      {faq}
+
       {footer ? footer({ onEnter, go, contact }) : <Footer onEnter={onEnter} go={go} menu={menu} />}
 
-      {/* Scroll up/down toggle is global: see ScrollToggle in app/layout.tsx. */}
-    </div>
+      </div>
   );
 }
 
@@ -1217,6 +1260,7 @@ export default function Landing({ menu }: { menu: SiteMenu }) {
             </div>
           </Rise>
           <Rise><ContactSection /></Rise>
+          <StickyCta />
         </div>
       )}
     </LandingShell>
@@ -1229,7 +1273,8 @@ export function SiteFooter({ menu }: { menu: SiteMenu }) {
   const onEnter: Go = useCallback((to) => {
     window.location.assign(to === "login" ? LOGIN_URL : SIGNUP_URL);
   }, []);
-  const go = useCallback((url: string) => (url.startsWith("/") ? router.push(url) : window.location.assign(url)), [router]);
+  const pub = usePub();
+  const go = useCallback((url: string) => (url.startsWith("/") ? router.push(pub(url)) : window.location.assign(url)), [router, pub]);
   return (
     <div className="lpx ls-page relative">
       <Footer onEnter={onEnter} go={go} menu={menu} />

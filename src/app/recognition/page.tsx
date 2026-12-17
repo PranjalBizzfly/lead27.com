@@ -6,9 +6,10 @@ import "./recognition.css";
 import { verifiedAwards, recognitionPlatforms, recognitionThemes } from "@/content/recognition";
 import { AwardBadge, Medallion } from "@/components/recognition/AwardBadge";
 import { RecognitionSection } from "@/components/recognition/RecognitionSection";
+import { PageFaq } from "@/components/PageFaq";
 
 export const metadata: Metadata = {
-  title: "Recognition",
+  title: { absolute: "Recognition | Lead27" },
   description: "Awards and recognition for Lead27. Verified awards are published here once received, along with the review platforms where Lead27 may be reviewed.",
   alternates: { canonical: "/company/recognition" },
 };
@@ -128,6 +129,7 @@ export default function RecognitionPage() {
           </div>
         </div>
       </section>
+      <PageFaq path="/recognition" />
     </div>
   );
 }

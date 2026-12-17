@@ -5,6 +5,7 @@
 // Community, Insights, Company). The footer, the search palette and the site-map directory all use the
 // same groups (via `directory`), and every page belongs to exactly one of them.
 import { nav } from "./nav";
+import { ABOUT_HREFS } from "./about-menu";
 import { pages, categories } from "./pages";
 import type { CategoryKey } from "./types";
 
@@ -87,7 +88,8 @@ function buildSections(groups: MenuGroup[]): MenuGroup[] {
   // Pages already inside a content dropdown (e.g. Conference → About) are not repeated under Company:
   // each page has one place in the header, matching its address.
   const owned = rest.flatMap((g) => g.children.map((c) => c.href));
-  const elsewhere = (href: string) => owned.some((h) => href === h || href.startsWith(h + "/"));
+  // /about has its own top-level header link, so it is not repeated in any dropdown either.
+  const elsewhere = (href: string) => ABOUT_HREFS.has(href) || href === "/about" || owned.some((h) => href === h || href.startsWith(h + "/"));
   const columns = corp.flatMap((g) => {
     const own = g.children.filter((c) => !elsewhere(c.href));
     if (!own.length) return [];
@@ -160,7 +162,7 @@ function buildCategoryDirectory(): DirSection[] {
         { label: "Features", href: "/product/features" },
         { label: "Workflow", href: "/product/workflow" },
         { label: "Pricing", href: "/product/pricing" },
-        { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee" },
+        { label: "Fair Pricing", href: "/pricing/fair-price-guarantee" },
         { label: "FAQs", href: "/product/faq" },
         { label: "Contact", href: "/product/contact" },
       ],

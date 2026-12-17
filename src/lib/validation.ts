@@ -3,6 +3,7 @@
  * Every rule trims the value first. Messages are sentence case, plain words.
  */
 import { DEFAULT_COUNTRY, findCountry } from "./countries";
+import { dateError, timeError } from "./demo";
 
 export type Values = Record<string, unknown>;
 export type Errors = Record<string, string>;
@@ -10,7 +11,7 @@ type Rule = (value: string, all: Values) => string | null;
 
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-export const TOPICS = ["General", "Conference", "Partnership", "Press", "Website"] as const;
+export const TOPICS = ["General", "Conference", "Partnership", "Press", "Website", "Other"] as const;
 
 const NAME_RE = /^[\p{L}][\p{L}\p{M} '.\-]*$/u;
 const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -35,6 +36,8 @@ export const rules = {
     if (!/^\d+$/.test(v)) return "Use digits only.";
     const c = findCountry(s(all.country) || DEFAULT_COUNTRY);
     if (!c) return "Please choose a country code.";
+    // Indian mobile numbers start with 6, 7, 8 or 9 (0-5 are landline/service ranges and are never valid mobiles).
+    if (c.iso2 === "IN" && !/^[6-9]/.test(v)) return "Indian mobile numbers start with 6, 7, 8 or 9.";
     const range = c.minLen === c.maxLen ? `${c.minLen}` : `${c.minLen} to ${c.maxLen}`;
     if (v.length < c.minLen || v.length > c.maxLen) return `Enter a ${range} digit number for ${c.name}, without the country code.`;
     return null;
@@ -46,6 +49,8 @@ export const rules = {
   },
   website: (v) => (v && (v.length > 200 || !URL_RE.test(v)) ? "Enter a valid website, like company.com." : null),
   topic: (v) => ((TOPICS as readonly string[]).includes(v) ? null : "Please choose a topic."),
+  // Shown only when the topic is "Other": the visitor says what the enquiry is about.
+  topicOther: (v, all) => (s(all.topic) !== "Other" ? null : !v ? "Please tell us what this is about." : v.length > 80 ? "Keep this to 80 characters or fewer." : null),
   message: (v) => {
     if (!v) return "Please enter a message.";
     if (v.length < 10) return "Message must be at least 10 characters.";
@@ -53,13 +58,17 @@ export const rules = {
     return null;
   },
   optionalMessage: (v) => (v.length > 2000 ? "Message must be 2000 characters or fewer." : v && v.length < 10 ? "Message must be at least 10 characters." : null),
+  companyRequired: (v): string | null => (!v ? "Please enter your company name." : v.length > 120 ? "Company name must be 120 characters or fewer." : /[\p{L}\p{N}]/u.test(v) ? null : "Enter a valid company name."),
+  date: (v) => dateError(v),
+  time: (v) => timeError(v),
   consent: (v) => (v === "yes" ? null : "Please agree to the privacy terms to continue."),
 } satisfies Record<string, Rule>;
 
 /** Field name to rule, per form. Order matters: it is the focus order on submit. */
 export const schemas = {
-  contact: { name: rules.name, email: rules.email, phone: rules.phone, country: rules.country, organisation: rules.company, topic: rules.topic, message: rules.message, consent: rules.consent },
+  contact: { name: rules.name, email: rules.email, phone: rules.phone, country: rules.country, organisation: rules.company, topic: rules.topic, topicOther: rules.topicOther, message: rules.message, consent: rules.consent },
   access: { name: rules.name, email: rules.email, phone: rules.phone, country: rules.country, company: rules.company, message: rules.optionalMessage },
+  demo: { name: rules.name, email: rules.email, phone: rules.phone, country: rules.country, company: rules.companyRequired, date: rules.date, time: rules.time, message: rules.optionalMessage },
 } satisfies Record<string, Record<string, Rule>>;
 
 export type SchemaName = keyof typeof schemas;

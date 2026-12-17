@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Plus_Jakarta_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import { InnerHeader } from "@/components/InnerHeader";
@@ -6,14 +7,19 @@ import { buildSiteMenu } from "@/content/menu";
 import "./landing-header.css";
 import "./landing.css";
 import "./footer-recognition.css";
+import "./footer-standard.css";
 import { SiteFooter } from "@/components/landing/Landing";
 import { SiteChrome } from "@/components/SiteChrome";
 import { site } from "@/content/site";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { ScrollToggle } from "@/components/ScrollToggle";
+import { AskMe } from "@/components/AskMe";
+import { BookDemo } from "@/components/BookDemo";
+import { SiteOffer } from "@/components/landing/lead27/SiteOffer";
 import { TRACKING_SCRIPT } from "@/lib/salesforge/tracking-script";
 import { MASTER_DASHBOARD } from "@/content/master-dashboard";
 import { MdThemeSync } from "@/components/md/MdThemeSync";
+import { PublicPathProvider } from "@/lib/public-path";
+import { publicPathMap } from "@/content/urls";
 
 const jakarta = Plus_Jakarta_Sans({ variable: "--font-jakarta", subsets: ["latin"], display: "swap" });
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"], display: "swap" });
@@ -36,12 +42,12 @@ const orgJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={`${jakarta.variable} ${inter.variable} antialiased`}>
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${jakarta.variable} ${inter.variable} antialiased`}>
       <head>
         {/* Pre-paint theme stamp (same key as lead27.com): dark by default, honours the saved toggle. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){var t="dark";try{var s=localStorage.getItem("leadgen-theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`,
+            __html: `(function(){var t="light";try{var s=localStorage.getItem("leadgen-theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`,
           }}
         />
         {/* Master Dashboard: starting light/dark mode, then the one connector tag (Help + Our Other Products + site content). */}
@@ -62,12 +68,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip To Content
         </a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }} />
+        <PublicPathProvider map={publicPathMap}>
         <SiteChrome><InnerHeader menu={buildSiteMenu()} /></SiteChrome>
         <main id="main" className="flex-1">{children}</main>
         <SiteChrome><SiteFooter menu={buildSiteMenu()} /></SiteChrome>
         <ScrollToTop />
-        <ScrollToggle />
         <MdThemeSync />
+        <Suspense fallback={null}><SiteOffer /></Suspense>
+        <AskMe />
+        <BookDemo />
+        </PublicPathProvider>
       </body>
     </html>
   );

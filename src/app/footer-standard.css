@@ -1,0 +1,136 @@
+/* Footer layout: website header & footer standard v1.0.9.
+   Section 1  = fixed left items + fixed right items + every link group flowing across six columns (FooterFlow).
+   Section 2  = the corporate groups in five CSS columns (a group is never split).
+   Bottom bar = row 1: WE ACCEPT + cards (centred) · divider · row 2: copyright | Made with mengo.si | four links. */
+
+/* ---------- section 1 ---------- */
+.ls-page footer.fx > .lpx-container.fx-inner,
+footer.fx > .lpx-container.fx-inner { padding-top: 104px; padding-bottom: 0; }
+
+.fx-top { position: relative; display: grid; grid-template-columns: minmax(292px, 1.15fr) minmax(0, 4fr) minmax(220px, .95fr); align-items: start; padding-bottom: 40px; }
+.fx-brand { min-width: 0; align-self: stretch; padding-right: 32px; border-right: 1px solid var(--border); }
+.fx-mid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; align-self: stretch; padding: 0 28px; border-right: 1px solid var(--border); min-width: 0; }
+.fx-side { min-width: 0; padding-left: 32px; }
+.fx-fixed { display: flow-root; }
+.fx-fixed + .fx-fcol { margin-top: 36px; }
+.fx-fcol { display: flex; flex-direction: column; min-width: 0; }
+.fx-fcol > .fx-sec + .fx-sec { margin-top: 36px; }
+.fx-side .fx-cta { margin-bottom: 0; }
+.fx-tok { display: flow-root; }
+.fx-measure { position: absolute; left: 0; top: 0; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+
+/* Group heading: the same in section 1, section 2 and "Why {brand}". */
+.fx-head { position: relative; margin: 0 0 16px; padding-bottom: 10px; border-bottom: 1px solid var(--border); font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.fx-head::after { content: ""; position: absolute; left: 0; bottom: -1px; width: 24px; height: 2px; border-radius: 2px; background: var(--primary); }
+.fx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0; }
+.fx-list li { display: block; font-size: 13px; line-height: 21px; }
+.fx-list a, .fx-list span { font-size: 13px; line-height: 21px; font-weight: 400; color: var(--text-muted); transition: color .15s; }
+.fx-list a:hover { color: var(--primary); }
+/* Group button: "All {Section}", one line, cut with an ellipsis past 200px, the same on every group. */
+.fx-all { display: block; box-sizing: border-box; width: fit-content; max-width: 200px; height: 28px; margin-top: 12px; padding: 0 12px; border-radius: 999px; font-size: 11px; font-weight: 600; line-height: 26px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 60%, transparent); background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.fx-all:hover { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+
+/* Follow Us: one fixed design on every website. */
+.fx-follow { margin-top: 24px; }
+.fx-follow-h { margin: 0 0 14px; font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text); }
+.fx-social { display: flex; flex-wrap: nowrap; gap: 10px; }
+.fx-social > * { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; border: 0; box-shadow: none; color: #fff; background: var(--brand, #475569); transition: transform .2s ease, filter .2s ease; }
+.fx-social > a:hover { transform: translateY(-2px); filter: brightness(1.14); }
+.fx-social > [data-net="facebook"] { background: #1877f2; }
+.fx-social > [data-net="instagram"] { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5); }
+.fx-social > [data-net="linkedin"] { background: #0a66c2; }
+.fx-social > [data-net="x"] { background: #000; border: 1px solid rgb(255 255 255 / .18); }
+.fx-social > [data-net="youtube"] { background: #f00; }
+.fx-social svg { width: 20px; height: 20px; }
+
+/* ---------- section 2 ---------- */
+.fx-s2 { column-count: 5; column-gap: 40px; column-fill: balance; padding: 40px 0 48px; border-top: 1px solid var(--border); }
+.fx-s2 > .fx-sec { break-inside: avoid; margin: 0 0 32px; }
+
+/* ---------- bottom bar ---------- */
+.fx-bar { position: relative; z-index: 1; border-top: 0; }
+.fx-bar-1 { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 16px; padding-top: 14px; padding-bottom: 14px; }
+.fx-accept { font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+.fx-pay { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.fx-bar-2 { border-top: 1px solid var(--border); }
+.fx-bar-2-in { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px 24px; padding-top: 14px; padding-bottom: 14px; font-size: 13px; line-height: 18px; color: var(--text-muted); }
+.fx-copy { justify-self: start; }
+.fx-made { justify-self: center; color: var(--text-muted); }
+.fx-made a { color: var(--primary); text-decoration: underline; text-underline-offset: 3px; }
+.fx-legal { justify-self: end; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.fx-legal a { font-size: 13px; color: var(--text-muted); }
+.fx-legal a:hover { color: var(--text); }
+.fx-dot { color: var(--text-muted); opacity: .7; }
+
+/* The floating scroll button (bottom right) never covers the bar: side room on wide screens, bottom room on small ones. */
+@media (min-width: 901px) { .fx-bar-1, .fx-bar-2-in { padding-left: 88px; padding-right: 88px; } }
+@media (max-width: 900px) { .fx-bar-2-in { padding-bottom: 76px; } }
+
+/* ---------- smaller widths ---------- */
+/* Under 1280px: the fixed left and right items sit first, then the groups flow into two balanced columns. */
+@media (max-width: 1279px) {
+  .fx-top { grid-template-columns: 1fr 1fr; gap: 40px 48px; }
+  .fx-brand { padding-right: 0; border-right: 0; }
+  .fx-side { padding-left: 0; }
+  .fx-mid { grid-column: 1 / -1; grid-row: 2; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; padding: 36px 0 0; border-right: 0; border-top: 1px solid var(--border); }
+}
+@media (max-width: 1099px) { .fx-s2 { column-count: 3; } }
+@media (max-width: 640px) {
+  .fx-top { grid-template-columns: 1fr; gap: 36px; }
+  .fx-brand { order: 1; }
+  .fx-side { order: 2; }
+  .fx-mid { order: 3; grid-row: auto; grid-template-columns: 1fr; }
+  .fx-s2 { column-count: 1; }
+  .fx-s2 > .fx-sec:last-child { margin-bottom: 0; }
+  .fx-bar-2-in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .fx-copy, .fx-made, .fx-legal { justify-self: center; justify-content: center; }
+  .fx-legal { order: 1; }
+  .fx-copy { order: 2; }
+  .fx-made { order: 3; }
+}
+@media (min-width: 641px) and (max-width: 900px) {
+  .fx-bar-2-in { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .fx-copy, .fx-made, .fx-legal { justify-self: center; justify-content: center; }
+  .fx-legal { order: 1; }
+  .fx-copy { order: 2; }
+  .fx-made { order: 3; }
+}
+
+/* Payment tiles: 62x36 rounded cards, brand-coloured where the mark needs it. */
+.fx-pay { gap: 12px; }
+.fx-pay-card { width: 62px; height: 36px; border-radius: 8px; }
+
+/* /lead27 footer: the shared bottom bar uses the same full-width gutters as the home footer. */
+.l7f .fx-bar .lpx-container { max-width: none; width: 100%; margin: 0; padding-left: clamp(16px, 3vw, 56px); padding-right: clamp(16px, 3vw, 56px); }
+
+/* Stay Connected: sits right under the Help Center card */
+.fx-follow { margin-top: 18px; padding: 18px 18px 16px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--brand-blue) 30%, var(--border, rgb(128 128 128 / .3))); background: linear-gradient(150deg, color-mix(in srgb, var(--brand-blue) 12%, transparent), color-mix(in srgb, var(--brand-teal) 8%, transparent)); }
+.fx-follow-h { margin: 0 0 6px; font-size: 13px; letter-spacing: .1em; background: var(--brand-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.fx-follow-p { margin: 0 0 14px; font-size: 13.5px; line-height: 1.55; color: var(--text-muted, inherit); }
+.fx-social { flex-wrap: wrap; }
+.fx-social > * { background: var(--brand-grad) !important; border: 0 !important; box-shadow: 0 8px 18px -10px var(--brand-indigo); }
+.fx-social > a:hover { transform: translateY(-3px); filter: brightness(1.12); }
+.fx-social > a:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 3px; }
+.fx-follow .fx-social { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.fx-follow .fx-social > * { width: 100%; height: 42px; }
+/* Social icons keep each network's real brand colour (overrides the Lead27 gradient above). */
+.fx-social > [data-net="facebook"] { background: #1877f2 !important; }
+.fx-social > [data-net="instagram"] { background: linear-gradient(45deg, #feda75, #fa7e1e, #d62976, #962fbf, #4f5bd5) !important; }
+.fx-social > [data-net="linkedin"] { background: #0a66c2 !important; }
+.fx-social > [data-net="x"] { background: #000 !important; border: 1px solid rgb(255 255 255 / .22) !important; }
+.fx-social > [data-net="youtube"] { background: #f00 !important; }
+.fx-social > [data-net="facebook"], .fx-social > [data-net="linkedin"], .fx-social > [data-net="youtube"] { box-shadow: 0 8px 18px -10px currentColor; }
+
+/* Follow Us: plain heading + one row of brand-coloured icons (no card); landing-page button sits above. */
+.fx-follow { margin-top: 24px; padding: 0; border: 0; border-radius: 0; background: none; }
+.fx-follow-h { margin: 0 0 14px; font-size: 11px; line-height: 15px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: none; -webkit-background-clip: border-box; background-clip: border-box; -webkit-text-fill-color: currentColor; color: var(--text); }
+.fx-follow .fx-social { display: flex; flex-wrap: nowrap; gap: 10px; }
+.fx-follow .fx-social > * { flex: none; width: 44px; height: 44px; box-shadow: none; }
+.fx-landing { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 48px; margin: 0 0 20px; padding: 0 18px; border: 0; border-radius: 12px; font: inherit; font-size: 14.5px; font-weight: 700; color: #fff; cursor: pointer; background: var(--brand-grad); box-shadow: 0 12px 26px -14px var(--brand-indigo); transition: transform .2s ease, box-shadow .2s ease; }
+.fx-landing svg { transition: transform .2s ease; }
+.fx-landing:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px var(--brand-indigo); }
+.fx-landing:hover svg { transform: translateX(4px); }
+.fx-landing:focus-visible { outline: 2px solid var(--brand-teal); outline-offset: 3px; }
+.fx-follow .fx-social { display: grid; grid-template-columns: repeat(5, minmax(0, 44px)); gap: 8px; justify-content: start; }
+.fx-follow .fx-social > * { width: 100%; }
+.fx-follow { margin-top: 0; }

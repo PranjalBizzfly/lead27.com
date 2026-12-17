@@ -11,5 +11,7 @@ for (const section of buildSiteMenu().sectionPages) {
 }
 const toInternal = new Map([...toPublic].map(([internal, pub]) => [pub, internal]));
 
+/** Every internal path whose public URL differs, for client-side link resolution (see lib/public-path). */
+export const publicPathMap: Record<string, string> = Object.fromEntries(toPublic);
 export const publicPath = (path: string) => toPublic.get(path) ?? path;
 export const internalPath = (path: string) => toInternal.get(path);

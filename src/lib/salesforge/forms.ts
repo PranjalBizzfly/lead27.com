@@ -26,6 +26,12 @@ export const SALESFORGE_FORMS: Record<string, FormEntry> = {
     fields: { name: "name", phone: "phone", email: "email", notes: "message" },
     extras: ["topic", "organisation"],
   },
+  // Book a Demo popup -> POST /api/book-demo
+  "book-demo": {
+    name: "Book a demo",
+    fields: { name: "name", phone: "phone", email: "email", notes: "message" },
+    extras: ["company", "preferred_time"],
+  },
   // Request-access form on the home page / landing -> POST /api/access-request
   "access-request": {
     name: "Request access",

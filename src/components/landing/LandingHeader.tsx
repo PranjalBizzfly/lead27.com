@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, type MotionValue } from "motion/react";
 import type { MenuGroup, SiteMenu } from "@/content/menu";
 import { MobileDrawer } from "@/components/MobileDrawer";
+import { openBookDemo } from "@/lib/demo";
+import { ABOUT_MENU } from "@/content/about-menu";
 import { useMdSocials, useSiteContent, type MdLink } from "@/lib/master-dashboard";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -42,7 +44,7 @@ const START_HERE: (Link & { group: string })[] = [
   { label: "Features", href: "/product/features", group: "Product" },
   { label: "Workflow", href: "/product/workflow", group: "Product" },
   { label: "Pricing", href: "/product/pricing", group: "Product" },
-  { label: "Fair Price Guarantee", href: "/pricing/fair-price-guarantee", group: "Product" },
+  { label: "Fair Pricing", href: "/pricing/fair-price-guarantee", group: "Product" },
   { label: "FAQ", href: "/product/faq", group: "Product" },
   { label: "Contact", href: "/product/contact", group: "Product" },
   { label: "Site Map", href: "/site-map", group: "Company" },
@@ -124,8 +126,12 @@ function SearchPalette({ open, onClose, go, index }: { open: boolean; onClose: (
     return index.filter((r) => words.every((w) => (r.label + " " + r.group).toLowerCase().includes(w))).slice(0, 40);
   }, [term, index]);
   useEffect(() => {
-    if (open) setTimeout(() => inputRef.current?.focus(), 30);
-  }, [open]);
+    if (!open) return;
+    const t = setTimeout(() => inputRef.current?.focus(), 30);
+    const esc = (e: globalThis.KeyboardEvent) => e.key === "Escape" && onClose();
+    document.addEventListener("keydown", esc);
+    return () => { clearTimeout(t); document.removeEventListener("keydown", esc); };
+  }, [open, onClose]);
   const pick = (href: string) => {
     onClose();
     setQ("");
@@ -168,6 +174,7 @@ function SearchPalette({ open, onClose, go, index }: { open: boolean; onClose: (
                   } else if (e.key === "Enter" && results[sel]) pick(results[sel].href);
                 }}
               />
+              <button type="button" className="hx-palette-close" onClick={onClose} aria-label="Close search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button>
               <kbd>Esc</kbd>
             </div>
             <div className="hx-palette-body">
@@ -227,6 +234,23 @@ export function LandingHeader({
   const routePath = usePathname();
   const pathname = pathnameProp ?? (routePath && routePath !== "/" ? routePath : undefined);
   const [dropdown, setDropdown] = useState<string | null>(null);
+  // Dropdowns open centred under their own nav item. If centring would push a wide one past the screen edge, shift it back inside (--hx-shift).
+  useLayoutEffect(() => {
+    if (!dropdown) return;
+    const fit = () => {
+      const wrap = document.querySelector<HTMLElement>(".hx-dd[data-open=true] .hx-mega-wrap");
+      if (!wrap) return;
+      wrap.style.setProperty("--hx-shift", "0px");
+      const r = wrap.getBoundingClientRect();
+      const m = 12;
+      const shift = r.left < m ? m - r.left : r.right > window.innerWidth - m ? window.innerWidth - m - r.right : 0;
+      wrap.style.setProperty("--hx-shift", shift + "px");
+    };
+    fit();
+    const t = window.setTimeout(fit, 30);
+    window.addEventListener("resize", fit);
+    return () => { window.clearTimeout(t); window.removeEventListener("resize", fit); };
+  }, [dropdown]);
   const [menu, setMenu] = useState(false);
   const [search, setSearch] = useState(false);
   const [accOpen, setAccOpen] = useState<string | null>(null);
@@ -276,8 +300,12 @@ export function LandingHeader({
   const mdNav = h.nav?.length ? h.nav : null;
   // Every page belongs to exactly one directory section, which is also exactly one header group.
   const activeGroup = pathname ? (siteMenu.sectionPages ?? siteMenu.directory).find((d) => d.pages.some((p) => p.href === pathname || `/${d.label.toLowerCase()}${p.href}` === pathname))?.label : undefined;
+  const ABOUT_HREF = "/about";
+  const aboutActive = !!pathname && /(^|\/)about(\/|$)/.test(pathname);
   const pricingActive = pathname ? pathname === PRICING_HREF || pathname.startsWith("/pricing/") : active === "pricing";
-  const groupActive = (g: Group) => !pricingActive && (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
+  // The Contact page lives at /company/contact, so it must light up Contact, not the Company menu it sits under.
+  const contactActive = pathname === "/contact" || pathname === "/company/contact" || pathname === "/product/contact";
+  const groupActive = (g: Group) => !pricingActive && !contactActive && !aboutActive && (pathname ? g.label === activeGroup : g.children.some((c) => c.href === `/#${active}` || c.href === `/product/${active}`));
 
   return (
     <header className="hx" data-scrolled={scrolled}>
@@ -303,7 +331,7 @@ export function LandingHeader({
                 return <button key={item.label} type="button" className="hx-link" data-active={!!item.url && pathname === item.url} onClick={() => openLink(item)}>{item.label}</button>;
               const open = dropdown === item.label;
               return (
-                <div key={item.label} className="hx-dd" data-single="true" onMouseEnter={() => openDd(item.label)} onMouseLeave={closeDd}>
+                <div key={item.label} className="hx-dd" data-open={dropdown === item.label} data-single="true" onMouseEnter={() => openDd(item.label)} onMouseLeave={closeDd}>
                   <button type="button" className="hx-link" aria-expanded={open} aria-haspopup="true" onClick={() => setDropdown(open ? null : item.label)}>
                     {item.label}
                     <Chevron open={open} />
@@ -328,10 +356,35 @@ export function LandingHeader({
           <button type="button" className="hx-link" data-active={!pathname && active === "home"} onClick={onHome}>
             Home
           </button>
+          <div className="hx-dd" data-open={dropdown === "About"} data-single="false" onMouseEnter={() => openDd("About")} onMouseLeave={closeDd}>
+            <button type="button" className="hx-link" data-active={aboutActive} aria-expanded={dropdown === "About"} aria-haspopup="true" onClick={() => setDropdown(dropdown === "About" ? null : "About")}>
+              About
+              <Chevron open={dropdown === "About"} />
+            </button>
+            <AnimatePresence>
+              {dropdown === "About" && (
+                <div className="hx-mega-wrap">
+                  <motion.div className="hx-mega hx-about" style={{ "--cols": ABOUT_MENU.length } as React.CSSProperties} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }} transition={{ duration: 0.18, ease: EASE }}>
+                    {ABOUT_MENU.map((col) => (
+                      <div key={col.title} className="hx-mega-col">
+                        <p className="hx-mega-cap">{col.title}</p>
+                        <div className="hx-mega-links hx-desc">
+                          {col.links.map((l) => (
+                            <button key={l.href} type="button" onClick={() => nav(l.href)}><b>{l.label}</b><small>{l.note}</small></button>
+                          ))}
+                        </div>
+                        <button type="button" className="hx-mega-all hx-mega-foot" onClick={() => nav(col.foot.href)}>{col.foot.label} <Arrow /></button>
+                      </div>
+                    ))}
+                  </motion.div>
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
           {DESKTOP_GROUPS.map((g) => {
             const open = dropdown === g.label;
             return (
-              <div key={g.label} className="hx-dd" data-single={megaColumns(g).length === 1} onMouseEnter={() => openDd(g.label)} onMouseLeave={closeDd}>
+              <div key={g.label} className="hx-dd" data-open={dropdown === g.label} data-single={megaColumns(g).length === 1} onMouseEnter={() => openDd(g.label)} onMouseLeave={closeDd}>
                 <button type="button" className="hx-link" data-active={groupActive(g)} aria-expanded={open} aria-haspopup="true" onClick={() => setDropdown(open ? null : g.label)}>
                   {g.label}
                   <Chevron open={open} />
@@ -366,14 +419,16 @@ export function LandingHeader({
           <button type="button" className="hx-link" data-active={pricingActive} aria-current={pricingActive ? "page" : undefined} onClick={() => nav(PRICING_HREF)}>
             Pricing
           </button>
+          <button type="button" className="hx-link" data-active={contactActive} aria-current={contactActive ? "page" : undefined} onClick={() => nav("/contact")}>
+            Contact
+          </button>
           </>)}
         </nav>
 
         <div className="hx-actions">
-          <button type="button" className="hx-search" onClick={() => setSearch(true)} aria-label="Search pages (press /)">
+          <button type="button" className="hx-outline hx-demo" onClick={openBookDemo}>Book a Demo</button>
+          <button type="button" className="hx-search" onClick={() => setSearch(true)} aria-label="Search pages (press /)" title="Search (press /)" aria-haspopup="dialog" aria-expanded={search}>
             <SearchIcon />
-            <span className="hx-search-label">{h.search_placeholder ?? "Search"}</span>
-            <kbd>/</kbd>
           </button>
           <button type="button" className="hx-icon" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}>
             {theme === "dark" ? <Sun /> : <Moon />}
@@ -401,10 +456,7 @@ export function LandingHeader({
               ),
             )
           ) : (<>
-          <button type="button" className="hx-plain hx-hide-md" onClick={() => nav("/contact")}>
-            Contact
-          </button>
-          <button type="button" className="hx-outline hx-hide-sm" onClick={onLogin}>
+          <button type="button" className="hx-link hx-hide-sm" onClick={onLogin}>
             Sign In
           </button>
           <button type="button" className="hx-cta" onClick={onCta}>
@@ -456,6 +508,18 @@ export function LandingHeader({
               <button type="button" className="hx-acc-row" data-active={!pathname && active === "home"} onClick={() => { setMenu(false); onHome(); }}>
                 Home
               </button>
+              <div className="hx-acc">
+                <button type="button" className="hx-acc-row" data-active={aboutActive} aria-expanded={accOpen === "About"} onClick={() => setAccOpen(accOpen === "About" ? null : "About")}>
+                  About
+                  <Chevron open={accOpen === "About"} />
+                </button>
+                {accOpen === "About" && (
+                  <div className="hx-acc-panel">
+                    <button type="button" className="hx-mobile-link" onClick={() => nav(ABOUT_HREF)}>About Lead27</button>
+                    {ABOUT_MENU.flatMap((c) => c.links).map((l) => <button key={l.href} type="button" className="hx-mobile-link" onClick={() => nav(l.href)}>{l.label}</button>)}
+                  </div>
+                )}
+              </div>
               {DESKTOP_GROUPS.map((g) => {
                 const isOpen = accOpen === g.label;
                 return (
@@ -476,6 +540,9 @@ export function LandingHeader({
               })}
               <button type="button" className="hx-acc-row" data-active={pricingActive} onClick={() => nav(PRICING_HREF)}>
                 Pricing
+              </button>
+              <button type="button" className="hx-acc-row" data-active={contactActive} aria-current={contactActive ? "page" : undefined} onClick={() => nav("/contact")}>
+                Contact
               </button>
               </>)}
             </div>

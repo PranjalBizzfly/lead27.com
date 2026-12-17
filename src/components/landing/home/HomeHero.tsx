@@ -111,7 +111,7 @@ function Scene({ rx, ry, px, py }: { rx: MotionValue<number>; ry: MotionValue<nu
   );
 }
 
-export function HomeHero({ onEnter, onWatchDemo }: { onEnter: Go; onWatchDemo: () => void }) {
+export function HomeHero({ onWatchDemo }: { onEnter: Go; onWatchDemo: () => void }) {
   const reduced = useReducedMotion();
   const { ref, rx, ry, px, py } = usePointerTilt<HTMLElement>(7);
   const on = useOnScreen(ref, "0px");
@@ -132,9 +132,6 @@ export function HomeHero({ onEnter, onWatchDemo }: { onEnter: Go; onWatchDemo: (
           </h1>
           <p>Find businesses, enrich contacts, and manage outreach in one workspace.</p>
           <div className="l27-hero-actions">
-            <button type="button" className="l27-primary" onClick={() => onEnter("apply")}>
-              Get Started For Free <Icon kind="arrow" />
-            </button>
             <button type="button" className="l27-secondary" onClick={onWatchDemo}>
               <span className="l27-play"><Icon kind="play" size={12} /></span> Watch The Demo
             </button>
@@ -158,6 +155,9 @@ export function HomeHero({ onEnter, onWatchDemo }: { onEnter: Go; onWatchDemo: (
           <Scene rx={rx} ry={ry} px={px} py={py} />
         </motion.div>
       </div>
+      <button type="button" className="h27-cue" aria-label="Scroll down to the next section" onClick={() => document.getElementById("awards")?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" })}>
+        <svg aria-hidden viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
     </section>
   );
 }

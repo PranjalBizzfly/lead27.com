@@ -2,6 +2,8 @@
    Layout, labels and controls follow the product screenshots; the sample rows are generic placeholders
    (no real business names, contact details or figures). Everything scales with its container, so text stays crisp. */
 
+import "./dashboards.css";
+
 const I = ({ d, s = 1 }: { d: string; s?: number }) => (
   <svg width={`${s}em`} height={`${s}em`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );

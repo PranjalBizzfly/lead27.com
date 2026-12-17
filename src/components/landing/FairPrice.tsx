@@ -1,6 +1,6 @@
 "use client";
 
-/* Fair Price Guarantee (/pricing/fair-price-guarantee): country-based pricing policy and the
+/* Fair Pricing (/pricing/fair-price-guarantee): country-based pricing policy and the
    searchable discount-per-country table. All rates come from src/content/fair-price.ts. */
 
 import { TypedText } from "@/components/TypedText";
@@ -177,7 +177,7 @@ function DiscountTable() {
 }
 
 /* ---------- page ---------- */
-function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
+function Content({ contact }: { onEnter: Go; contact: () => void }) {
   const toTable = () => document.getElementById("discounts")?.scrollIntoView({ behavior: "smooth", block: "start" });
   const counts = TIERS.map((t) => ({ t, n: COUNTRIES.filter((c) => c.tier === t.id).length }));
   return (
@@ -195,7 +195,7 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
             <span aria-hidden="true">/</span>
             <Link href="/product/pricing">Pricing</Link>
             <span aria-hidden="true">/</span>
-            <span aria-current="page">Fair Price Guarantee</span>
+            <span aria-current="page">Fair Pricing</span>
           </nav>
           <motion.span className="lpx-eyebrow" {...reveal} transition={{ duration: 0.45, ease: EASE }}>Pricing Policy</motion.span>
           <h1 className="pp-title">
@@ -237,6 +237,17 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
           </ul>
           <p className="fp-snapshot-foot">Source: World Bank, {GDP_SOURCE.fetchedAt.slice(0, 4)}</p>
         </motion.aside>
+        </div>
+      </section>
+
+      <section className="lpx-section" id="discounts">
+        <div className="lpx-container">
+          <Heading
+            eyebrow="DISCOUNT PER COUNTRY"
+            title="Find Your Country's Price."
+            lead={<>Search, filter and sort all {COUNTRIES.length} countries. Listed from the lowest GDP per capita to the highest.</>}
+          />
+          <DiscountTable />
         </div>
       </section>
 
@@ -304,17 +315,6 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
         </div>
       </section>
 
-      <section className="lpx-section" id="discounts">
-        <div className="lpx-container">
-          <Heading
-            eyebrow="DISCOUNT PER COUNTRY"
-            title="Find Your Country's Price."
-            lead={<>Search, filter and sort all {COUNTRIES.length} countries. Listed from the lowest GDP per capita to the highest.</>}
-          />
-          <DiscountTable />
-        </div>
-      </section>
-
       <section className="lpx-section">
         <div className="lpx-container">
           <motion.div className="pp-cta" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
@@ -323,7 +323,6 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
               <p>Tell us where your business is based and we will confirm your tier.</p>
             </div>
             <div className="pp-cta-actions">
-              <button type="button" className="lpx-btn lpx-btn-primary" onClick={() => onEnter("apply")}><span className="relative z-10">Get Started For Free</span></button>
               <button type="button" className="lpx-btn lpx-btn-ghost" onClick={contact}>Talk To Our Team</button>
             </div>
           </motion.div>
@@ -333,10 +332,10 @@ function Content({ onEnter, contact }: { onEnter: Go; contact: () => void }) {
   );
 }
 
-export function FairPricePage({ menu }: { menu: SiteMenu }) {
+export function FairPricePage({ menu, faq }: { menu: SiteMenu; faq?: ReactNode }) {
   return (
     <MotionConfig reducedMotion="user">
-      <LandingShell menu={menu} page="pricing">
+      <LandingShell menu={menu} page="pricing" faq={faq}>
         {({ onEnter, contact }) => <Content onEnter={onEnter} contact={contact} />}
       </LandingShell>
     </MotionConfig>

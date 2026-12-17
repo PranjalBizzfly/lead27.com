@@ -4,10 +4,13 @@ import { AnimatePresence, motion, useInView, useMotionValueEvent, useReducedMoti
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import type { SiteMenu } from "@/content/menu";
-import { Faq, LandingShell, MEDIA, Pricing, SIGNUP_URL, type Go } from "../Landing";
-import { PromoPopup } from "./PromoPopup";
+import { Faq, LandingShell, MEDIA, Pricing, type Go } from "../Landing";
 import { Lead27Footer } from "./Lead27Footer";
+import { StickyCta } from "../StickyCta";
 import { Scene } from "./three/SceneHost";
+import { LeadFlow, LeadRipples } from "./LeadFlow";
+import { DiscoveryMap } from "./DiscoveryMap";
+import { EngineCard } from "./EngineCard";
 import { Dash } from "./Dashboards";
 import { TypedText } from "@/components/TypedText";
 
@@ -114,7 +117,7 @@ function Head({ kicker, title, accent, lead, center = false }: { kicker: string;
 
 /* ================================================================ 1. HERO */
 
-function Hero({ api }: { api: Api }) {
+function Hero() {
   const ref = useRef<HTMLElement>(null);
   const onMove = (e: PointerEvent<HTMLElement>) => {
     if (e.pointerType !== "mouse" || !ref.current) return;
@@ -124,8 +127,7 @@ function Hero({ api }: { api: Api }) {
   };
   return (
     <section className="l3-hero" data-section="home" id="top" ref={ref} onPointerMove={onMove}>
-      <Scene kind="globe" className="l3-hero-scene" shiftDesktop={0.95} distance={6} />
-      <div className="l3-hero-shade" aria-hidden="true" />
+      <div className="l3-hero-glow" aria-hidden="true" />
       <div className="lpx-container l3-hero-in">
         <div className="l3-hero-copy">
           <Reveal><span className="l3-badge"><span className="l7-dot" /> LEAD27 · The Lead Intelligence Universe</span></Reveal>
@@ -137,7 +139,6 @@ function Hero({ api }: { api: Api }) {
             </p>
           </Reveal>
           <Reveal delay={0.18} className="l3-actions">
-            <Btn lg onClick={() => api.onEnter("apply")}>Start Free</Btn>
             <Btn lg kind="ghost" onClick={() => scrollToId("showcase")}>Explore the Platform</Btn>
           </Reveal>
           <Reveal delay={0.24}>
@@ -148,24 +149,10 @@ function Hero({ api }: { api: Api }) {
             </ul>
           </Reveal>
         </div>
+        <Reveal delay={0.2} className="l3-hero-visual"><LeadFlow /></Reveal>
       </div>
 
-      {/* floating holographic panels (illustrative; no figures) */}
-      <div className="l3-holo l3-holo-a" aria-hidden="true">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/logos/google-maps.webp" alt="" width={22} height={22} />
-        <span><b>Lead discovered</b><small>Address · phone · website</small></span>
-      </div>
-      <div className="l3-holo l3-holo-b" aria-hidden="true">
-        <b>AI Lead Scoring</b>
-        {["Data quality", "Business potential", "Website health", "Buying intent"].map((s, i) => (
-          <span key={s} className="l3-bar"><em>{s}</em><i style={{ ["--w" as string]: `${[82, 64, 74, 56][i]}%`, animationDelay: `${i * 0.25}s` }} /></span>
-        ))}
-      </div>
-      <div className="l3-holo l3-holo-c" aria-hidden="true">
-        <span className="l3-holo-ok"><Icon d={P.check} size={14} /></span>
-        <span><b>Contact checks</b><small>Email syntax &amp; MX · phone format</small></span>
-      </div>
+      {/* (the floating panels were replaced by the lead pipeline illustration) */}
       <button type="button" className="l3-scrollcue" onClick={() => scrollToId("discover")} aria-label="Scroll to lead discovery"><i /></button>
     </section>
   );
@@ -187,39 +174,29 @@ function Ticker() {
 
 const SOURCES = ["Google Maps", "LinkedIn", "IndiaMART"] as const;
 
-function Discovery({ api }: { api: Api }) {
-  const focus = useRef(0);
-  const discover = useRef(0);
+function Discovery() {
   const [phase, setPhase] = useState<"idle" | "zoom" | "scan" | "done">("idle");
   const [rows, setRows] = useState(0);
   const [source, setSource] = useState<(typeof SOURCES)[number]>("Google Maps");
   const timers = useRef<number[]>([]);
-  const raf = useRef(0);
   const box = useRef<HTMLDivElement>(null);
   const seen = useInView(box, { once: true, amount: 0.45 });
 
   const clear = useCallback(() => {
     timers.current.forEach((t) => clearTimeout(t));
     timers.current = [];
-    cancelAnimationFrame(raf.current);
   }, []);
   useEffect(() => clear, [clear]);
 
   const run = useCallback(() => {
     clear();
-    discover.current = 0;
     setRows(0);
     setPhase("zoom");
-    focus.current = 1;
     timers.current.push(
       window.setTimeout(() => {
         setPhase("scan");
-        const t0 = performance.now();
-        const step = (n: number) => {
-          const k = Math.min(1, (n - t0) / 1800);
-          discover.current = k;
-          if (k < 1) raf.current = requestAnimationFrame(step);
-          else {
+        timers.current.push(
+          window.setTimeout(() => {
             setPhase("done");
             let i = 0;
             const iv = window.setInterval(() => {
@@ -228,16 +205,13 @@ function Discovery({ api }: { api: Api }) {
               if (i >= 6) clearInterval(iv);
             }, 240);
             timers.current.push(iv);
-          }
-        };
-        raf.current = requestAnimationFrame(step);
+          }, 1800),
+        );
       }, 1900),
     );
   }, [clear]);
   const reset = () => {
     clear();
-    focus.current = 0;
-    discover.current = 0;
     setPhase("idle");
     setRows(0);
   };
@@ -256,9 +230,10 @@ function Discovery({ api }: { api: Api }) {
         <Head kicker="Interactive lead discovery" title="Pick an industry and a city." accent="Watch the market open up." lead="This is how a Lead27 search works: choose who you want to reach, and background workers collect matching businesses and bring them into your lead list." />
         <div className="l3-disc-grid">
           <Reveal className="l3-disc-globe">
-            <Scene kind="globe" focus={focus} discover={discover} speed={0.05} className="l3-disc-scene">
+            <div className="l3-scene l3-disc-scene">
+              <DiscoveryMap phase={phase} source={source} />
               <div className={`l3-pin${phase === "idle" ? "" : " is-on"}`} aria-hidden="true"><i /><span>Mumbai · Real Estate</span></div>
-            </Scene>
+            </div>
             <ol className="l3-steps-row" aria-label="Discovery progress">
               {LABELS.map((l, i) => <li key={l} data-on={i <= stepOf}><i />{l}</li>)}
             </ol>
@@ -299,7 +274,6 @@ function Discovery({ api }: { api: Api }) {
               </ul>
               <p className="l3-note">Illustrative layout. Real results come from live {source === "Google Maps" ? "Google Maps" : source} data when you run a search.</p>
             </div>
-            <div className="l3-cta-row"><Btn onClick={() => api.onEnter("apply")}>Discover Your First Leads</Btn></div>
           </div>
         </div>
       </div>
@@ -342,7 +316,6 @@ function StageView({ v }: { v: (typeof STAGES)[number]["view"] }) {
 }
 
 function Engine({ openFeature }: { openFeature: (k: string) => void }) {
-  const stage = useRef(0);
   const [cur, setCur] = useState(0);
   const arts = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
@@ -350,7 +323,6 @@ function Engine({ openFeature }: { openFeature: (k: string) => void }) {
       (es) => es.forEach((e) => {
         if (e.isIntersecting) {
           const i = Number((e.target as HTMLElement).dataset.i);
-          stage.current = i;
           setCur(i);
         }
       }),
@@ -365,7 +337,7 @@ function Engine({ openFeature }: { openFeature: (k: string) => void }) {
         <Head kicker="The intelligence engine" title="From raw listings to" accent="ranked, ready leads." lead="Every search flows through four stages. Scroll to watch the engine change as your data moves through it." />
         <div className="l3-engine-grid">
           <div className="l3-engine-sticky">
-            <Scene kind="core" stage={stage} className="l3-engine-scene" />
+            <div className="l3-scene l3-engine-scene"><EngineCard stage={cur} /></div>
             <ol className="l3-rail" aria-label="Engine stages">
               {STAGES.map((s, i) => <li key={s.key} data-on={i === cur}><i />{s.name}</li>)}
             </ol>
@@ -480,7 +452,6 @@ function Showcase({ api, tab, setTab }: { api: Api; tab: string; setTab: (k: str
           </div>
         </div>
         <div className="l3-cta-row l3-cta-c">
-          <Btn onClick={() => api.onEnter("apply")}>Try Lead27</Btn>
           <Btn kind="ghost" onClick={() => api.go("/product/features")}>Explore All Features</Btn>
         </div>
       </div>
@@ -553,7 +524,7 @@ const FLOW = [
   { n: "Manage", icon: P.mail, body: "Draft personalized outreach, follow up in email threads and export to CSV.", shot: MEDIA.outreach },
 ];
 
-function HowItWorks({ api }: { api: Api }) {
+function HowItWorks() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
   const [s, setS] = useState(0);
@@ -579,7 +550,6 @@ function HowItWorks({ api }: { api: Api }) {
             <AnimatePresence mode="wait">
               <motion.p key={s} className="l3-how-body" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }} transition={{ duration: 0.3 }}>{f.body}</motion.p>
             </AnimatePresence>
-            <div className="l3-cta-row"><Btn onClick={() => api.onEnter("apply")}>Create Your Free Workspace</Btn></div>
           </div>
           <div className="l3-how-visual">
             <div className="l3-track-wrap" aria-hidden="true">
@@ -615,7 +585,7 @@ function HowItWorks({ api }: { api: Api }) {
 const BEFORE = ["Manual research, one listing at a time", "Scattered spreadsheets on every laptop", "Disconnected contact and website information", "The same repetitive workflow, every search"];
 const AFTER = ["Organized lead discovery from three sources", "Centralized information in My Leads", "Intelligent lead insights with AI scoring", "A structured, repeatable workflow"];
 
-function Compare({ api }: { api: Api }) {
+function Compare() {
   const [pos, setPos] = useState(92);
   const box = useRef<HTMLDivElement>(null);
   const drag = useRef(false);
@@ -662,7 +632,6 @@ function Compare({ api }: { api: Api }) {
             </div>
           </div>
         </Reveal>
-        <div className="l3-cta-row l3-cta-c"><Btn onClick={() => api.onEnter("apply")}>Stop Researching Manually</Btn></div>
       </div>
     </section>
   );
@@ -737,7 +706,7 @@ const FAQ_ITEMS = [
 function FinalCta({ api }: { api: Api }) {
   return (
     <section className="l3-final" data-section="final" id="get-started">
-      <Scene kind="globe" speed={0.035} distance={6.4}className="l3-final-scene" />
+      <LeadRipples />
       <div className="l3-final-shade" aria-hidden="true" />
       <div className="l3-chip-float l3-cf-a" aria-hidden="true"><Icon d={P.pin} size={14} /> Lead found</div>
       <div className="l3-chip-float l3-cf-b" aria-hidden="true"><Icon d={P.spark} size={14} /> AI scored</div>
@@ -748,37 +717,11 @@ function FinalCta({ api }: { api: Api }) {
           <h2 className="l3-h2 l3-final-h"><Words text="Your Next Customer Is Out There." accent="Go Find Them." /></h2>
           <p className="l3-lead">Create a free workspace, run your first searches and export your first list today.</p>
           <div className="l3-actions l3-actions-c">
-            <a className="l7-btn l7-btn-primary l7-btn-lg l3-btn" href={SIGNUP_URL}>Start Your Free Workspace <Icon d={P.arrow} size={16} /></a>
             <Btn lg kind="ghost" onClick={api.contact}>Talk To Our Team</Btn>
           </div>
         </Reveal>
       </div>
     </section>
-  );
-}
-
-/* ----------------------------------------------------- sticky CTA (kept) */
-
-function StickyCta({ onEnter }: { onEnter: Go }) {
-  const [show, setShow] = useState(false);
-  useEffect(() => {
-    const f = () => {
-      const y = window.scrollY;
-      const nearEnd = window.innerHeight + y > document.documentElement.scrollHeight - 1100;
-      setShow(y > 700 && !nearEnd);
-    };
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
-  }, []);
-  return (
-    <div className="l7-sticky" data-show={show} aria-hidden={!show}>
-      <span className="l7-sticky-text"><span className="l7-dot" /> Start finding leads on the Free plan</span>
-      <div className="l7-sticky-actions">
-        <button type="button" className="l7-btn l7-btn-ghost" tabIndex={show ? 0 : -1} onClick={() => scrollToId("pricing")}>Pricing</button>
-        <button type="button" className="l7-btn l7-btn-primary" tabIndex={show ? 0 : -1} onClick={() => onEnter("apply")}>Get Started Free</button>
-      </div>
-    </div>
   );
 }
 
@@ -788,19 +731,18 @@ export function Lead27Page({ menu }: { menu: SiteMenu }) {
     setTab(k);
     scrollToId("showcase");
   };
-  const explore = () => scrollToId("showcase");
   return (
     <LandingShell menu={menu} page="lead27" footer={() => <Lead27Footer />}>
       {(api) => (
         <div className="l7 l3">
-          <Hero api={api} />
+          <Hero />
           <Ticker />
-          <Discovery api={api} />
+          <Discovery />
           <Engine openFeature={openFeature} />
           <Showcase api={api} tab={tab} setTab={setTab} />
           <Integrations api={api} />
-          <HowItWorks api={api} />
-          <Compare api={api} />
+          <HowItWorks />
+          <Compare />
           <Audience api={api} />
           <div className="l3-pricing" data-section="pricing" id="pricing">
             <Pricing onEnter={api.onEnter} onContact={api.contact} />
@@ -809,8 +751,7 @@ export function Lead27Page({ menu }: { menu: SiteMenu }) {
             <Faq items={FAQ_ITEMS} kicker="FAQ" title="Questions About Lead27" />
           </div>
           <FinalCta api={api} />
-          <StickyCta onEnter={api.onEnter} />
-          <PromoPopup onExplore={explore} />
+          <StickyCta />
         </div>
       )}
     </LandingShell>

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { usePub } from "@/lib/public-path";
 import { useScroll } from "motion/react";
 import { LandingHeader } from "@/components/landing/LandingHeader";
 import type { SiteMenu } from "@/content/menu";
@@ -25,7 +26,7 @@ export function InnerHeader({ menu }: { menu: SiteMenu }) {
   const theme = useSyncExternalStore<"dark" | "light">(
     subscribe,
     () => (document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark"),
-    () => "dark",
+    () => "light",
   );
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 8);
@@ -40,7 +41,8 @@ export function InnerHeader({ menu }: { menu: SiteMenu }) {
       localStorage.setItem(THEME_KEY, next);
     } catch {}
   }, []);
-  const go = useCallback((url: string) => (/^https?:/.test(url) ? window.location.assign(url) : router.push(url)), [router]);
+  const pub = usePub();
+  const go = useCallback((url: string) => (/^https?:/.test(url) ? window.location.assign(url) : router.push(pub(url))), [router, pub]);
   return (
     <>
       <LandingHeader

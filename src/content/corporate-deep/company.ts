@@ -242,46 +242,6 @@ export const companyDeep: Record<string, Section[]> = {
     },
   ],
 
-  "/about/awards-and-recognition": [
-    {
-      heading: "How Lead27 Approaches Recognition",
-      body: [
-        "Awards and listings can help buyers shortlist software, but they are only meaningful when they are verifiable. Lead27 will publish recognition only when it can link to or reference the awarding body's own record, and will not present paid placements as independent awards.",
-      ],
-    },
-    {
-      heading: "What Each Entry Will Include",
-      body: [
-        "Every item on this page is intended to give readers enough context to judge its weight.",
-      ],
-      bullets: [
-        "The name of the awarding organisation or directory.",
-        "The category or list the recognition relates to.",
-        "How the recognition was decided, where the organiser explains it.",
-        "A link to the organiser's own announcement where available.",
-        "Whether the recognition relates to the whole platform or a specific capability.",
-      ],
-    },
-    {
-      heading: "How Buyers Should Weigh Awards",
-      body: [
-        "Recognition is one signal among many. Buyers evaluating prospecting tools usually learn more from a direct trial than from any badge.",
-      ],
-      bullets: [
-        "Test source coverage for your own target market on the Free plan.",
-        "Check whether lead scores make sense for prospects you already know.",
-        "Review export formats against your CRM or outreach tools.",
-        "Read the data and privacy pages before importing contact data.",
-      ],
-    },
-    {
-      heading: "Current Status Of This Page",
-      body: [
-        "If no entries appear here, that is deliberate rather than an omission. Lead27 prefers an empty page to one filled with unverifiable claims, and entries will be added as genuine recognition is received and confirmed.",
-      ],
-    },
-  ],
-
   "/careers": [
     {
       heading: "The Kind Of Work Lead27 Offers",

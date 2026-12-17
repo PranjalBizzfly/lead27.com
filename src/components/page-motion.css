@@ -1,0 +1,40 @@
+/* Scroll progress */
+.pm-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:90;pointer-events:none}
+.pm-progress i{display:block;height:100%;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--brand-grad,linear-gradient(90deg,#3b78f0,#5a5df0,#14b8a6));box-shadow:0 0 12px rgb(90 93 240/.6)}
+
+/* Drifting brand-coloured light behind the content */
+.pm-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.pm-orbs i{position:absolute;width:44vmax;height:44vmax;border-radius:50%;filter:blur(90px);opacity:.14;animation:pm-drift 26s ease-in-out infinite alternate}
+.pm-orbs i:nth-child(1){left:-12vmax;top:18vh;background:var(--brand-blue,#3b78f0)}
+.pm-orbs i:nth-child(2){right:-14vmax;top:48vh;background:var(--brand-indigo,#5a5df0);animation-delay:-9s}
+.pm-orbs i:nth-child(3){left:30vw;bottom:-22vmax;background:var(--brand-teal,#14b8a6);animation-delay:-17s}
+:root[data-theme=dark] .pm-orbs i{opacity:.2}
+@keyframes pm-drift{to{transform:translate3d(8vmax,-6vmax,0) scale(1.12)}}
+.pm{position:relative;z-index:1}
+
+/* Headings wipe in (like the reference site), then the accent bar draws and a line sweeps beneath */
+html[data-pm] .pm h2{opacity:0;clip-path:inset(-.2em -.2em 100%);translate:0 20px;transition:opacity .7s,clip-path .8s cubic-bezier(.22,1,.36,1),translate .8s cubic-bezier(.22,1,.36,1)}
+html[data-pm] .pm h2[data-in]{opacity:1;clip-path:inset(-.4em -.2em -.6em);translate:0 0}
+html[data-pm] .pm h2 .sec-bar{transform:scaleY(0);transform-origin:50% 0;transition:transform .6s .25s cubic-bezier(.22,1,.36,1)}
+html[data-pm] .pm h2[data-in] .sec-bar{transform:scaleY(1)}
+.pm h2{position:relative}
+html[data-pm] .pm h2::after{content:"";position:absolute;left:0;bottom:-8px;height:2px;width:100%;max-width:140px;border-radius:2px;background:var(--brand-grad,linear-gradient(90deg,#3b78f0,#5a5df0,#14b8a6));transform:scaleX(0);transform-origin:0 50%;transition:transform .8s .4s cubic-bezier(.22,1,.36,1)}
+html[data-pm] .pm h2[data-in]::after{transform:scaleX(1)}
+
+/* Paragraphs rise out of a soft blur, one after another */
+html[data-pm] .pm .prose-lead p{opacity:0;translate:0 18px;filter:blur(6px);transition:opacity .7s,translate .7s cubic-bezier(.22,1,.36,1),filter .7s;transition-delay:calc(var(--i,0)*90ms + 120ms)}
+html[data-pm] .pm .prose-lead p[data-in]{opacity:1;translate:0 0;filter:none}
+
+/* Chips step in from alternating sides, one after another */
+html[data-pm] .pm .chip-item{opacity:0;translate:-22px 0;scale:.96;transition:opacity .55s,translate .6s cubic-bezier(.22,1,.36,1),scale .6s cubic-bezier(.22,1,.36,1),transform .25s,border-color .25s,box-shadow .25s;transition-delay:calc(var(--i,0)*70ms),calc(var(--i,0)*70ms),calc(var(--i,0)*70ms),0s,0s,0s}
+html[data-pm] .pm .chip-item:nth-child(even){translate:22px 0}
+html[data-pm] .pm .chip-item[data-in]{opacity:1;translate:0 0;scale:1}
+html[data-pm] .pm .chip-item[data-in]:hover{transform:translateY(-3px);box-shadow:0 14px 28px -16px rgb(90 93 240/.55)}
+
+/* Pointer-following light on cards (a layer under the content, so text is never covered) */
+.pm .glass:not(.sticky),.pm .chip-item{position:relative}
+.pm .glass,.pm .chip-item{overflow:hidden}
+.pm .glass::after,.pm .chip-item::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--px,50%) var(--py,50%),rgb(90 93 240/.14),transparent 65%);z-index:0}
+.pm .glass:hover::after,.pm .chip-item:hover::after{opacity:1}
+
+@media (prefers-reduced-motion:reduce){.pm-orbs i{animation:none}.pm-progress i{transition:none}}

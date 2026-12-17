@@ -10,7 +10,6 @@ export const nav: NavItem[] = [
     label: "Conference",
     href: "/the-conference",
     children: [
-      { label: "About", href: "/about" },
       { label: "Navigate Through Tensions", href: "/navigate-through-tensions" },
       { label: "Conference Format", href: "/conference-format" },
       { label: "Venue", href: "/venue" },

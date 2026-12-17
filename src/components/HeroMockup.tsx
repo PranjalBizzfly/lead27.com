@@ -112,7 +112,7 @@ function Tiles({ p, kids }: { p: PageDef; kids: Child[] }) {
         ))}
       </div>
       <div className="mt-3 flex items-center justify-between rounded-xl mk-inset px-3.5 py-2.5 text-[12px] mk-muted">
-        <span>{kids.length} Pages In This Section</span>
+        <span>Browse this section</span>
         <span className="font-semibold" style={{ color: b }}>Explore →</span>
       </div>
     </>
@@ -211,8 +211,7 @@ export function HeroMockup({ p, kids, minutes }: { p: PageDef; kids: Child[]; mi
   return (
     <div className="dz-tilt relative" data-tilt="9">
       <Frame p={p} url={url} badge={badge}>{body}</Frame>
-      <Chip p={p} className="-left-4 bottom-8">{p.sections.length} Sections</Chip>
-      <Chip p={p} className="alt -top-3 right-6">{minutes} Min Read</Chip>
+      {p.kind === "article" && <Chip p={p} className="alt -top-3 right-6">{minutes} Min Read</Chip>}
     </div>
   );
 }

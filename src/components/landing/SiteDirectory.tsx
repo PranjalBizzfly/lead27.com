@@ -2,7 +2,8 @@
 
 import { TypedText } from "@/components/TypedText";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { usePub } from "@/lib/public-path";
+import { useMemo, useState, type ReactNode } from "react";
 import { MotionConfig, motion } from "motion/react";
 import type { SiteMenu } from "@/content/menu";
 import { LandingShell } from "./Landing";
@@ -17,6 +18,7 @@ const Chevron = ({ up }: { up: boolean }) => (
 const slug = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 function Directory({ menu }: { menu: SiteMenu }) {
+  const pub = usePub();
   const sections = menu.directory;
   const total = sections.reduce((s, d) => s + d.pages.length, 0);
   const [q, setQ] = useState("");
@@ -110,7 +112,7 @@ function Directory({ menu }: { menu: SiteMenu }) {
                   <ul id={id} className="sd-links">
                     {s.pages.map((p) => (
                       <li key={p.href}>
-                        <Link href={p.href}>{p.label}</Link>
+                        <Link href={pub(p.href)}>{p.label}</Link>
                       </li>
                     ))}
                   </ul>
@@ -124,6 +126,6 @@ function Directory({ menu }: { menu: SiteMenu }) {
   );
 }
 
-export function SiteDirectory({ menu }: { menu: SiteMenu }) {
-  return <MotionConfig reducedMotion="user"><LandingShell menu={menu} page="site-map">{() => <Directory menu={menu} />}</LandingShell></MotionConfig>;
+export function SiteDirectory({ menu, faq }: { menu: SiteMenu; faq?: ReactNode }) {
+  return <MotionConfig reducedMotion="user"><LandingShell menu={menu} page="site-map" faq={faq}>{() => <Directory menu={menu} />}</LandingShell></MotionConfig>;
 }

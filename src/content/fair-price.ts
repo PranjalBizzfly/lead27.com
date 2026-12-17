@@ -1,4 +1,4 @@
-/* Fair Price Guarantee: country-based discount configuration.
+/* Fair Pricing: country-based discount configuration.
  *
  * HOW TO UPDATE
  * - GDP data: run `node scripts/update-country-gdp.mjs` (World Bank API) to refresh fair-price-countries.json.

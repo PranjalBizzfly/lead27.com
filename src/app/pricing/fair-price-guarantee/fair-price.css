@@ -1,4 +1,4 @@
-/* Fair Price Guarantee page. Built on the landing theme tokens (dark default + light). */
+/* Fair Pricing page. Built on the landing theme tokens (dark default + light). */
 .fp-hero{padding-bottom:72px}
 .fp-hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
 .fp-hero-stats>div{min-width:150px;padding:16px 22px;border-radius:var(--radius-lg);border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 80%,transparent);backdrop-filter:blur(8px)}
@@ -15,7 +15,7 @@
 .fp-badge small{font-size:10px;font-weight:800;letter-spacing:.06em;opacity:.75}
 .fp-badge[data-tier=standard]{color:var(--text-muted);border-color:var(--border)}
 .fp-badge[data-tier=tier-1]{color:#60a5fa;background:color-mix(in srgb,#3b82f6 14%,transparent);border-color:color-mix(in srgb,#3b82f6 35%,transparent)}
-.fp-badge[data-tier=tier-2]{color:#a78bfa;background:color-mix(in srgb,#8b5cf6 14%,transparent);border-color:color-mix(in srgb,#8b5cf6 35%,transparent)}
+.fp-badge[data-tier=tier-2]{color:#a5b4fc;background:color-mix(in srgb,var(--brand-indigo) 14%,transparent);border-color:color-mix(in srgb,var(--brand-indigo) 35%,transparent)}
 .fp-badge[data-tier=tier-3]{color:#34d399;background:color-mix(in srgb,#10b981 14%,transparent);border-color:color-mix(in srgb,#10b981 35%,transparent)}
 .fp-badge[data-tier=review]{color:#fbbf24;background:color-mix(in srgb,#f59e0b 12%,transparent);border-color:color-mix(in srgb,#f59e0b 35%,transparent)}
 :root[data-theme=light] .fp-badge[data-tier=tier-1]{color:#1d4ed8}
@@ -108,7 +108,7 @@
 
 /* glass tier snapshot in the hero */
 .fp-snapshot{position:relative;padding:26px;border-radius:24px;border:1px solid color-mix(in srgb,var(--text) 10%,transparent);background:linear-gradient(160deg,color-mix(in srgb,var(--surface) 92%,transparent),color-mix(in srgb,var(--surface-2) 70%,transparent));backdrop-filter:blur(18px);box-shadow:0 40px 80px -40px color-mix(in srgb,var(--primary) 55%,transparent),0 0 0 1px color-mix(in srgb,var(--primary) 14%,transparent) inset;transform-style:preserve-3d}
-.fp-snapshot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,color-mix(in srgb,var(--primary) 70%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,#8b5cf6 60%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.fp-snapshot::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:linear-gradient(140deg,color-mix(in srgb,var(--primary) 70%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--brand-indigo) 60%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
 .fp-snapshot-head{display:flex;align-items:center;gap:10px;padding-bottom:16px;margin-bottom:6px;border-bottom:1px solid var(--border)}
 .fp-snapshot-head b{font-family:var(--font-heading);font-size:16px;color:var(--text)}
 .fp-snapshot-head small{margin-left:auto;font-size:12px;color:var(--text-faint)}
@@ -134,7 +134,7 @@
 .fp-tier:hover{box-shadow:0 24px 50px -30px var(--fp-accent,var(--primary))}
 .fp-tier[data-tier=standard]{--fp-accent:color-mix(in srgb,var(--text) 40%,transparent)}
 .fp-tier[data-tier=tier-1]{--fp-accent:#3b82f6}
-.fp-tier[data-tier=tier-2]{--fp-accent:#8b5cf6}
+.fp-tier[data-tier=tier-2]{--fp-accent:var(--brand-indigo)}
 .fp-tier[data-tier=tier-3]{--fp-accent:#10b981}
 .fp-tier[data-tier=review]{--fp-accent:#f59e0b}
 .fp-tier b{font-size:22px}
@@ -155,7 +155,7 @@
 
 /* discount table: glowing frame + glass toolbar */
 .fp-table-card{position:relative;border-radius:22px;box-shadow:0 50px 100px -60px color-mix(in srgb,var(--primary) 70%,transparent)}
-.fp-table-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 55%,transparent),transparent 35%,transparent 70%,color-mix(in srgb,#8b5cf6 45%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
+.fp-table-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(150deg,color-mix(in srgb,var(--primary) 55%,transparent),transparent 35%,transparent 70%,color-mix(in srgb,var(--brand-indigo) 45%,transparent));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:3}
 .fp-controls{background:linear-gradient(180deg,color-mix(in srgb,var(--primary) 6%,transparent),transparent)}
 .fp-search,.fp-select select{transition:border-color .2s,box-shadow .2s}
 .fp-search:focus-within,.fp-select select:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--primary) 18%,transparent)}

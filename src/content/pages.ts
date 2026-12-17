@@ -289,13 +289,17 @@ export const pages: PageDef[] = [
 const CONFERENCE_PAGES = pages.length;
 pages.push(...corporatePages);
 
+const corporatePaths = new Set(corporatePages.map((x) => x.path));
+
 // Enrich hand-written and hub pages with additional sections.
 for (const p of pages) {
   const extra = extraSections[p.path];
   if (extra) p.sections = [...p.sections, ...extra];
   const deep = deepSections[p.path];
   if (deep) p.sections = [...p.sections, ...deep];
-  if (p.kind === "hub" && !["/", "/frequently-asked-questions", "/site-map", "/the-conference", "/conference-editions"].includes(p.path)) {
+  // The reading guide is written for the conference articles (Navigate Through Tensions, 30-day experiments). Lead27 product and
+  // company hubs (corporatePages) have their own written sections and must not get it.
+  if (p.kind === "hub" && !corporatePaths.has(p.path) && !["/", "/frequently-asked-questions", "/site-map", "/the-conference", "/conference-editions"].includes(p.path)) {
     const childPrefix = p.path + "/";
     const count = pages.filter((x) => x.path.startsWith(childPrefix)).length;
     if (count) p.sections = [...p.sections, ...hubGuide(categories[p.category].label === p.title ? p.title : `${p.title}`, count)];

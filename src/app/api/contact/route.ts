@@ -13,6 +13,7 @@ export async function POST(req: Request) {
   if (Object.keys(errors).length) return Response.json({ message: "Please fix the highlighted fields.", errors }, { status: 400 });
 
   const v = clean("contact", body);
+  if (v.topic === "Other" && v.topicOther) v.topic = `Other: ${v.topicOther}`;
   const country = findCountry(v.country)!;
   const r = await forward("CONTACT_WEBHOOK_URL", {
     type: "contact",

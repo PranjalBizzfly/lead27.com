@@ -1,0 +1,56 @@
+.cs{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;align-items:start;margin-bottom:40px;scroll-margin-top:7rem}
+@media(min-width:768px){.cs{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:40px}}
+@media(min-width:1200px){.cs{gap:56px}}
+
+/* ── Left: visual ── */
+.cs-visual{position:relative;overflow:hidden;padding:clamp(24px,3.4vw,44px);border-radius:28px;color:#fff;background:linear-gradient(150deg,#0b1437,#1e3a8a 55%,#4f46e5);box-shadow:0 30px 60px -34px rgb(30 58 138/.7)}
+@media(min-width:768px){.cs-visual{position:sticky;top:96px}}
+.cs-visual>*{position:relative;z-index:1}
+.cs-ring2{animation-delay:-1.6s}
+.cs-orb{position:absolute!important;z-index:0!important;border-radius:50%;filter:blur(60px);opacity:.45;pointer-events:none;animation:cs-float 11s ease-in-out infinite}
+.cs-orb-a{width:260px;height:260px;right:-80px;top:-90px;background:var(--brand-teal)}
+.cs-orb-b{width:240px;height:240px;left:-90px;bottom:-110px;background:var(--brand-blue);animation-delay:-5s}
+.cs-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 14px;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#99f6e4;background:rgb(255 255 255/.1);border:1px solid rgb(255 255 255/.2)}
+.cs-eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--brand-teal);animation:cs-pulse 1.8s infinite}
+.cs-title{margin:0 0 12px;font-size:clamp(28px,3.4vw,40px);line-height:1.1;font-weight:800;letter-spacing:-.02em;color:#fff}
+.cs-title span{background:linear-gradient(100deg,#93c5fd,#99f6e4);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.cs-lead{margin:0 0 6px;font-size:15px;line-height:1.65;color:rgb(255 255 255/.85)}
+.cs-art{display:block;width:100%;max-width:420px;height:auto;margin:6px auto 4px;overflow:visible}
+.cs-lines path{stroke-dasharray:5 7;animation:cs-dash 1.6s linear infinite}
+.cs-rings circle{stroke-width:1.5;opacity:.5;transform-origin:200px 160px;animation:cs-ring 3.2s ease-out infinite}
+.cs-rings .cs-ring2{animation-delay:-1.6s}
+.cs-sat{animation:cs-bob 5s ease-in-out infinite}
+.cs-sat-bg{fill:rgb(255 255 255/.14);stroke:rgb(255 255 255/.4);stroke-width:1.2}
+.cs-sat-ico{color:#fff}
+.cs-dots circle{offset-rotate:0deg;animation:cs-travel 3.6s ease-in-out infinite;opacity:.9}
+.cs-points{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:10px}
+.cs-points li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.16);backdrop-filter:blur(6px);animation:cs-in .6s calc(.15s*var(--i) + .2s) both}
+.cs-points li>i{flex:none;margin-top:5px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--brand-blue),var(--brand-teal));box-shadow:0 0 10px var(--brand-teal)}
+.cs-points b{display:block;font-size:14px;color:#fff}
+.cs-points span{display:block;margin-top:2px;font-size:13px;line-height:1.5;color:rgb(255 255 255/.78)}
+
+@keyframes cs-float{50%{transform:translate(22px,16px)}}
+@keyframes cs-pulse{50%{opacity:.35}}
+@keyframes cs-dash{to{stroke-dashoffset:-24}}
+@keyframes cs-ring{from{transform:scale(1);opacity:.6}to{transform:scale(2.1);opacity:0}}
+@keyframes cs-bob{50%{transform:translate(var(--bx,0),-6px)}}
+@keyframes cs-travel{0%{offset-distance:0%;opacity:0}15%{opacity:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes cs-in{from{opacity:0;transform:translateY(12px)}}
+
+/* ── Right: form card ── */
+.cs-card{position:relative;padding:clamp(22px,3vw,40px);border-radius:28px;border:1px solid var(--color-line,var(--border,rgb(128 128 128/.25)));background:var(--color-surface,var(--surface,transparent));box-shadow:0 30px 60px -36px rgb(30 58 138/.35)}
+.cs-card::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;border-radius:28px 28px 0 0;background:var(--brand-grad)}
+.cs-card-title{margin:0;font-size:clamp(22px,2.4vw,28px);font-weight:800;letter-spacing:-.02em}
+.cs-card-sub{margin:4px 0 22px;font-size:13px;color:var(--color-muted,inherit);opacity:.85}
+.cs-card label{font-weight:600;letter-spacing:.01em}
+.cs-card input:not([type=checkbox]):not([type=radio]),.cs-card select,.cs-card textarea{border-radius:12px;padding:13px 15px;transition:border-color .18s,box-shadow .18s,background-color .18s,transform .18s}
+.cs-card input:not([type=checkbox]):not([type=radio]):hover,.cs-card select:hover,.cs-card textarea:hover{border-color:color-mix(in srgb,var(--brand-blue) 55%,transparent)}
+.cs-card input:not([type=checkbox]):not([type=radio]):focus,.cs-card select:focus,.cs-card textarea:focus{border-color:var(--brand-blue)!important;box-shadow:0 0 0 3px color-mix(in srgb,var(--brand-blue) 28%,transparent)!important;outline:none}
+.cs-card input[type=checkbox]{accent-color:var(--brand-indigo)!important}
+.cs-card form>div:last-child button{position:relative;overflow:hidden;width:100%;min-height:50px;border-radius:14px;color:#fff;background:var(--brand-grad)!important;box-shadow:0 14px 30px -14px var(--brand-indigo)!important}
+.cs-card form>div:last-child button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.cs-card form>div:last-child button::after{content:"";position:absolute;inset:0 auto 0 -60%;width:40%;background:linear-gradient(100deg,transparent,rgb(255 255 255/.4),transparent);transform:skewX(-20deg);animation:cs-btn 3.6s ease-in-out infinite}
+@keyframes cs-btn{0%,60%{left:-60%}100%{left:130%}}
+.cs-card a{color:var(--brand-blue)}
+
+@media(prefers-reduced-motion:reduce){.cs-orb,.cs-eyebrow i,.cs-lines path,.cs-rings circle,.cs-sat,.cs-dots circle,.cs-points li,.cs-card form>div:last-child button::after{animation:none!important}.cs-dots{display:none}}

@@ -9,6 +9,9 @@ const valid = new Set(["/lead27", "/recognition", "/our-other-products", "/legal
 
 export function proxy(req: NextRequest) {
   const path = req.nextUrl.pathname.replace(/\/+$/, "") || "/";
+  if (["/integrations", "/apps", "/apps-directory"].includes(path)) return NextResponse.redirect(new URL(publicPath("/platform-ecosystem/integrations") + req.nextUrl.search, req.url), 308);
+  // /pricing is the short public address of the pricing page (served in place, so #pricing-offers survives).
+  if (path === "/pricing") return NextResponse.rewrite(new URL("/product/pricing" + req.nextUrl.search, req.url));
   // Header-style URL: serve the page behind it.
   const internal = internalPath(path);
   if (internal) return NextResponse.rewrite(new URL(internal + req.nextUrl.search, req.url));

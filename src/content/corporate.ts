@@ -127,7 +127,6 @@ const company: Def[] = [
   { path: "/about/leadership", title: "Leadership", purpose: "Introduces founders, executives, directors and senior management through professional biographies, relevant experience, roles and leadership responsibilities.", pending: true },
   { path: "/about/our-team", title: "Our Team", purpose: "Showcases company employees, departments and teams, providing approved team profiles, professional roles, expertise and organizational capabilities.", pending: true },
   { path: "/about/locations", title: "Locations", purpose: "Displays company offices, regional operations, addresses, maps, contact details and relevant location information for customers, partners and visitors.", pending: true },
-  { path: "/about/awards-and-recognition", title: "Awards & Recognition", purpose: "Showcases verified awards, certifications, achievements, recognition and professional accomplishments received by the organization.", pending: true },
   { path: "/careers", title: "Careers", purpose: "Publishes job vacancies, career opportunities, company culture, employee benefits and recruitment information." },
   { path: "/news", title: "News", purpose: "Publishes company announcements, business developments, product announcements, partnerships, milestones and official news." },
   { path: "/media-and-press-kit", title: "Media & Press Kit", purpose: "Provides press releases, approved brand assets, company information, media kits and resources for journalists and media professionals." },
@@ -272,43 +271,22 @@ const deals: Def[] = [
 /* ------------------------------------------------------------------ */
 /* Generator                                                           */
 /* ------------------------------------------------------------------ */
-const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
-// "Explains security practices, access controls and monitoring." -> ["Security practices", "Access controls", "Monitoring"]
-function items(purpose: string): string[] {
-  const body = purpose.replace(/\.$/, "").replace(/^[A-Z][a-z]+s\s+(?:the\s+)?/, "");
-  const head = body.split(/\s+(?:for|to|that|through|helping|including|with|based on|relating to|covering|designed to|addressing|connected to|without)\s+/)[0];
-  return head
-    .split(/,\s*|\s+and\s+/)
-    .map((x) => x.trim().replace(/^(?:the|company's|customer|relevant|other)\s+/i, ""))
-    .map((x) => x.replace(/^and\s+/i, ""))
-    .filter((x) => x.length > 2 && !/^(explaining|providing)\b/i.test(x))
-    .slice(0, 8)
-    .map(cap);
-}
-
-const rot = <T,>(a: T[], n: number) => a.map((_, k) => a[(k + n) % a.length]);
-
 function build(defs: Def[], category: CategoryKey, key: keyof typeof F): PageDef[] {
   const fw = F[key];
   const paths = defs.map((d) => d.path);
   return defs.map((d, i) => {
-    const list = items(d.purpose);
-    const t = d.title.toLowerCase();
-    const host = d.nav ? ` It is designed to be served at ${d.nav}${d.group ? ` as part of the ${d.group}` : ""}.` : "";
-    const verify = d.pending
-      ? `Some of what belongs on this page depends on verified records, such as names, figures, dates or offer terms. Lead27 publishes those details only once they are confirmed, so this page currently explains what will appear here and how to ask about it.`
-      : `This page describes the ${t} area and the standards Lead27 applies to it. Where a specific record, document or figure is needed, Lead27 shares it once it is confirmed rather than estimating it.`;
+    // Every page already has its own written sections (corporate-deep). The shared framework text (section context,
+    // "who this is for", "how it works", principles, FAQs, "key takeaways") was identical across dozens of unrelated
+    // pages, so it is no longer added. Only what is specific to this page is shown.
+    const deep = corporateDeep[d.path] ?? [];
+    const planned = d.nav ? `This service is planned for ${d.nav}${d.group ? ` as part of the ${d.group}` : ""}. ` : "";
     const sections: Section[] = [
-      { heading: "Overview", body: [`${d.title}: ${d.purpose}${host}`, fw.context, `This page is part of the ${fw.label} section of the Lead27 website.`] },
-      { heading: "What You Will Find Here", body: [`The ${t} page covers the following:`], bullets: list.length >= 3 ? list : rot(fw.principles, i).slice(0, 4) },
-      ...(corporateDeep[d.path] ?? []),
-      { heading: "Who This Is For", body: [`${d.title} is written for several audiences:`], bullets: rot(fw.audience, i).slice(0, 4) },
-      { heading: "How It Works", body: [`A simple process applies to ${t}:`], bullets: fw.how },
-      { heading: "Our Principles", body: [`Lead27 follows these principles across ${fw.label.toLowerCase()}:`], bullets: rot(fw.principles, i) },
-      { heading: "What We Publish And When", body: [verify, "If you need information that is not shown here, contact the team and explain what you are looking for. Requests are answered directly rather than with generic material."] },
-      { heading: "Frequently Asked Questions", body: rot(fw.faqs, i).map(([q, a]) => `${q} ${a}`) },
-      { heading: "Next Steps", body: [fw.next, "You can also use the site search in the header, or browse the full site map."] },
-      { heading: "Key Takeaways", body: [`${d.title} at Lead27 in brief:`], bullets: [cap(d.purpose.split(",")[0].replace(/\.$/, "")), rot(fw.principles, i)[0], d.pending ? "Details appear only once they are verified" : "Information is kept current and accurate", fw.next.split(",")[0]] },
+      ...(deep.length ? [] : [{ heading: "Overview", body: [d.purpose] }]),
+      ...deep,
+      ...(d.pending || d.nav
+        ? [{ heading: "Availability", body: [`${planned}${d.pending ? "Names, figures, dates and offer terms are published only once they are confirmed, so this page describes what it will cover and nothing more." : "Details are added as they are confirmed."}`] }]
+        : []),
+      { heading: "Next Steps", body: [fw.next] },
     ];
     return {
       path: d.path,

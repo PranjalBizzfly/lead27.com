@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { PageDef } from "@/content/types";
 import { pageByPath } from "@/content/pages";
+import { publicPath } from "@/content/urls";
 import { themes } from "@/content/site";
 import type { Faq } from "@/content/faq";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -42,7 +43,7 @@ export function Breadcrumbs({ trail }: { trail: { label: string; href: string }[
             {i === rest.length - 1 ? (
               <span aria-current="page" className="ml-1 truncate text-brass">{toTitleCase(t.label)}</span>
             ) : (
-              <Link href={t.href} className="ml-1 text-muted transition-colors hover:text-brass">{toTitleCase(t.label)}</Link>
+              <Link href={publicPath(t.href)} className="ml-1 text-muted transition-colors hover:text-brass">{toTitleCase(t.label)}</Link>
             )}
           </li>
         ))}
@@ -82,9 +83,9 @@ type Action = { label: string; href: string };
 export const btnPrimary = "btn-magnetic group inline-flex items-center gap-2 rounded-xl bg-accent px-6 py-3 text-sm font-semibold text-white shadow-[0_10px_30px_-12px_rgb(37_99_235/0.7),inset_0_1px_0_rgb(255_255_255/0.18)] transition duration-300 hover:-translate-y-0.5 hover:bg-accent-hover sm:px-7 sm:py-3.5 sm:text-base";
 export const btnGhost = "inline-flex items-center gap-2 rounded-xl border border-line bg-surface/60 px-6 py-3 text-sm font-semibold text-ink backdrop-blur-md transition duration-300 hover:-translate-y-0.5 hover:border-brass/50 hover:text-brass sm:px-7 sm:py-3.5 sm:text-base";
 
-export function Hero({ eyebrow, title, intro, status, trail, badges = [], primary, secondary, children, mockup }: { eyebrow: string; title: string; intro: string; status?: PageDef["status"]; trail?: { label: string; href: string }[]; badges?: string[]; primary?: Action; secondary?: Action; children?: React.ReactNode; mockup?: React.ReactNode }) {
+export function Hero({ eyebrow, title, intro, status, trail, badges = [], primary, secondary, children, mockup, compact = false }: { compact?: boolean; eyebrow: string; title: string; intro: string; status?: PageDef["status"]; trail?: { label: string; href: string }[]; badges?: string[]; primary?: Action; secondary?: Action; children?: React.ReactNode; mockup?: React.ReactNode }) {
   return (
-    <section data-dz-pause className="inner-hero relative flex items-center overflow-hidden py-10 sm:min-h-[460px] sm:py-16 md:min-h-[520px] md:py-20">
+    <section data-dz-pause className={compact ? "inner-hero relative flex items-center overflow-hidden py-8 sm:py-12" : "inner-hero relative flex items-center overflow-hidden py-10 sm:min-h-[460px] sm:py-16 md:min-h-[520px] md:py-20"}>
       <FxLayer />
       <div aria-hidden className="hero-depth">
         <div className="hero-grid absolute inset-0" />
@@ -122,12 +123,12 @@ export function Hero({ eyebrow, title, intro, status, trail, badges = [], primar
             {(primary || secondary) && (
               <div className="flex flex-wrap items-center gap-3 pt-2 sm:gap-4">
                 {primary && (
-                  <Link href={primary.href} className={btnPrimary}>
+                  <Link href={publicPath(primary.href)} className={btnPrimary}>
                     {toTitleCase(primary.label)}
                     <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </Link>
                 )}
-                {secondary && <Link href={secondary.href} className={btnGhost}>{toTitleCase(secondary.label)}</Link>}
+                {secondary && <Link href={publicPath(secondary.href)} className={btnGhost}>{toTitleCase(secondary.label)}</Link>}
               </div>
             )}
             {children}
@@ -151,7 +152,7 @@ export function SectionHeader({ badge, title, subtitle }: { badge?: string; titl
 
 export function PageCard({ p, index }: { p: PageDef; index?: number }) {
   return (
-    <Link href={p.path} className="card-lift dz-tilt glass group flex h-full flex-col rounded-2xl p-6">
+    <Link href={publicPath(p.path)} className="card-lift dz-tilt glass group flex h-full flex-col rounded-2xl p-6">
       <div className="flex items-center justify-between gap-3 text-xs font-bold uppercase tracking-wider text-brass">
         <span className="truncate">{toTitleCase(p.eyebrow)}</span>
         {index !== undefined && <span className="font-display text-base text-muted/60 transition-colors group-hover:text-brass">{String(index + 1).padStart(2, "0")}</span>}
@@ -179,7 +180,7 @@ export function ThemeCards() {
     <ul className="grid gap-5 lg:grid-cols-3">
       {themes.map((t, i) => (
         <li key={t.key} className="reveal dz-persp">
-          <Link href={t.path} className="card-lift dz-tilt glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-8">
+          <Link href={publicPath(t.path)} className="card-lift dz-tilt glass group relative flex h-full flex-col overflow-hidden rounded-2xl p-8">
             <span className="font-display text-6xl text-muted/30 transition group-hover:text-brass">0{i + 1}</span>
             <h3 className="mt-4 font-display text-2xl text-ink">
               {t.poleA} <span className="text-brass">vs.</span> {t.poleB}
@@ -205,7 +206,7 @@ export function RelatedLinks({ paths }: { paths: string[] }) {
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((p) => (
             <li key={p.path} className="reveal dz-persp">
-              <Link href={p.path} className="card-lift dz-tilt glass group flex h-full items-center justify-between gap-4 rounded-xl p-5">
+              <Link href={publicPath(p.path)} className="card-lift dz-tilt glass group flex h-full items-center justify-between gap-4 rounded-xl p-5">
                 <div className="min-w-0">
                   <h3 className="text-sm font-semibold text-ink transition-colors group-hover:text-brass">{toTitleCase(p.title)}</h3>
                   <p className="mt-1 line-clamp-1 text-xs text-muted">{p.description}</p>
@@ -222,7 +223,7 @@ export function RelatedLinks({ paths }: { paths: string[] }) {
   );
 }
 
-export function CTA({ title = "Stay Close To The Conversation", text = "Receive official LEAD27 announcements, including future edition dates once they are confirmed.", href = "/stay-informed", label = "Stay Informed", secondaryHref = "/contact", secondaryLabel = "Contact Us" }: { title?: string; text?: string; href?: string; label?: string; secondaryHref?: string; secondaryLabel?: string }) {
+export function CTA({ title = "Stay Close To The Conversation", text = "Receive official LEAD27 announcements, including future edition dates once they are confirmed.", href = "/stay-informed", label = "Stay Informed", secondaryHref = "/contact", secondaryLabel = "Contact Us", eyebrow = "LEAD27 Updates" }: { eyebrow?: string; title?: string; text?: string; href?: string; label?: string; secondaryHref?: string; secondaryLabel?: string }) {
   return (
     <section className="px-4 py-12 sm:px-6 sm:py-16 md:py-20 lg:px-8">
       <div className="glass-accent reveal relative mx-auto max-w-[1500px] overflow-hidden rounded-3xl">
@@ -233,17 +234,17 @@ export function CTA({ title = "Stay Close To The Conversation", text = "Receive 
         </div>
         <div className="relative z-10 grid items-center gap-8 px-6 py-10 sm:px-10 sm:py-14 md:grid-cols-[1.4fr_1fr] md:px-14">
           <div>
-            <Eyebrow>LEAD27 Updates</Eyebrow>
+            <Eyebrow>{eyebrow}</Eyebrow>
             <h2 className="mt-4 font-display text-2xl font-bold leading-tight tracking-tight text-ink text-balance sm:text-3xl md:text-4xl">{toTitleCase(title)}</h2>
             <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:mt-4 sm:text-base md:text-lg">{text}</p>
           </div>
           <div className="flex flex-col gap-3 sm:flex-row md:justify-end">
-            <Link href={href} className={`${btnPrimary} justify-center`}>
+            <Link href={publicPath(href)} className={`${btnPrimary} justify-center`}>
               {toTitleCase(label)}
               <Arrow className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             {secondaryHref && (
-              <Link href={secondaryHref} className={`${btnGhost} justify-center`}>
+              <Link href={publicPath(secondaryHref)} className={`${btnGhost} justify-center`}>
                 {secondaryLabel && toTitleCase(secondaryLabel)}
               </Link>
             )}

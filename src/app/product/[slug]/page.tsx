@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import "../../landing.css";
 import "../../landing-header.css";
 import "../../product-pages.css";
+import { PageFaq } from "@/components/PageFaq";
 import { buildSiteMenu } from "@/content/menu";
 import { ProductPage } from "@/components/landing/ProductPages";
 import { PRODUCT_PAGES, type ProductSlug } from "@/content/product-pages";
@@ -29,5 +30,5 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   if (!isSlug(slug)) notFound();
-  return <ProductPage slug={slug} menu={buildSiteMenu()} />;
+  return <ProductPage slug={slug} menu={buildSiteMenu()} faq={slug === "faq" ? undefined : <PageFaq path={`/product/${slug}`} />} />;
 }

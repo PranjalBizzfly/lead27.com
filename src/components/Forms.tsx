@@ -9,7 +9,7 @@ import { salesforgeTracking } from "@/lib/salesforge/client";
 
 type State = { kind: "idle" | "sending" | "ok" | "error"; message?: string; errors?: Record<string, string> };
 
-const CONTACT_INITIAL = { name: "", email: "", phone: "", country: DEFAULT_COUNTRY, organisation: "", topic: "General", message: "", consent: "" };
+const CONTACT_INITIAL = { name: "", email: "", phone: "", country: DEFAULT_COUNTRY, organisation: "", topic: "General", topicOther: "", message: "", consent: "" };
 
 async function submit(url: string, data: Record<string, unknown>): Promise<State> {
   try {
@@ -96,6 +96,13 @@ export function ContactForm() {
         </select>
         <FieldError id="c-topic" error={errors.topic} />
       </div>
+      {form.values.topic === "Other" && (
+        <div className="sm:col-span-2">
+          <label htmlFor="c-topicOther" className="mb-1 block text-sm font-medium">Please specify *</label>
+          <input {...field("topicOther")} maxLength={80} placeholder="What is your enquiry about?" className={input} />
+          <FieldError id="c-topicOther" error={errors.topicOther} />
+        </div>
+      )}
       <div className="sm:col-span-2">
         <label htmlFor="c-message" className="mb-1 block text-sm font-medium">Message *</label>
         <textarea {...field("message")} maxLength={4000} rows={6} className={input} />
@@ -114,7 +121,7 @@ export function ContactForm() {
             aria-describedby={errors.consent ? "c-consent-error" : undefined}
             className="mt-1 h-4 w-4 accent-[var(--color-brass)]"
           />
-          <span>I agree that my data is processed to answer my enquiry, as described in the <Link href="/privacy-policy" className="underline">privacy policy</Link>.</span>
+          <span>I agree that my data is processed to answer my enquiry, as described in the <Link href="/company/privacy-policy" className="underline">privacy policy</Link>.</span>
         </label>
         <FieldError id="c-consent" error={errors.consent} />
       </div>

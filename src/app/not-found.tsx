@@ -10,7 +10,7 @@ export default function NotFound() {
         <p className="mt-4 text-paper/70">The link may be outdated. Try the site map or return home.</p>
         <div className="mt-8 flex gap-3">
           <Link href="/" className="rounded-full bg-brass px-6 py-3 text-ink">Home</Link>
-          <Link href="/site-map" className="rounded-full border border-paper/30 px-6 py-3">Site Map</Link>
+          <Link href="/company/site-map" className="rounded-full border border-paper/30 px-6 py-3">Site Map</Link>
         </div>
       </Container>
     </section>

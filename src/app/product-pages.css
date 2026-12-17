@@ -118,8 +118,23 @@
 .pp-cta::before{content:"";position:absolute;inset:-1px;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from var(--dz-ang),transparent 0deg,color-mix(in srgb,var(--primary) 80%,transparent) 70deg,transparent 150deg,transparent 220deg,color-mix(in srgb,#60a5fa 55%,transparent) 290deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:dzSpin 6s linear infinite}
 @media (max-width:480px){.pp-plane{display:none}}
 
-/* Fair Price Guarantee link card on the pricing page */
+/* Fair Pricing link card on the pricing page */
 .fp-promo{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 26px;background:var(--surface)}
 .fp-promo h3{font-family:var(--font-heading);font-size:19px;font-weight:700;color:var(--text)}
 .fp-promo p{margin-top:4px;font-size:14.5px;color:var(--text-muted)}
 @media (max-width:720px){.fp-promo{flex-direction:column;align-items:flex-start}}
+
+/* Pricing page tabs: Pricing / Fair Pricing / Offers */
+.pt-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:40px;padding:5px;width:min(100%,480px);border-radius:999px;border:1px solid var(--border);background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);box-shadow:0 18px 40px -28px var(--brand-indigo)}
+.pt-tabs button{position:relative;min-height:46px;padding:0 14px;border:0;border-radius:999px;background:none;font:inherit;font-size:14.5px;font-weight:700;color:var(--text-muted);cursor:pointer;white-space:nowrap;transition:color .2s}
+.pt-tabs button:hover{color:var(--text)}
+.pt-tabs button[data-active=true]{color:#fff}
+.pt-tabs button span{position:relative;z-index:1}
+.pt-pill{position:absolute;inset:0;border-radius:999px;background:var(--brand-grad);box-shadow:0 10px 22px -10px var(--brand-indigo)}
+.pt-tabs button:focus-visible{outline:2px solid var(--brand-teal);outline-offset:2px}
+@media(max-width:420px){.pt-tabs button{padding:0 6px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){.pt-tabs button{transition:none}}
+/* Tabs sit in a sticky bar under the site header so they stay reachable while a section is open. */
+.pt-bar{position:sticky;top:72px;z-index:30;padding:10px 0;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.pt-bar .pt-tabs{margin:0 auto}
+.pp-hero:has(+ .pt-bar){padding-bottom:36px}

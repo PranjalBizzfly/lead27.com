@@ -5,7 +5,7 @@ export const dealsDeep: Record<string, Section[]> = {
     {
       heading: "How Lead27 Thinks About Campaigns",
       body: [
-        "Lead27 runs a small number of seasonal and audience-specific campaigns each year. Each one has its own page in this section so you can understand the idea behind it before anything goes live. At the moment no offer is active, and these pages exist to explain how campaigns work rather than to sell one.",
+        "Lead27 runs a small number of seasonal and audience-specific campaigns each year. Each one has its own page in this section so you can understand the idea behind it before anything goes live. Offer details are published only once they are confirmed, and these pages exist to explain how campaigns work rather than to sell one.",
         "We treat a campaign as a planning moment, not a pressure tactic. The aim is to give teams a sensible point in the year to review their prospecting needs and choose the plan that fits them.",
       ],
       bullets: [
@@ -37,9 +37,9 @@ export const dealsDeep: Record<string, Section[]> = {
       ],
     },
     {
-      heading: "Reading These Pages While Nothing Is Live",
+      heading: "Reading These Pages Before An Offer Is Confirmed",
       body: [
-        "Each campaign page explains why the season or audience matters, how to prepare and what to check. None of them contain prices, codes or dates, because none have been announced. If you see a Lead27 offer elsewhere that is not reflected here, treat it with caution and contact us to confirm.",
+        "Each campaign page explains why the season or audience matters, how to prepare and what to check. None of them contain prices or codes, because none have been confirmed. If you see a Lead27 offer elsewhere that is not reflected here, treat it with caution and contact us to confirm.",
       ],
     },
   ],

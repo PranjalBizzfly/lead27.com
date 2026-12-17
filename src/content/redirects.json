@@ -991,7 +991,7 @@
  },
  {
   "source": "/about/awards",
-  "destination": "/about/awards-and-recognition",
+  "destination": "/company/recognition",
   "permanent": true
  },
  {
@@ -1096,12 +1096,12 @@
  },
  {
   "source": "/legal/terms",
-  "destination": "/legal-centre/terms-and-conditions",
+  "destination": "/company/terms-of-use",
   "permanent": true
  },
  {
   "source": "/legal/privacy",
-  "destination": "/legal-centre/privacy-policy",
+  "destination": "/company/privacy-policy",
   "permanent": true
  },
  {
@@ -1387,6 +1387,36 @@
  {
   "source": "/hall-of-fame/:slug",
   "destination": "/board-and-hall-of-fame/:slug",
+  "permanent": true
+ },
+ {
+  "source": "/company/legal-centre/privacy-policy",
+  "destination": "/company/privacy-policy",
+  "permanent": true
+ },
+ {
+  "source": "/company/legal-centre/terms-and-conditions",
+  "destination": "/company/terms-of-use",
+  "permanent": true
+ },
+ {
+  "source": "/terms-of-service",
+  "destination": "/company/terms-of-use",
+  "permanent": true
+ },
+ {
+  "source": "/about/awards-and-recognition",
+  "destination": "/company/recognition",
+  "permanent": true
+ },
+ {
+  "source": "/company/about/awards-and-recognition",
+  "destination": "/company/recognition",
+  "permanent": true
+ },
+ {
+  "source": "/conference/about/awards-and-recognition",
+  "destination": "/company/recognition",
   "permanent": true
  }
 ]

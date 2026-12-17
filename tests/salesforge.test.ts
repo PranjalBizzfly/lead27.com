@@ -29,6 +29,7 @@ const fast = { delaysMs: [1, 1, 1], timeoutMs: 500, logger };
 
 const SAMPLE: Record<string, Record<string, string>> = {
   contact: { name: "Asha Rao", phone: "+919800000000", email: "a@b.co", message: "Hello there", topic: "General", organisation: "Acme", secret_hack: "x", extra: "no" },
+  "book-demo": { name: "Asha Rao", phone: "+919800000000", email: "a@b.co", message: "Demo please", company: "Acme", preferred_time: "2030-01-15 11:00 (Asia/Kolkata)" },
   "access-request": { name: "Asha Rao", phone: "+919800000000", email: "a@b.co", message: "Hi", company: "Acme", password: "pw" },
 };
 
