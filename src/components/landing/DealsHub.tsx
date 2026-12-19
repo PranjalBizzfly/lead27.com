@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useState, type CSSProperties } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ALL_CAMPAIGNS } from "@/content/campaigns";
+import { ALL_CAMPAIGNS, CAMPAIGN_DEFS } from "@/content/campaigns";
+import { dealPath } from "@/content/offer-slugs";
 import { OFFER_CATEGORIES, daysBetween, offerStatus, publicOffers, useLiveOffers, useToday, type Offer, type OfferCategoryId } from "@/content/offers";
 import { themeOf, type OfferThemeId } from "@/content/offer-themes";
-import { OFFERS_HREF } from "@/lib/offer";
+
 import { usePub } from "@/lib/public-path";
 import { Countdown } from "./lead27/PromoPopup";
 import { openBookDemo } from "@/lib/demo";
@@ -22,6 +23,8 @@ import "./deals-hub.css";
 type Status = "active" | "upcoming" | "draft" | "expired";
 interface Deal {
   id: string;
+  /** Campaign definition: decides the address of the offer's own page. Absent for one-off offers outside the calendar. */
+  defId?: string;
   name: string;
   occasion: string;
   category: OfferCategoryId;
@@ -44,7 +47,7 @@ const ICONS: Record<OfferCategoryId, string> = {
 const Ico = ({ d, size = 20 }: { d: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
 );
-const PRICING_HREF = "/product/pricing";
+const PRICING_HREF = "/product/pricing#pricing";
 const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const short = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
@@ -62,7 +65,7 @@ function buildDeals(today: string): Deal[] {
     const offer = c.published ? offers.get(c.id) : undefined;
     const ended = c.endDate < today, started = c.startDate <= today;
     const status: Status = ended ? "expired" : offer && started ? "active" : !offer && started ? "draft" : "upcoming";
-    out.push({ id: c.id, name: offer?.name ?? c.name, occasion: c.occasion, category: c.category, theme: c.theme, start: c.startDate, end: c.endDate, status, draft: !offer, offer });
+    out.push({ id: c.id, defId: c.defId, name: offer?.name ?? c.name, occasion: c.occasion, category: c.category, theme: c.theme, start: c.startDate, end: c.endDate, status, draft: !offer, offer });
     have.add(c.id);
   }
   // Confirmed one-off or feed offers that are not part of the calendar.
@@ -87,6 +90,8 @@ function Card({ d, today, i, featured }: { d: Deal; today: string; i: number; fe
   const reduced = useReducedMotion();
   const th = themeOf(d.theme);
   const style = { "--dh-bg": th.gradient, "--dh-ac": th.accent, "--dh-lights": th.lights ?? "none", "--dh-lsize": th.lightsSize ?? "auto", "--i": i } as CSSProperties;
+  const def = d.defId ? CAMPAIGN_DEFS.find((x) => x.id === d.defId) : undefined;
+  const detailHref = def ? pub(dealPath(def)) : undefined;
   const left = daysBetween(today, d.end) + 1;
   const toStart = daysBetween(today, d.start);
   const [, m, day] = d.start.split("-").map(Number);
@@ -124,15 +129,11 @@ function Card({ d, today, i, featured }: { d: Deal; today: string; i: number; fe
           <li><span>Status</span><b>{when}</b></li>
           {d.offer?.plan && <li><span>Plan</span><b>{d.offer.plan}</b></li>}
         </ul>
-        {d.offer?.terms && <details className="dh-terms"><summary>Terms</summary><p>{d.offer.terms}</p></details>}
-        {d.status === "active" && d.offer ? (
-          <div className="dh-actions">
-            <Link className="dh-btn" href={pub(OFFERS_HREF)}>Explore Offer</Link>
-            {featured && <Link className="dh-btn dh-btn-ghost" href={pub(PRICING_HREF)}>View Plans</Link>}
-          </div>
-        ) : d.status !== "expired" ? (
-          <div className="dh-actions"><Link className="dh-btn dh-btn-ghost" href={pub(PRICING_HREF)}>View Plans</Link></div>
-        ) : null}
+        {d.offer?.terms && <details className="dh-terms dh-above"><summary>Terms</summary><p>{d.offer.terms}</p></details>}
+        <div className="dh-actions">
+          {detailHref && <Link className="dh-btn dh-stretch" href={detailHref} aria-label={`View offer: ${d.name}`}>View Offer</Link>}
+          {d.status !== "expired" && <Link className="dh-btn dh-btn-ghost dh-above" href={pub(PRICING_HREF)}>View Plans</Link>}
+        </div>
       </div>
     </motion.article>
   );
@@ -144,6 +145,7 @@ function LiveBanner({ d, today }: { d: Deal; today: string }) {
   const pub = usePub();
   const reduced = useReducedMotion();
   const th = themeOf(d.theme);
+  const def = d.defId ? CAMPAIGN_DEFS.find((x) => x.id === d.defId) : undefined;
   const left = daysBetween(today, d.end) + 1;
   const span = daysBetween(d.start, d.end) + 1;
   const pct = Math.min(100, Math.max(4, Math.round(((span - left + 1) / span) * 100)));
@@ -158,7 +160,8 @@ function LiveBanner({ d, today }: { d: Deal; today: string }) {
         <h3>{d.name}</h3>
         <p className="dh-banner-sub">Running {short(d.start)} to {fmt(d.end)}. The offer details have not been announced yet, so nothing is on offer until they are. This page updates by itself the moment they are.</p>
         <div className="dh-actions">
-          <Link className="dh-btn dh-btn-light" href={pub(PRICING_HREF)}>View Plans</Link>
+          {def && <Link className="dh-btn dh-btn-light" href={pub(dealPath(def))}>View Offer</Link>}
+          <Link className={`dh-btn ${def ? "dh-btn-outline" : "dh-btn-light"}`} href={pub(PRICING_HREF)}>View Plans</Link>
           <button type="button" className="dh-btn dh-btn-outline" onClick={openBookDemo}>Book a Demo</button>
         </div>
       </div>

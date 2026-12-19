@@ -1,6 +1,6 @@
 import "./variants.css";
 
-export type Variant = "story" | "tension" | "chapters" | "agenda" | "flow" | "index";
+export type Variant = "story" | "tension" | "chapters" | "agenda" | "flow" | "index" | "platform" | "support" | "reading";
 
 /* Hero art, one distinct animated SVG per presentation. Pure illustration: no figures, names or claims. */
 export function HeroArt({ variant }: { variant: Variant }) {
@@ -50,6 +50,38 @@ export function HeroArt({ variant }: { variant: Variant }) {
           <path className="vh-draw" d="M50 160H430" stroke="url(#hg)" strokeWidth="4" strokeLinecap="round" fill="none" />
           {[50, 145, 240, 335, 430].map((x, i) => <g key={x} className="vh-pop" style={{ animationDelay: `${0.3 + i * 0.35}s` }}><circle cx={x} cy={160} r="22" fill="var(--color-surface)" stroke="url(#hg)" strokeWidth="4" /><text x={x} y="166" textAnchor="middle" className="vh-num-s">{i + 1}</text></g>)}
           <circle className="vh-packet" r="7" cy="160" fill="var(--brand-teal)" />
+        </svg>
+      )}
+      {variant === "platform" && (
+        <svg viewBox="0 0 480 320">{g("hg")}
+          {[[80, 70], [400, 70], [80, 250], [400, 250], [240, 40], [240, 280]].map(([x, y], i) => (
+            <g key={i}>
+              <path d={`M240 160L${x} ${y}`} stroke="url(#hg)" strokeWidth="2.5" strokeLinecap="round" opacity=".5" />
+              <circle className="vh-hop" r="5" fill="var(--brand-teal)" style={{ ["--hx" as string]: `${x - 240}px`, ["--hy" as string]: `${y - 160}px`, animationDelay: `${i * 0.55}s`, transformOrigin: "240px 160px" }} cx="240" cy="160" />
+              <g className="vh-pop" style={{ animationDelay: `${0.2 + i * 0.15}s` }}><rect x={x - 26} y={y - 20} width="52" height="40" rx="12" fill="var(--color-surface)" stroke="url(#hg)" strokeWidth="3" /><rect x={x - 14} y={y - 4} width="28" height="6" rx="3" fill="currentColor" opacity=".25" /></g>
+            </g>
+          ))}
+          <g className="vh-pop"><circle cx="240" cy="160" r="34" fill="url(#hg)" /><text x="240" y="172" textAnchor="middle" className="vh-core">L</text></g>
+        </svg>
+      )}
+      {variant === "support" && (
+        <svg viewBox="0 0 480 320">{g("hg")}
+          {[{ x: 40, w: 250, y: 40, a: 0, own: false }, { x: 190, w: 250, y: 120, a: 0.9, own: true }, { x: 40, w: 200, y: 200, a: 1.8, own: false }].map((b, i) => (
+            <g key={i} className="vh-bub" style={{ animationDelay: `${b.a}s` }}>
+              <rect x={b.x} y={b.y} width={b.w} height="64" rx="22" fill={b.own ? "url(#hg)" : "var(--color-surface)"} stroke={b.own ? "none" : "var(--color-line)"} strokeWidth="2" />
+              <rect x={b.x + 22} y={b.y + 20} width={b.w - 90} height="9" rx="4.5" fill={b.own ? "#fff" : "currentColor"} opacity={b.own ? 0.85 : 0.25} />
+              <rect x={b.x + 22} y={b.y + 38} width={b.w - 140} height="9" rx="4.5" fill={b.own ? "#fff" : "currentColor"} opacity={b.own ? 0.55 : 0.18} />
+            </g>
+          ))}
+          <g className="vh-bub" style={{ animationDelay: "2.7s" }}>{[0, 1, 2].map((d) => <circle key={d} className="vh-dot" cx={80 + d * 18} cy="296" r="5" fill="var(--brand-indigo)" style={{ animationDelay: `${d * 0.18}s` }} />)}</g>
+        </svg>
+      )}
+      {variant === "reading" && (
+        <svg viewBox="0 0 480 320">{g("hg")}
+          <rect x="110" y="20" width="260" height="280" rx="18" fill="var(--color-surface)" stroke="var(--color-line)" strokeWidth="2" />
+          <rect x="140" y="52" width="130" height="14" rx="7" fill="url(#hg)" />
+          {Array.from({ length: 9 }, (_, i) => <rect key={i} x="140" y={88 + i * 22} width={i % 4 === 3 ? 120 : 200} height="8" rx="4" fill="currentColor" opacity=".2" />)}
+          <rect className="vh-read" x="132" y="84" width="216" height="16" rx="6" fill="var(--brand-indigo)" opacity=".14" />
         </svg>
       )}
       {variant === "index" && (

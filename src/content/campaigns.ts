@@ -79,14 +79,14 @@ export interface CampaignContent {
   /** Optional: the approved discount as a whole-number percentage (20 means "20% OFF"). Leave out unless the exact figure is approved. */
   discountPercent?: number;
   terms: string;
-  /** Plan it applies to, named as on the pricing page (Free, Growth, Scale). Leave out for all plans. */
+  /** Plan it applies to, named as on the pricing page (Free, Pro, Business). Leave out for all plans. */
   plan?: string;
 }
 
 /** The approved Lead27 offers, keyed by campaign id (every year) or `${id}-${year}` (one year only).
     EMPTY ON PURPOSE: add an entry only when the team has approved the exact offer. Example (do not publish as is):
     "christmas-special": { enabled: true, title: "<offer title>", description: "<one line>", benefit: "<exact approved benefit>",
-      terms: "<approved terms, including the dates>", plan: "Growth" }
+      terms: "<approved terms, including the dates>", plan: "Pro" }
     The campaign's dates come from the calendar below (Christmas Special runs 15 to 31 December every year), so once an
     entry exists it starts on the 15th by itself and ends on the 31st, and the banner then moves to the next campaign. */
 export const CAMPAIGN_CONTENT: Record<string, CampaignContent> = {};

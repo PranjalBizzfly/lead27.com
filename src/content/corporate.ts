@@ -5,6 +5,8 @@
 // marked "pending" (noindex) until real details are supplied.
 import type { CategoryKey, PageDef, Section } from "./types";
 import { corporateDeep } from "./corporate-deep";
+import { CAMPAIGN_DEFS } from "./campaigns";
+import { dealPath } from "./offer-slugs";
 
 type Def = { path: string; title: string; purpose: string; pending?: boolean; hub?: boolean; nav?: string; group?: string };
 
@@ -268,6 +270,13 @@ const deals: Def[] = [
   deal("secret-deal", "Secret Deal", "Provides exclusive, invitation based, referral based or targeted offers with special pricing and access conditions."),
 ];
 
+/* Every campaign on the calendar has its own page. The ones above keep theirs; the rest (festivals, Republic Day,
+   Year-End Celebration...) are added here so each campaign has an address. They are left out of the Deals menu, which
+   already lists the main occasions. */
+const haveDealPage = new Set(deals.map((d) => d.path));
+const dealsExtra: Def[] = CAMPAIGN_DEFS.filter((c) => !haveDealPage.has(dealPath(c))).map((c) => deal(c.id, c.name, `Dates, status, offer details, eligibility and terms for the ${c.name} campaign. Details are published only once the team has confirmed them.`));
+const dealPages = [...deals, ...dealsExtra];
+
 /* ------------------------------------------------------------------ */
 /* Generator                                                           */
 /* ------------------------------------------------------------------ */
@@ -313,7 +322,7 @@ export const corporatePages: PageDef[] = [
   ...build(integrity, "integrity", "integrity"),
   ...build(policies, "policies", "policies"),
   ...build(platform, "platform", "platform"),
-  ...build(deals, "deals", "deals"),
+  ...build(dealPages, "deals", "deals"),
 ];
 
 /* Navigation groups for the header and footer (every new page). */

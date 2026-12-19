@@ -21,7 +21,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "When a campaign opens, its page will be updated with the full terms in plain language. If a term is not written on the page, it does not apply.",
       ],
       bullets: [
-        "Which plans are covered: Free, Growth or Scale",
+        "Which plans are covered: Free, Pro or Business",
         "The exact start and end of the offer window",
         "Whether the price applies to the first term only or to renewals",
         "Eligibility, including whether existing customers qualify",
@@ -33,7 +33,7 @@ export const dealsDeep: Record<string, Section[]> = {
       heading: "Preparing Before Any Campaign Opens",
       body: [
         "The best way to benefit from a campaign is to know your needs in advance. Start with the Free plan to see how Lead27 brings Google Maps, LinkedIn and IndiaMART data into one workspace, then estimate how many scored, export-ready leads you need each month.",
-        "With that number in hand, comparing Growth and Scale takes minutes, and you can judge any future offer on facts rather than urgency.",
+        "With that number in hand, comparing Pro and Business takes minutes, and you can judge any future offer on facts rather than urgency.",
       ],
     },
     {
@@ -62,7 +62,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "Note which sources matter most: Google Maps, LinkedIn or IndiaMART",
         "Record how much time manual research and list cleaning currently takes",
         "Check whether AI lead scoring changed which accounts you prioritised",
-        "Estimate next year's monthly lead volume and map it to Growth or Scale",
+        "Estimate next year's monthly lead volume and map it to Pro or Business",
       ],
     },
     {
@@ -222,7 +222,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "Apply your historical conversion rate from lead to meeting",
         "Calculate the number of qualified leads needed each month",
         "Add a margin for leads that score poorly or bounce",
-        "Compare the result with Free, Growth and Scale capacity",
+        "Compare the result with Free, Pro and Business capacity",
       ],
     },
     {
@@ -302,7 +302,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "You have a confirmed prospecting plan for the next two quarters",
         "Someone is named as the owner of the Lead27 workspace",
         "You have tested the Free plan and know which sources you rely on",
-        "Your expected lead volume fits Growth or Scale without guesswork",
+        "Your expected lead volume fits Pro or Business without guesswork",
         "Procurement understands when renewal will fall due",
       ],
     },
@@ -427,7 +427,7 @@ export const dealsDeep: Record<string, Section[]> = {
     {
       heading: "A Half-Year Review Of Plan Fit",
       body: [
-        "Six months of usage tells you whether your plan suits your team. If you regularly run out of capacity, Growth or Scale may be worth considering. If you use far less than you pay for, a smaller plan may be the honest choice.",
+        "Six months of usage tells you whether your plan suits your team. If you regularly run out of capacity, Pro or Business may be worth considering. If you use far less than you pay for, a smaller plan may be the honest choice.",
       ],
       bullets: [
         "Average monthly leads exported",
@@ -538,7 +538,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "How well AI lead scoring matches real outcomes",
         "Quality and freshness of enrichment",
         "How easily leads move from Lead27 into other tools",
-        "Feedback on Free, Growth and Scale plan limits",
+        "Feedback on Free, Pro and Business plan limits",
       ],
     },
     {
@@ -614,7 +614,7 @@ export const dealsDeep: Record<string, Section[]> = {
       ],
       bullets: [
         "Know your monthly lead volume from real usage",
-        "Choose between Growth and Scale on that basis",
+        "Choose between Pro and Business on that basis",
         "Get any internal approval ready in principle",
         "Confirm who holds the payment method",
         "Set a rule: if the terms do not fit your plan, skip it",
@@ -671,7 +671,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "Will your lead volume grow beyond the capped allowance?",
         "How fresh is the data you would receive in later years?",
         "Is support included at the same level as subscribers?",
-        "Would a standard Growth or Scale plan serve you better?",
+        "Would a standard Pro or Business plan serve you better?",
       ],
     },
     {
@@ -711,7 +711,7 @@ export const dealsDeep: Record<string, Section[]> = {
         "You consistently reach Free plan limits",
         "More than one person needs to work leads",
         "You need regular enrichment or SEO reports",
-        "Growth fits your volume; Scale suits growing teams with larger lists",
+        "Pro fits your volume; Business suits growing teams with larger lists",
       ],
     },
     {

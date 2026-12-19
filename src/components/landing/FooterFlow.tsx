@@ -12,7 +12,7 @@ import Link from "next/link";
 import { usePub } from "@/lib/public-path";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
-export type FootPage = { label: string; href: string; newTab?: boolean };
+export type FootPage = { label: string; href: string; newTab?: boolean; /** Small status tag after the link, e.g. "Live" or "Upcoming" on the deals group. */ badge?: { text: string; tone: "live" | "upcoming" } };
 /** `all`: show every link and no group button. */
 export type FootSec = { label: string; href?: string; pages: FootPage[]; all?: boolean; /** links shown before the group button (default 8) */ max?: number };
 const cap = (g: FootSec) => (g.all ? g.pages.length : g.max ?? MAX_LINKS);
@@ -22,12 +22,13 @@ const HEAD_LINKS = 3; // the heading never ends a column without at least this m
 const GROUP_GAP = 36; // group button -> next heading (section 1)
 
 /** A footer link: site paths go through the router, outside / mailto / tel links open normally, no href = plain text. */
-export function FootLink({ label, href: raw, newTab, go }: FootPage & { go: (u: string) => void }) {
+export function FootLink({ label, href: raw, newTab, badge, go }: FootPage & { go: (u: string) => void }) {
   const pub = usePub();
-  if (!raw) return <span>{label}</span>;
+  const tag = badge ? <span className="fx-deal-tag" data-tone={badge.tone}>{badge.text}</span> : null;
+  if (!raw) return <><span>{label}</span>{tag}</>;
   const href = pub(raw);
-  if (!href.startsWith("/")) return <a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>;
-  return <a href={href} onClick={(e) => { e.preventDefault(); go(href); }}>{label}</a>;
+  if (!href.startsWith("/")) return <><a href={href} {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{label}</a>{tag}</>;
+  return <><a href={href} onClick={(e) => { e.preventDefault(); go(href); }}>{label}</a>{tag}</>;
 }
 
 /** Group button: shows the section name (not a page count), one line, cut with an ellipsis past 200px. */
@@ -44,7 +45,7 @@ export function FootSection({ s, go }: { s: FootSec; go: (u: string) => void }) 
       <h4 className="fx-head">{s.label}</h4>
       <ul className="fx-list">
         {s.pages.slice(0, cap(s)).map((p, i) => (
-          <li key={p.href || `${p.label}-${i}`}><FootLink {...p} go={go} /></li>
+          <li key={p.href || `${p.label}-${i}`} className={p.badge ? "fx-deal" : undefined}><FootLink {...p} go={go} /></li>
         ))}
       </ul>
       {s.pages.length > cap(s) && <GroupButton s={s} />}
@@ -92,7 +93,7 @@ function renderTokens(m: Model, idxs: number[], go: (u: string) => void) {
         {run.head && <h4 className="fx-head">{s.label}</h4>}
         {run.links.length > 0 && (
           <ul className="fx-list" aria-label={run.head ? undefined : s.label}>
-            {run.links.map((li) => { const p = m.links[run.g][li]; return <li key={p.href || `${p.label}-${li}`}><FootLink {...p} go={go} /></li>; })}
+            {run.links.map((li) => { const p = m.links[run.g][li]; return <li key={p.href || `${p.label}-${li}`} className={p.badge ? "fx-deal" : undefined}><FootLink {...p} go={go} /></li>; })}
           </ul>
         )}
         {run.btn && <GroupButton s={s} />}

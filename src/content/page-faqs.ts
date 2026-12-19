@@ -72,12 +72,12 @@ const OUTREACH = { q: "Can Lead27 help with outreach?", a: "Yes. Prepare persona
 const EXPORT = { q: "Can I manage and export my leads?", a: "Yes. Organise prospects in My Leads and export them to CSV, with role-based access across your team." };
 const FREE = { q: "Is there a free plan?", a: "Yes. The Free plan includes 3 scrape queries, website enrichment, the lead dashboard with CSV export, and 1 admin user." };
 const CANCEL = { q: "What happens if I cancel?", a: "No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." };
-const API = { q: "Do you offer API access?", a: "Per-org API keys are included from the Growth plan, and API access is part of guided onboarding for teams that need it." };
+const API = { q: "Do you offer API access?", a: "Per-org API keys are included from the Pro plan, and API access is part of guided onboarding for teams that need it." };
 const WHERE = { q: "Where do searches run?", a: "Searches can be queued for your worker machines so nothing needs to stay open in your browser, or run in the browser with the LeadGen extension installed and enabled." };
 const ENRICH = { q: "What does enrichment add to a lead?", a: "Enrichment brings contact details and business context into one view: websites, reviews and social profiles alongside the business record." };
-const COST = { q: "What do the plans cost?", a: "Free is ₹0 and includes 3 scrape queries, website enrichment, the lead dashboard with CSV export and 1 admin user. Growth is ₹2,999 per month and Scale is ₹9,999 per month." };
+const COST = { q: "What do the plans cost?", a: "Free is ₹0 and includes 3 scrape queries, website enrichment, the lead dashboard with CSV export and 1 admin user. Pro is ₹2,999 per month and Business is ₹9,999 per month." };
 const START = { q: "How do I get started?", a: "Create a free workspace; no credit card is required. Run a search, review the leads in My Leads and export your first list." };
-const GROWTH = { q: "Which plan includes AI scoring and outreach?", a: "AI lead scoring and outreach are included from the Growth plan. Multi-source access to LinkedIn and IndiaMART is part of the Scale plan." };
+const GROWTH = { q: "Which plan includes AI scoring and outreach?", a: "AI lead scoring and outreach are included from the Pro plan. Multi-source access to LinkedIn and IndiaMART is part of the Business plan." };
 const TALK = { q: "How do I reach the Lead27 team?", a: "Use the Contact page to send a message about plans, a demo or anything else. Your message goes to the Lead27 team." };
 
 /** Curated sets for routes that are not plain content pages. Keys are internal paths. */

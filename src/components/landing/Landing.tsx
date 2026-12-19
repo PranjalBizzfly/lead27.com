@@ -24,10 +24,14 @@ import { useMdPages, useMdSocials, useSiteContent, withYear } from "@/lib/master
 import { LandingHeader } from "./LandingHeader";
 import { FooterFlow, FootSection, type FootPage, type FootSec } from "./FooterFlow";
 import { PricingOffers } from "./PricingOffers";
+import { CopyrightYear } from "../CopyrightYear";
+import { pickFooterDeals } from "@/lib/footer-deals";
 import { StickyCta } from "./StickyCta";
 import { usePub } from "@/lib/public-path";
 import { Dash } from "./lead27/Dashboards";
-import { ALL_CAMPAIGNS } from "@/content/campaigns";
+import { ALL_CAMPAIGNS, CAMPAIGN_DEFS } from "@/content/campaigns";
+import { dealPath } from "@/content/offer-slugs";
+import { publicPath } from "@/content/urls";
 import { useToday } from "@/content/offers";
 import { FairPricing } from "./FairPricing";
 import { HomeHero } from "./home/HomeHero";
@@ -435,10 +439,6 @@ function Particles() {
 }
 
 /* ---------- footer ---------- */
-const yearSubscribe = () => () => {};
-function Year() {
-  return <>{useSyncExternalStore(yearSubscribe, () => new Date().getFullYear(), () => 2026)}</>;
-}
 
 
 // Social profiles: replace each href with the real Lead27 profile URL.
@@ -510,7 +510,7 @@ export function FooterBar({ go }: { go: (url: string) => void }) {
         </div>
         <div className="fx-bar-2">
           <div className="lpx-container fx-bar-2-in">
-            <div className="fx-copy">{c.brand?.copyright ? withYear(c.brand.copyright) : <>© <Year /> Lead27. All Rights Reserved.</>}</div>
+            <div className="fx-copy">{c.brand?.copyright ? withYear(c.brand.copyright) : <>© <CopyrightYear /> Lead27. All Rights Reserved.</>}</div>
             <div className="fx-made">Made with <a href="https://mengo.si" target="_blank" rel="noopener noreferrer">mengo.si</a></div>
             <nav className="fx-legal" aria-label="Legal">
               {BAR_LINKS.map((l, i) => (
@@ -527,20 +527,29 @@ export function FooterBar({ go }: { go: (url: string) => void }) {
   );
 }
 
-/* "Live Deals" footer group: only the live and nearest few campaigns are listed; the rest stay on the All Live Deals page. */
+/* "Live Deals" footer group, driven by the same campaign calendar as the Offers page (content/campaigns.ts). Each day it lists the
+   campaigns running today (tagged Live) and then the next few (tagged Upcoming); expired ones drop out by themselves. The rest stay
+   on the All Live Deals page. DEAL_CAMPAIGN only tells us which campaign has its own page, so the link goes there; any other
+   campaign links to the Live Deals page. Before the date is known (prerender) only the Live Deals page link is shown. */
 const DEAL_CAMPAIGN: Record<string, string> = { "christmas": "christmas-special", "new year": "new-year-special", "boxing day": "boxing-day", "black friday": "black-friday", "cyber monday": "cyber-monday", "11.11 singles' day": "singles-day", "year-end clearance": "year-end-celebration" };
-const DEALS_SHOWN = 4;
+/** The campaign's own offer page (footer fallback when the menu has no entry for it). */
+const offerHref = (defId: string) => { const def = CAMPAIGN_DEFS.find((d) => d.id === defId); return def ? publicPath(dealPath(def)) : undefined; };
+const DEALS_SHOWN = 6; // up to 5 deals plus the Live Deals page link
 function currentDeals(g: FootSec, today: string): FootSec {
   if (g.label !== "Live Deals") return g;
   const hub = g.pages.find((p) => !DEAL_CAMPAIGN[p.label.toLowerCase()]);
-  const rank = (p: FootPage) => {
-    const def = DEAL_CAMPAIGN[p.label.toLowerCase()];
-    const c = ALL_CAMPAIGNS.filter((x) => x.defId === def && x.endDate >= today).sort((a, b) => a.startDate.localeCompare(b.startDate))[0];
-    if (!c) return 1e9; // no dated campaign ahead: after everything that has dates
-    return c.startDate <= today ? 0 : Math.max(1, Math.round((Date.parse(c.startDate) - Date.parse(today)) / 864e5));
-  };
-  const deals = g.pages.filter((p) => DEAL_CAMPAIGN[p.label.toLowerCase()]).map((p, i) => ({ p, r: today ? rank(p) : 0, i })).sort((a, b) => a.r - b.r || a.i - b.i).map((x) => x.p);
-  return { ...g, href: g.href ?? hub?.href, all: false, max: DEALS_SHOWN, pages: [...deals, ...(hub ? [hub] : [])] };
+  const hubHref = g.href ?? hub?.href ?? "";
+  const pageOf = new Map<string, FootPage>(); // campaign definition -> its own deal page
+  for (const p of g.pages) { const def = DEAL_CAMPAIGN[p.label.toLowerCase()]; if (def) pageOf.set(def, p); }
+  // One window per campaign: its next run that has not ended (dates still waiting for verification are never listed).
+  const seen = new Set<string>();
+  const windows = ALL_CAMPAIGNS.filter((c) => c.datesVerified && c.endDate >= today && !seen.has(c.defId) && !!seen.add(c.defId));
+  const deals: FootPage[] = pickFooterDeals(windows, today).map((d) => ({
+    label: d.name,
+    href: pageOf.get(d.defId)?.href ?? offerHref(d.defId) ?? hubHref,
+    badge: d.status === "live" ? { text: "Live", tone: "live" as const } : { text: "Upcoming", tone: "upcoming" as const },
+  }));
+  return { ...g, href: hubHref || undefined, all: false, max: DEALS_SHOWN, pages: [...deals, ...(hub ? [hub] : [])] };
 }
 
 function Footer({ onEnter, go, menu }: { onEnter: Go; go: (url: string) => void; menu: SiteMenu }) {

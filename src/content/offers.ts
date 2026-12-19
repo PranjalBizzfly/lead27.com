@@ -28,7 +28,7 @@ export interface Offer {
   category: OfferCategoryId;
   name: string;
   description: string;
-  /** Plan it applies to, exactly as named on the pricing page (Free, Growth, Scale), or omit if it applies to all. */
+  /** Plan it applies to, exactly as named on the pricing page (Free, Pro, Business), or omit if it applies to all. */
   plan?: string;
   /** First and last day, inclusive, as YYYY-MM-DD. */
   startDate: string;

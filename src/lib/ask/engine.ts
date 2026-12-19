@@ -1,4 +1,5 @@
 import { rank } from "./match";
+import { matchSmallTalk } from "./smalltalk";
 import { TOPICS, TOPIC_BY_ID } from "./topics";
 import type { AnswerEngine, Reply, Result, Suggestion } from "./types";
 
@@ -20,6 +21,9 @@ const FALLBACK: Reply = {
 
 export const ruleEngine: AnswerEngine = {
   answer(question, ctx) {
+    // Whole-message small talk (hi, thanks, bye, help, Hindi / Marathi phrases) is answered first; real questions fall through.
+    const talk = matchSmallTalk(question);
+    if (talk) return { reply: talk.reply, topicId: null, suggestions: toSuggestions(talk.followups) };
     const { best, others, empty } = rank(TOPICS, question);
     // A bare greeting is all filler words, so it never reaches the matcher.
     if (!best && empty && GREETING.test(question)) { const reply = TOPIC_BY_ID.get("hello")!.answer(ctx); return { reply, topicId: "hello", suggestions: toSuggestions(reply.followups) }; }

@@ -25,7 +25,7 @@ export const solutionsDeep: Record<string, Section[]> = {
     {
       heading: "Choosing The Right Plan For The Product",
       body: [
-        "Lead27 is offered on Free, Growth and Scale plans. The Free plan is a practical way to test the workflow with real searches before committing. Growth and Scale are intended for teams that prospect regularly and need more capacity. The pricing page lists what each plan includes; this page focuses on what the product does.",
+        "Lead27 is offered on Free, Pro and Business plans. The Free plan is a practical way to test the workflow with real searches before committing. Pro and Business are intended for teams that prospect regularly and need more capacity. The pricing page lists what each plan includes; this page focuses on what the product does.",
       ],
     },
     {
@@ -176,7 +176,7 @@ export const solutionsDeep: Record<string, Section[]> = {
     {
       heading: "How Usage Tends To Grow",
       body: [
-        "Many teams begin on the Free plan with a single source and a narrow search. As they settle on a process, they add sources, rely more on scoring to prioritise and move to Growth or Scale when volume and team size justify it.",
+        "Many teams begin on the Free plan with a single source and a narrow search. As they settle on a process, they add sources, rely more on scoring to prioritise and move to Pro or Business when volume and team size justify it.",
       ],
     },
     {

@@ -345,7 +345,7 @@ export const businessSupportDeep: Record<string, Section[]> = {
     {
       heading: "Topics Support Can Help With",
       body: [
-        "Support covers the day-to-day use of the platform across the Free, Growth and Scale plans.",
+        "Support covers the day-to-day use of the platform across the Free, Pro and Business plans.",
       ],
       bullets: [
         "Signing in, account settings and team access",
@@ -382,7 +382,7 @@ export const businessSupportDeep: Record<string, Section[]> = {
         "Qualifying leads: AI lead scoring and enrichment",
         "SEO reports: generating and interpreting reports for prospects",
         "Organising and exporting: lists, fields and export formats",
-        "Plans and billing: Free, Growth and Scale",
+        "Plans and billing: Free, Pro and Business",
       ],
     },
     {
@@ -428,11 +428,11 @@ export const businessSupportDeep: Record<string, Section[]> = {
     {
       heading: "Questions About Plans And Accounts",
       body: [
-        "Lead27 offers Free, Growth and Scale plans. The FAQ explains how they differ in general terms; the pricing page is the source for current plan details.",
+        "Lead27 offers Free, Pro and Business plans. The FAQ explains how they differ in general terms; the pricing page is the source for current plan details.",
       ],
       bullets: [
         "How to start on the Free plan",
-        "When upgrading to Growth or Scale makes sense",
+        "When upgrading to Pro or Business makes sense",
         "How to add or remove team members",
         "How to change or cancel a plan",
       ],
@@ -499,7 +499,7 @@ export const businessSupportDeep: Record<string, Section[]> = {
         "Many teams start on the Free plan without speaking to anyone. Sales is useful when you are deciding between plans, buying for a team or have specific requirements.",
       ],
       bullets: [
-        "Comparing the Growth and Scale plans for your team",
+        "Comparing the Pro and Business plans for your team",
         "Planning use across several users or departments",
         "Understanding how Lead27 fits with your CRM and outreach tools",
         "Questions about procurement, invoicing or security review",

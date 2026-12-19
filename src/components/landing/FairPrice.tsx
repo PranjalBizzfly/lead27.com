@@ -49,7 +49,7 @@ const RULES: { icon: string; title: string; body: string }[] = [
 ];
 
 const STEPS = [
-  { title: "Select A Pricing Plan", body: "Choose the Growth or Scale plan that fits your team." },
+  { title: "Select A Pricing Plan", body: "Choose the Pro or Business plan that fits your team." },
   { title: "Select Your Primary Country", body: "Find your country in the table below to see its tier." },
   { title: "Submit Business Details", body: "Share your registered business name, country and website." },
   { title: "Request Discount Verification", body: "Contact the Lead27 team with your details to start a review." },
@@ -206,7 +206,7 @@ function Content({ contact }: { onEnter: Go; contact: () => void }) {
           </motion.p>
           <motion.div className="pp-hero-actions" {...reveal} transition={{ delay: 0.18, duration: 0.5, ease: EASE }}>
             <button type="button" className="lpx-btn lpx-btn-primary" onClick={toTable}><span className="relative z-10">Find Your Country</span></button>
-            <Link className="lpx-btn lpx-btn-ghost" href="/product/pricing">View Plans</Link>
+            <Link className="lpx-btn lpx-btn-ghost" href="/product/pricing#pricing">View Plans</Link>
           </motion.div>
           <motion.div className="fp-hero-stats" {...reveal} transition={{ delay: 0.24, duration: 0.5, ease: EASE }}>
             <div><b>{COUNTRIES.length}</b><span>Countries Covered</span></div>

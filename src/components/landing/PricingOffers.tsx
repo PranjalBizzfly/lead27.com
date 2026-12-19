@@ -3,7 +3,8 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { OFFER_CATEGORIES, daysBetween, featuredOffer, offerStatus, publicOffers, useLiveOffers, useToday, type Offer, type OfferStatus } from "@/content/offers";
-import { ALL_CAMPAIGNS, upcomingCampaigns } from "@/content/campaigns";
+import { ALL_CAMPAIGNS, CAMPAIGN_DEFS, upcomingCampaigns } from "@/content/campaigns";
+import { dealPath } from "@/content/offer-slugs";
 import { themeOf } from "@/content/offer-themes";
 import { openOffer } from "@/lib/offer";
 import { publicPath } from "@/content/urls";
@@ -26,6 +27,8 @@ const Ico = ({ d, size = 22 }: { d: string; size?: number }) => (
 const fmt = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const short = (iso: string) => new Date(iso + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
 const LABEL: Record<OfferStatus, string> = { active: "Active", upcoming: "Upcoming", expired: "Expired" };
+/** The offer's own page, for any campaign offer (ids are "<campaign>-<year>"); none for one-off offers outside the calendar. */
+const offerPageHref = (id: string) => { const def = CAMPAIGN_DEFS.find((d) => d.id === id.replace(/-\d{4}$/, "")); return def ? publicPath(dealPath(def)) : undefined; };
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
@@ -62,6 +65,7 @@ function Banner({ today }: { today: string }) {
 }
 
 function Card({ o, status, i }: { o: Offer; status: OfferStatus; i: number }) {
+  const href = offerPageHref(o.id);
   return (
     <article className="of-card" data-status={status} style={{ "--i": i } as CSSProperties}>
       <span className="of-badge" data-status={status}><i aria-hidden="true" />{LABEL[status]}</span>
@@ -73,6 +77,7 @@ function Card({ o, status, i }: { o: Offer; status: OfferStatus; i: number }) {
         <div><dt>Valid</dt><dd>{fmt(o.startDate)} to {fmt(o.endDate)}</dd></div>
       </dl>
       {o.terms && <p className="of-terms"><b>Terms:</b> {o.terms}</p>}
+      {href && <Link className="of-btn of-view of-stretch" href={href} aria-label={`View offer: ${o.name}`}>View Offer <span aria-hidden="true">→</span></Link>}
     </article>
   );
 }
@@ -122,7 +127,7 @@ export function PricingOffers() {
               <li key={c.id} className="of-cal-item" data-next={i === 0} data-cat={c.category} style={{ "--i": i, "--of-a": th.accent } as CSSProperties}>
                 <span className="of-cal-date" style={{ background: th.gradient }}><small>{MONTHS[m - 1]}</small><b>{d}</b></span>
                 <div>
-                  <h5>{c.name}</h5>
+                  <h5><Link className="of-cal-link" href={offerPageHref(c.id) ?? publicPath("/live-deals")}>{c.name}</Link></h5>
                   <span className="of-cal-when">{c.live ? "On now" : c.daysToStart === 0 ? "Starts today" : `Starts in ${plural(c.daysToStart, "day")}`}</span>
                   <p>{short(c.startDate)} to {short(c.endDate)} · {c.published ? c.title : "Offer details coming soon"}</p>
                 </div>

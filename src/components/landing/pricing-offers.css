@@ -126,3 +126,12 @@
 
 .of-view-all{margin:14px auto 0;gap:8px}
 .of-view-all span{transition:transform .2s}.of-view-all:hover span{transform:translateX(4px)}
+
+/* "View Offer": the whole card opens the offer's page. */
+.of-card{position:relative}
+.of-view{margin-top:12px;align-self:flex-start}
+.of-stretch{position:static}
+.of-stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.of-card details,.of-card summary{position:relative;z-index:2}
+.of-cal-link{color:inherit;text-decoration:none}.of-cal-link:hover{text-decoration:underline;text-underline-offset:3px}
+.of-btn.of-stretch:hover{transform:none}

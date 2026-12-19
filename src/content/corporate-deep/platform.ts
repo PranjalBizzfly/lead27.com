@@ -54,7 +54,7 @@ export const platformDeep: Record<string, Section[]> = {
         "Sign-in and security settings",
         "Workspace membership and the roles you hold",
         "Notification preferences for lead updates and reports",
-        "Links to your current plan, whether Free, Growth or Scale",
+        "Links to your current plan, whether Free, Pro or Business",
       ],
     },
     {
@@ -249,7 +249,7 @@ export const platformDeep: Record<string, Section[]> = {
         "The billing service is planned as the place where workspace owners and finance contacts manage the commercial side of a Lead27 subscription. It is intended to be separate from the prospecting workspace so that finance staff can do their work without needing access to lead data.",
       ],
       bullets: [
-        "Viewing your current plan: Free, Growth or Scale",
+        "Viewing your current plan: Free, Pro or Business",
         "Changing plans as your team's needs change",
         "Downloading invoices and receipts",
         "Updating billing contact and company details",
@@ -272,7 +272,7 @@ export const platformDeep: Record<string, Section[]> = {
     {
       heading: "Choosing Between Plans",
       body: [
-        "The right plan depends on how many people prospect, how many leads you work through and which features you rely on. Teams often start on Free to validate fit and move to Growth or Scale once Lead27 is part of their regular process. Current plan details are published on the pricing page, which remains the authoritative source.",
+        "The right plan depends on how many people prospect, how many leads you work through and which features you rely on. Teams often start on Free to validate fit and move to Pro or Business once Lead27 is part of their regular process. Current plan details are published on the pricing page, which remains the authoritative source.",
       ],
     },
     {
@@ -472,7 +472,7 @@ export const platformDeep: Record<string, Section[]> = {
     {
       heading: "What Affiliates Can Expect From Lead27",
       body: [
-        "Affiliates are intended to receive approved product descriptions, current plan information for Free, Growth and Scale, and a way to see referrals they have generated. Commission terms will be published with the programme and are not described here.",
+        "Affiliates are intended to receive approved product descriptions, current plan information for Free, Pro and Business, and a way to see referrals they have generated. Commission terms will be published with the programme and are not described here.",
       ],
     },
   ],
@@ -998,7 +998,7 @@ export const platformDeep: Record<string, Section[]> = {
     {
       heading: "Describing Lead27 Accurately",
       body: [
-        "Lead27 is a prospect intelligence and lead generation platform. It brings businesses and contacts from Google Maps, LinkedIn and IndiaMART into one workspace, adds AI lead scoring, SEO reports and enrichment, and produces organised, export-ready leads. It is offered on Free, Growth and Scale plans.",
+        "Lead27 is a prospect intelligence and lead generation platform. It brings businesses and contacts from Google Maps, LinkedIn and IndiaMART into one workspace, adds AI lead scoring, SEO reports and enrichment, and produces organised, export-ready leads. It is offered on Free, Pro and Business plans.",
       ],
       bullets: [
         "Please do not describe planned services as available",
@@ -1024,7 +1024,7 @@ export const platformDeep: Record<string, Section[]> = {
     {
       heading: "How Lead27 Describes Its Business",
       body: [
-        "Lead27 addresses a common problem for sales and growth teams: finding the right prospects and understanding them well enough to make contact worthwhile. It combines data from Google Maps, LinkedIn and IndiaMART with AI lead scoring, SEO reports and enrichment in one workspace, sold on Free, Growth and Scale plans.",
+        "Lead27 addresses a common problem for sales and growth teams: finding the right prospects and understanding them well enough to make contact worthwhile. It combines data from Google Maps, LinkedIn and IndiaMART with AI lead scoring, SEO reports and enrichment in one workspace, sold on Free, Pro and Business plans.",
       ],
       bullets: [
         "A free plan lowers the barrier to evaluating the product",

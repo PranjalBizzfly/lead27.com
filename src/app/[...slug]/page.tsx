@@ -22,6 +22,9 @@ import { toTitleCase } from "@/lib/text";
 import { ContactForm, NewsletterForm } from "@/components/Forms";
 import { ContactSection } from "@/components/ContactSection";
 import { DealsHub } from "@/components/landing/DealsHub";
+import { OfferDetail } from "@/components/landing/OfferDetail";
+import { CAMPAIGN_DEFS } from "@/content/campaigns";
+import { defForSlug } from "@/content/offer-slugs";
 
 
 export function generateStaticParams() {
@@ -33,14 +36,19 @@ const resolve = async (params: Promise<{ slug: string[] }>) => {
   return pageByPath.get("/" + slug.join("/"));
 };
 
+/** The campaign a /live-deals/<slug> page belongs to. Those pages show the offer's real dates, status and terms (OfferDetail). */
+const offerDefFor = (p: PageDef) => (p.category === "deals" && p.path.startsWith("/live-deals/") ? defForSlug(p.path.slice("/live-deals/".length), CAMPAIGN_DEFS) : undefined);
+
 const verifiedFor = (p: PageDef) => verified.find((v) => v.path === p.path);
 
 export async function generateMetadata({ params }: PageProps<"/[...slug]">): Promise<Metadata> {
   const p = await resolve(params);
   if (!p) return {};
   const v = verifiedFor(p);
-  const title = v ? v.name : p.title;
-  const description = v ? v.summary : p.description;
+  // /contact shares the word "Contact" with /product/contact, so its tab title says who is being contacted.
+  const title = v ? v.name : p.path === "/contact" ? "Contact the Lead27 Team" : offerDefFor(p)?.name ?? p.title;
+  const od = offerDefFor(p);
+  const description = v ? v.summary : od ? `${od.name}: campaign dates, live or upcoming status, offer details, eligibility and terms.` : p.description;
   const indexable = p.status !== "pending" || !!v;
   return {
     // Product and company pages carry the product brand; the LEAD27 conference pages keep the conference brand.
@@ -174,6 +182,9 @@ const variantFor = (p: PageDef): Variant | null => {
   if (p.path.startsWith("/about")) return "story";
   if (VARIANT_CATS.tension.includes(p.category)) return "tension";
   if (VARIANT_CATS.agenda.includes(p.category)) return "agenda";
+  if (p.category === "platform") return "platform";
+  if (p.category === "support" || p.category === "integrity") return "support";
+  if (p.category === "trust" || p.category === "policies" || p.category === "learn") return "reading";
   if (VARIANT_CATS.flow.includes(p.category)) return "flow";
   return "chapters";
 };
@@ -188,9 +199,9 @@ function Presented({ p }: { p: PageDef }) {
     <div className="mx-auto max-w-6xl">
       {v === "story" && <StoryBody sections={secs} />}
       {v === "agenda" && <div className="mx-auto max-w-4xl"><AgendaBody sections={secs} /></div>}
-      {v === "flow" && <div className="mx-auto max-w-4xl"><FlowBody sections={secs} /></div>}
+      {(v === "flow" || v === "platform" || v === "support") && <div className="mx-auto max-w-4xl"><FlowBody sections={secs} /></div>}
       {v === "tension" && <>{POLES[p.category] && <TensionGauge left={POLES[p.category][0]} right={POLES[p.category][1]} />}<ChaptersBody sections={secs} meta={meta} /></>}
-      {v === "chapters" && <ChaptersBody sections={secs} meta={meta} />}
+      {(v === "chapters" || v === "reading") && <ChaptersBody sections={secs} meta={meta} />}
     </div>
   );
 }
@@ -241,6 +252,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
   const crumbs = trail(p);
 
   const isDeals = p.path === "/live-deals";
+  const offerDef = offerDefFor(p);
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -250,6 +262,16 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
     p.kind === "article" ? { "@context": "https://schema.org", "@type": "Article", headline: p.title, description: p.description, publisher: { "@type": "Organization", name: "LEAD27" }, mainEntityOfPage: site.url + publicPath(p.path) } : null,
     p.path === "/frequently-asked-questions" ? { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.question, acceptedAnswer: { "@type": "Answer", text: f.answer } })) } : null,
   ].filter(Boolean);
+
+  if (offerDef) {
+    return (
+      <>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd.filter((j) => (j as { "@type": string })["@type"] !== "Article")) }} />
+        <Suspense fallback={null}><OfferDetail defId={offerDef.id} /></Suspense>
+        <PageFaq path={p.path} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -263,7 +285,7 @@ export default async function Page({ params }: PageProps<"/[...slug]">) {
         trail={crumbs}
         mockup={v || isDeals ? undefined : variantFor(p) ? <HeroArt variant={variantFor(p)!} /> : <HeroMockup p={p} minutes={readMinutes(p)} kids={pagesInCategory(p.category).filter((x) => x.path !== p.path).map((x) => ({ title: x.title, path: x.path }))} />}
         badges={p.kind === "article" ? [`${readMinutes(p)} min read`] : []}
-        primary={isDeals ? { label: "View Plans", href: "/product/pricing" } : p.path === "/contact" ? { label: "Send A Message", href: "#contact-form" } : p.path === "/stay-informed" ? { label: "Subscribe", href: "#subscribe" } : isConference(p) ? { label: "Stay Informed", href: "/stay-informed" } : { label: "Contact Lead27", href: "/contact" }}
+        primary={isDeals ? { label: "View Plans", href: "/product/pricing#pricing" } : p.path === "/contact" ? { label: "Send A Message", href: "#contact-form" } : p.path === "/stay-informed" ? { label: "Subscribe", href: "#subscribe" } : isConference(p) ? { label: "Stay Informed", href: "/stay-informed" } : { label: "Contact Lead27", href: "/contact" }}
         secondary={isDeals ? undefined : categories[p.category].hub !== p.path && p.category !== "main" ? { label: `All ${categories[p.category].label}`, href: categories[p.category].hub } : isConference(p) ? { label: "Contact LEAD27", href: "/contact" } : { label: "See Pricing", href: "/product/pricing" }}
       />
       <section className={`relative py-10 sm:py-14 md:py-20${isDeals ? "" : " pm"}`}>

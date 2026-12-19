@@ -90,7 +90,7 @@ export function ContactForm() {
         <FieldError id="c-organisation" error={errors.organisation} />
       </div>
       <div>
-        <label htmlFor="c-topic" className="mb-1 block text-sm font-medium">Topic *</label>
+        <label htmlFor="c-topic" className="mb-1 block text-sm font-medium">Reason for contacting us *</label>
         <select {...field("topic")} className={input}>
           {TOPICS.map((t) => <option key={t}>{t}</option>)}
         </select>
@@ -98,8 +98,8 @@ export function ContactForm() {
       </div>
       {form.values.topic === "Other" && (
         <div className="sm:col-span-2">
-          <label htmlFor="c-topicOther" className="mb-1 block text-sm font-medium">Please specify *</label>
-          <input {...field("topicOther")} maxLength={80} placeholder="What is your enquiry about?" className={input} />
+          <label htmlFor="c-topicOther" className="mb-1 block text-sm font-medium">Your reason *</label>
+          <input {...field("topicOther")} maxLength={80} placeholder="Write your own reason for contacting us" className={input} />
           <FieldError id="c-topicOther" error={errors.topicOther} />
         </div>
       )}

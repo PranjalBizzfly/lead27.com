@@ -100,3 +100,13 @@
 .dh-banner .op-clock-cell b{font-size:clamp(28px,4vw,40px)}
 .dh-banner .op-clock-cell small{font-size:10px}
 @media(prefers-reduced-motion:reduce){.dh-banner,.dh-banner::before,.dh-banner h3,.dh-orb,.dh-banner-chip i{animation:none!important}.dh-banner h3{-webkit-text-fill-color:#fff;background:none}}
+
+/* "View Offer" makes the whole card clickable; anything else interactive on the card (Terms, View Plans) stays above it. */
+.dh-stretch::after{content:"";position:absolute;inset:0;z-index:1}
+.dh-card:has(.dh-stretch){cursor:pointer}
+.dh-above{position:relative;z-index:2}
+.dh-card:has(.dh-stretch:focus-visible){outline:2px solid var(--brand-teal);outline-offset:3px}
+.dh-btn.dh-stretch{position:static;overflow:visible}
+
+/* A hover transform would make the button the containing block of its ::after and shrink the clickable card to the button. */
+.dh-btn.dh-stretch:hover,.dh-btn.od-stretch:hover{transform:none}

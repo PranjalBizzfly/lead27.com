@@ -78,7 +78,7 @@ export function AboutLead27() {
       </section>
 
       <section aria-label="Plans">
-        <SectionHeader badge="Plans" title="Free, Growth And Scale" subtitle="Simple pricing. Full details, annual prices and current offers are on the Pricing page." />
+        <SectionHeader badge="Plans" title="Free, Pro And Business" subtitle="Simple pricing. Full details, annual prices and current offers are on the Pricing page." />
         <ul className="mt-10 grid gap-5 md:grid-cols-3">
           {PLANS.map((p) => (
             <li key={p.id} className="glass rounded-2xl p-6">
@@ -91,7 +91,7 @@ export function AboutLead27() {
       </section>
 
       <div className="flex flex-wrap items-center justify-center gap-3">
-        <Link href={publicPath("/product/pricing")} className={btnPrimary}>View Plans</Link>
+        <Link href={publicPath("/product/pricing#pricing")} className={btnPrimary}>View Plans</Link>
         {LINKS.filter((l) => l.l !== "Pricing").map((l) => <Link key={l.h} href={publicPath(l.h)} className={btnGhost}>{l.l}</Link>)}
       </div>
     </div>

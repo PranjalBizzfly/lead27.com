@@ -190,7 +190,7 @@ const FAQ_GROUPS: { title: string; items: { q: string; a: string }[] }[] = [
       { q: "Can I manage and export my leads?", a: "Yes. Organise prospects in My Leads and export them to CSV, with role-based access across your team." },
       { q: "Is there a free plan?", a: "Yes. The Free plan includes 3 scrape queries, website enrichment, the lead dashboard with CSV export, and 1 admin user." },
       { q: "What happens if I cancel?", a: "No hidden fees. Cancel before renewal and your plan runs to the end of the period you paid for." },
-      { q: "Do you offer API access?", a: "Per-org API keys are included from the Growth plan, and API access is part of guided onboarding for teams that need it." },
+      { q: "Do you offer API access?", a: "Per-org API keys are included from the Pro plan, and API access is part of guided onboarding for teams that need it." },
     ],
   },
 ];
@@ -226,7 +226,7 @@ function FeaturesPage({ onEnter, contact }: { onEnter: Go; contact: () => void }
               { icon: I.list, title: "My Leads & CSV Export", body: "Organise prospects in My Leads and export them to CSV whenever you need them." },
               { icon: I.users, title: "Team & Roles", body: "Full team access with 7 role modules so everyone sees the right work." },
               { icon: I.key, title: "Per-Org API Keys", body: "Connect Lead27 to your own tools with organisation-level API keys." },
-              { icon: I.server, title: "Distributed Scrape Fleet", body: "Background workers handle the search, scaling up to unlimited queries on Scale." },
+              { icon: I.server, title: "Distributed Scrape Fleet", body: "Background workers handle the search, scaling up to unlimited queries on Business." },
             ]}
           />
         </div>
@@ -361,7 +361,7 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
       <div className="pt-bar"><div className="lpx-container"><PricingTabs view={view} onPick={pick} /></div></div>
       <div id="pricing-view" role="tabpanel" aria-labelledby={"pt-tab-" + view} className="pt-view" style={{ scrollMarginTop: 150 }}>
         <motion.div key={view} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, ease: EASE }}>
-      <Pricing onEnter={onEnter} onContact={contact} part={view} />
+      <div id="pricing" style={{ scrollMarginTop: 150 }}><Pricing onEnter={onEnter} onContact={contact} part={view} /></div>
       {view === "plans" && <>
       <div className="lpx-container">
         <motion.div className="fp-promo lpx-card" {...reveal} transition={{ duration: 0.5, ease: EASE }}>
@@ -381,8 +381,8 @@ function PricingPage({ onEnter, contact }: { onEnter: Go; contact: () => void })
                 <tr>
                   <th scope="col">Feature</th>
                   <th scope="col">Free<small>₹0/mo</small></th>
-                  <th scope="col" data-featured="true">Growth<small>₹2,999/mo</small></th>
-                  <th scope="col">Scale<small>₹9,999/mo</small></th>
+                  <th scope="col" data-featured="true">Pro<small>₹2,999/mo</small></th>
+                  <th scope="col">Business<small>₹9,999/mo</small></th>
                 </tr>
               </thead>
               <tbody>

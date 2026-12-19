@@ -19,7 +19,7 @@ export const companyDeep: Record<string, Section[]> = {
         "Understanding: add context through enrichment and SEO reports so a prospect is more than a name.",
         "Prioritisation: use AI lead scoring to suggest where attention is most likely to pay off.",
         "Action: keep leads organised and export-ready for the tools a team already uses.",
-        "Access: offer Free, Growth and Scale plans so teams can start small and expand.",
+        "Access: offer Free, Pro and Business plans so teams can start small and expand.",
       ],
     },
     {
@@ -105,7 +105,7 @@ export const companyDeep: Record<string, Section[]> = {
       bullets: [
         "AI lead scores are intended to be accompanied by the signals behind them.",
         "Exports are structured so users do not need to rework columns before importing elsewhere.",
-        "Free, Growth and Scale plans are described with their differences visible rather than hidden.",
+        "Free, Pro and Business plans are described with their differences visible rather than hidden.",
         "Enrichment and SEO reports aim to present findings without exaggerating their certainty.",
       ],
     },
@@ -291,7 +291,7 @@ export const companyDeep: Record<string, Section[]> = {
       ],
       bullets: [
         "Major product launches, such as new data sources or scoring capabilities.",
-        "Changes to Free, Growth or Scale plans that affect customers.",
+        "Changes to Free, Pro or Business plans that affect customers.",
         "Partnership and integration announcements.",
         "Policy updates on data, privacy or acceptable use.",
         "Company announcements confirmed for public release.",
@@ -378,7 +378,7 @@ export const companyDeep: Record<string, Section[]> = {
       bullets: [
         "The problem: fragmented prospect research across multiple sources.",
         "The product: a single workspace with scoring, enrichment and SEO reports.",
-        "The business model: a SaaS subscription with Free, Growth and Scale plans.",
+        "The business model: a SaaS subscription with Free, Pro and Business plans.",
         "The audience: sales, growth and agency teams that need organised prospect data.",
         "The approach to data responsibility, described on the trust and governance pages.",
       ],

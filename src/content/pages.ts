@@ -225,7 +225,7 @@ const hub = (path: string, category: CategoryKey, title: string, intro: string, 
 
 const legal: PageDef[] = [
   h({ path: "/frequently-asked-questions", category: "legal", title: "Frequently Asked Questions", description: "Answers to common questions about LEAD27, the conference themes, registration status and this website.", eyebrow: "FAQ", intro: "Answers to common questions about LEAD27.", kind: "hub", sections: [] }),
-  h({ path: "/contact", category: "legal", title: "Contact", description: "Contact the LEAD27 team about the conference, partnerships, press or this website.", eyebrow: "Contact", intro: "Send us a message and the LEAD27 team will reply.", kind: "form", sections: [] }),
+  h({ path: "/contact", category: "legal", title: "Contact", description: "Contact the Lead27 team about a demo, plans and pricing, partnerships, press or support. Choose a reason, or write your own.", eyebrow: "Contact", intro: "Send us a message and the LEAD27 team will reply.", kind: "form", sections: [] }),
   h({ path: "/imprint", category: "legal", title: "Imprint", description: "Legal notice for the LEAD27 website.", eyebrow: "Legal", intro: "Legal notice (Impressum).", kind: "legal", sections: [
     { heading: "Publisher", body: ["The legal entity, registered address and commercial register details of the publisher must be added here from the official LEAD27 imprint before launch. They are not shown because they could not be verified."] },
   ] }),

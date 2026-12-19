@@ -3,6 +3,7 @@ import { Logo } from "./Header";
 import { site } from "@/content/site";
 import { NewsletterForm } from "./Forms";
 import { corporateNav } from "@/content/corporate";
+import { CopyrightYear } from "./CopyrightYear";
 
 const cols = [
   { title: "Conference", links: [["About", "/about"], ["The Conference", "/the-conference"], ["Venue", "/venue"], ["Registration", "/registration"], ["Conference Editions", "/conference-editions"], ["Press & Media", "/press-and-media"]] },
@@ -54,7 +55,7 @@ export function Footer() {
           </div>
         </div>
         <div className="mt-14 flex flex-col gap-2 pt-6 text-xs sm:flex-row sm:justify-between">
-          <p>© 2026 LEAD27. All rights reserved.</p>
+          <p>© <CopyrightYear /> LEAD27. All rights reserved.</p>
           <p>Official reference: <a className="underline hover:text-paper" href={site.officialReference} rel="noopener" target="_blank">lead-27.com</a></p>
         </div>
       </div>

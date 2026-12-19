@@ -11,7 +11,7 @@ type Rule = (value: string, all: Values) => string | null;
 
 const s = (v: unknown) => (typeof v === "string" ? v.trim() : "");
 
-export const TOPICS = ["General", "Conference", "Partnership", "Press", "Website", "Other"] as const;
+export const TOPICS = ["General", "Product and demo", "Plans and pricing", "Partnership", "Press and media", "Support", "Other"] as const;
 
 const NAME_RE = /^[\p{L}][\p{L}\p{M} '.\-]*$/u;
 const EMAIL_RE = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
@@ -48,7 +48,7 @@ export const rules = {
     return null;
   },
   website: (v) => (v && (v.length > 200 || !URL_RE.test(v)) ? "Enter a valid website, like company.com." : null),
-  topic: (v) => ((TOPICS as readonly string[]).includes(v) ? null : "Please choose a topic."),
+  topic: (v) => ((TOPICS as readonly string[]).includes(v) ? null : "Please choose a reason for contacting us."),
   // Shown only when the topic is "Other": the visitor says what the enquiry is about.
   topicOther: (v, all) => (s(all.topic) !== "Other" ? null : !v ? "Please tell us what this is about." : v.length > 80 ? "Keep this to 80 characters or fewer." : null),
   message: (v) => {

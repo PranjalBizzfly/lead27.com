@@ -3,6 +3,7 @@
 // Master Dashboard connector (Help button, Our Other Products, site content).
 // Website only: md.js is loaded by one script tag in app/layout.tsx. These helpers read what it exposes.
 import { useEffect, useState } from "react";
+import { istYearOf } from "./footer-deals";
 
 export type MdLink = { label: string; url?: string | null; new_tab?: boolean; children?: MdLink[]; primary?: boolean; plain?: boolean };
 export type MdSocial = { network: string; label: string; url: string | null; icon: string };
@@ -68,4 +69,4 @@ export function useMdSocials(): MdSocial[] {
 }
 
 /** "{year}" in Master Dashboard text becomes the current year. */
-export const withYear = (s: string) => s.replace(/\{year\}/g, String(new Date().getFullYear()));
+export const withYear = (s: string) => s.replace(/\{year\}/g, String(istYearOf(Date.now())));
